@@ -14,12 +14,12 @@
       "26 de maio de 2026",
       "Portaria 765"
     ],
-    "conteudo": "A Portaria MTE nº 765/2025 prorrogou a entrada em vigor da nova redação do capítulo 1.5 da NR-1 para 26 de maio de 2026. Essa prorrogação não revogou a exigência nem alterou o mérito da norma: ela deslocou a data a partir da qual o cumprimento passa a ser plenamente exigível. Perguntas sobre \"o prazo caiu\" ou \"a obrigação foi cancelada\" partem de premissa incorreta. A data de 26/05/2026 é o marco de referência para qualquer discussão de prazo neste tema.",
-    "fonte": "Portaria MTE nº 765/2025",
-    "referencia": "Portaria MTE nº 765/2025, que prorroga o prazo de vigência da nova redação do capítulo 1.5 da NR-1",
-    "url": "",
-    "data_referencia": "2026-08-03",
-    "verificado": false
+    "conteudo": "A Portaria MTE nº 765, de 15 de maio de 2025 (DOU de 16/05/2025), prorrogou \"até 25 de maio de 2026\" o início da vigência da nova redação do capítulo 1.5 da NR-1, aprovada pela Portaria MTE nº 1.419, de 27 de agosto de 2024. Atenção à redação literal: a portaria fixa o fim do prazo prorrogado em 25/05/2026, de modo que a nova redação passa a vigorar em 26/05/2026, data confirmada pelo próprio MTE no documento de perguntas e respostas. A prorrogação não revogou a exigência nem alterou o mérito da norma.",
+    "fonte": "Portaria MTE nº 765, de 15 de maio de 2025",
+    "referencia": "Art. 1º",
+    "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/seguranca-e-saude-no-trabalho/sst-portarias/2025/portaria-mte-no-765-prorroga-inicio-de-vigencia-cap-1-5-da-nr-01.pdf",
+    "data_referencia": "2026-08-04",
+    "verificado": true
   },
   {
     "id": "KB-002",
@@ -33,12 +33,12 @@
       "ainda não vale",
       "prazo de adaptação"
     ],
-    "conteudo": "No intervalo entre maio de 2025 e maio de 2026 vigorou uma fase de caráter educativo e orientativo em relação ao gerenciamento dos fatores de risco psicossociais. Nesse período a atuação da fiscalização teve foco em orientação, e não em autuação. A fase educativa serviu para que as organizações estruturassem o processo, não para suspender a obrigação. Empresas que trataram o período como carência, e não como prazo de preparação, chegam ao marco de 26/05/2026 sem o processo montado.",
-    "fonte": "Portaria MTE nº 765/2025",
-    "referencia": "Disposições sobre o caráter educativo e orientativo do período anterior à vigência plena",
+    "conteudo": "A nova redação do capítulo 1.5 havia entrado em vigor em 26 de maio de 2025 e o MTE anunciou que a inclusão dos fatores de risco psicossociais no GRO começaria em caráter educativo, com foco em orientação e não em autuação. Em 15/05/2025 a Portaria MTE nº 765/2025 prorrogou o início da vigência para 26/05/2026. O período serviu para que as organizações estruturassem o processo, não para suspender a obrigação.",
+    "fonte": "MTE, comunicação oficial de abril de 2025 sobre início em caráter educativo, e Portaria MTE nº 765/2025",
+    "referencia": "Comunicação oficial do MTE quanto ao caráter educativo, combinada com o Art. 1º da Portaria 765/2025. Atenção: o caráter educativo não consta do texto da Portaria 765/2025",
     "url": "",
-    "data_referencia": "2026-08-03",
-    "verificado": false
+    "data_referencia": "2026-08-04",
+    "verificado": true
   },
   {
     "id": "KB-003",
@@ -53,12 +53,12 @@
       "sanção",
       "o que muda"
     ],
-    "conteudo": "A partir de 26 de maio de 2026 encerra-se a fase exclusivamente orientativa e a exigência relativa aos fatores de risco psicossociais passa a ser plenamente exigível no âmbito do GRO e do PGR. Isso significa que a ausência do tratamento desses fatores no processo de gerenciamento de riscos passa a poder ser objeto de ação fiscal. A mudança é de exigibilidade, não de conteúdo: o que a norma pede já estava definido antes dessa data.",
-    "fonte": "NR-1, capítulo 1.5, com a redação decorrente da Portaria MTE nº 1.419/2024",
-    "referencia": "Capítulo 1.5 da NR-1, combinado com o prazo fixado pela Portaria MTE nº 765/2025",
-    "url": "",
-    "data_referencia": "2026-08-03",
-    "verificado": false
+    "conteudo": "Segundo o MTE, após a entrada em vigor do novo texto, em 26/05/2026, as organizações passam a estar submetidas às exigências normativas aplicáveis. A mudança é de exigibilidade, não de conteúdo: o que a norma pede já estava definido antes dessa data. O item 1.5.3.1.4 da NR-1 determina que o gerenciamento de riscos ocupacionais deve abranger os riscos decorrentes dos agentes físicos, químicos, biológicos, riscos de acidentes e riscos relacionados aos fatores ergonômicos, incluindo os fatores de risco psicossociais relacionados ao trabalho.",
+    "fonte": "MTE, Perguntas e Respostas sobre o capitulo 1.5 da NR-1 (GRO/PGR), maio de 2026",
+    "referencia": "Resposta à pergunta 20, combinada com o item 1.5.3.1.4 da NR-1",
+    "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/manuais-e-publicacoes/2026/perguntas-e-respostas-gro-pgr-maio-2026",
+    "data_referencia": "2026-08-04",
+    "verificado": true
   },
   {
     "id": "KB-004",
@@ -72,12 +72,12 @@
       "de onde vem a obrigação",
       "inclusão dos psicossociais"
     ],
-    "conteudo": "A Portaria MTE nº 1.419/2024 incluiu os fatores de risco psicossociais no escopo do Gerenciamento de Riscos Ocupacionais (GRO) e, por consequência, no Programa de Gerenciamento de Riscos (PGR). O efeito prático é que esses fatores deixam de ser tema facultativo de programas de bem-estar e passam a integrar o mesmo processo formal já aplicado aos riscos físicos, químicos, biológicos, ergonômicos e de acidentes. Não se trata de criar um programa paralelo, e sim de incorporar a categoria ao processo existente.",
-    "fonte": "Portaria MTE nº 1.419/2024",
-    "referencia": "Portaria MTE nº 1.419/2024, que altera a NR-1 para incluir os fatores de risco psicossociais",
-    "url": "",
-    "data_referencia": "2026-08-03",
-    "verificado": false
+    "conteudo": "A Portaria MTE nº 1.419, de 27 de agosto de 2024, aprovou a nova redação do capítulo 1.5 da NR-1. O item 1.5.3.1.4 passou a determinar que o GRO abranja os riscos relacionados aos fatores ergonômicos, incluindo os fatores de risco psicossociais relacionados ao trabalho. O efeito prático é que esses fatores deixam de ser tema facultativo de programas de bem-estar e passam a integrar o mesmo processo formal já aplicado aos demais riscos. Não se trata de criar um programa paralelo.",
+    "fonte": "Portaria MTE nº 1.419, de 27 de agosto de 2024",
+    "referencia": "Item 1.5.3.1.4 da NR-1, na redação aprovada pela Portaria",
+    "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/seguranca-e-saude-no-trabalho/sst-portarias/2024/portaria-mte-no-1-419-nr-01-gro-nova-redacao.pdf",
+    "data_referencia": "2026-08-04",
+    "verificado": true
   },
   {
     "id": "KB-005",
@@ -93,12 +93,12 @@
       "programa",
       "estrutura"
     ],
-    "conteudo": "O GRO é o processo de gerenciamento de riscos ocupacionais previsto no capítulo 1.5 da NR-1. O PGR é o programa por meio do qual esse gerenciamento é estruturado e documentado. O PGR se materializa em dois documentos centrais: o inventário de riscos e o plano de ação. O inventário registra o que foi identificado e avaliado, e o plano de ação registra as medidas decididas, com responsáveis e prazos. Quem procura um documento único e separado chamado \"PGR psicossocial\" está procurando algo que a norma não pede.",
-    "fonte": "NR-1, capítulo 1.5",
-    "referencia": "Capítulo 1.5 da NR-1, disposições sobre PGR, inventário de riscos e plano de ação",
-    "url": "",
-    "data_referencia": "2026-08-03",
-    "verificado": false
+    "conteudo": "O GRO é o processo de gerenciamento de riscos ocupacionais previsto no capítulo 1.5 da NR-1. O PGR é o programa por meio do qual esse gerenciamento é estruturado e documentado. O item 1.5.7.1 estabelece que o PGR deve conter, no mínimo, o inventário de riscos e o plano de ação. O item 1.5.7.2 exige que esses documentos sejam elaborados sob responsabilidade da organização, datados e assinados. Quem procura um documento separado chamado \"PGR psicossocial\" está procurando algo que a norma não pede.",
+    "fonte": "NR-1, Disposicoes Gerais e Gerenciamento de Riscos Ocupacionais (texto consolidado 2025)",
+    "referencia": "Itens 1.5.7.1 e 1.5.7.2",
+    "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/nr-01-atualizada-2025-i-1.pdf",
+    "data_referencia": "2026-08-04",
+    "verificado": true
   },
   {
     "id": "KB-006",
@@ -114,12 +114,12 @@
       "por onde começar",
       "implementar"
     ],
-    "conteudo": "Os fatores de risco psicossociais seguem o mesmo ciclo dos demais riscos dentro do GRO: identificação dos perigos, avaliação dos riscos, definição de medidas de prevenção e acompanhamento da eficácia dessas medidas. O resultado da identificação e da avaliação alimenta o inventário de riscos; as medidas decididas alimentam o plano de ação. A consequência prática é que o tratamento desses fatores precisa gerar registro dentro dos documentos que a organização já mantém, e não em um relatório isolado sem conexão com o PGR.",
-    "fonte": "NR-1, capítulo 1.5",
-    "referencia": "Capítulo 1.5 da NR-1, ciclo de gerenciamento de riscos aplicado aos fatores psicossociais por força da Portaria MTE nº 1.419/2024",
-    "url": "",
-    "data_referencia": "2026-08-03",
-    "verificado": false
+    "conteudo": "O item 1.5.3.2 da NR-1 estabelece o ciclo que a organização deve seguir: evitar ou eliminar os perigos, identificar os perigos e possíveis lesões ou agravos, avaliar os riscos indicando o nível de risco, classificar os riscos, implementar medidas de prevenção conforme a classificação e acompanhar o controle dos riscos. Esse mesmo ciclo se aplica aos fatores psicossociais por força do item 1.5.3.1.4. O resultado alimenta o inventário de riscos e o plano de ação, e não um relatório isolado.",
+    "fonte": "NR-1, Disposicoes Gerais e Gerenciamento de Riscos Ocupacionais (texto consolidado 2025)",
+    "referencia": "Itens 1.5.3.2 e 1.5.3.1.4",
+    "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/nr-01-atualizada-2025-i-1.pdf",
+    "data_referencia": "2026-08-04",
+    "verificado": true
   },
   {
     "id": "KB-007",
@@ -137,14 +137,24 @@
       "mapear",
       "mapeamento",
       "condições de trabalho",
-      "organização do trabalho"
+      "organização do trabalho",
+      "transtorno mental",
+      "ansiedade",
+      "depressão",
+      "sintomas",
+      "afastamento",
+      "atestado",
+      "saúde mental do trabalhador",
+      "NR-17",
+      "avaliação ergonômica preliminar",
+      "AEP"
     ],
-    "conteudo": "A identificação de perigos psicossociais tem por objeto as condições e a organização do trabalho: jornada, ritmo, carga, autonomia, clareza de papéis, relações hierárquicas, exposição a situações de violência ou assédio. O objeto é o contexto de trabalho, não o estado clínico de cada trabalhador. Essa distinção é central e tem consequência prática direta: aplicar instrumento de rastreio de transtorno mental na população de trabalhadores não cumpre a exigência de identificação de perigos, além de deslocar para o indivíduo um problema que a norma trata como organizacional.",
-    "fonte": "NR-1, capítulo 1.5",
-    "referencia": "Capítulo 1.5 da NR-1, disposições sobre identificação de perigos e avaliação de riscos ocupacionais",
-    "url": "",
-    "data_referencia": "2026-08-03",
-    "verificado": false
+    "conteudo": "O item 1.5.3.2.1 da NR-1 determina que a organização deve considerar as condições de trabalho, nos termos da NR-17, incluindo os fatores de risco psicossociais relacionados ao trabalho. O objeto é a organização e as condições do trabalho, avaliadas pela metodologia ergonômica da NR-17, e não o exame clínico individual. O MTE registra ainda que a documentação de questionários padronizados, quando utilizados, não é evidência suficiente de forma isolada, porque seus resultados precisam ser tecnicamente analisados e incorporados à Avaliação Ergonômica Preliminar ou ao PGR.",
+    "fonte": "NR-1, Disposicoes Gerais e Gerenciamento de Riscos Ocupacionais (texto consolidado 2025); MTE, Perguntas e Respostas sobre o capitulo 1.5 da NR-1 (GRO/PGR), maio de 2026",
+    "referencia": "Item 1.5.3.2.1 da NR-1, combinado com as respostas do MTE sobre evidência documental",
+    "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/nr-01-atualizada-2025-i-1.pdf",
+    "data_referencia": "2026-08-04",
+    "verificado": true
   },
   {
     "id": "KB-008",
@@ -158,12 +168,12 @@
       "quais fatores considerar",
       "rol"
     ],
-    "conteudo": "[PENDENTE DE VERIFICAÇÃO EM FONTE PRIMÁRIA] É preciso confirmar em fonte primária se a NR-1, seus anexos ou documento técnico oficial do MTE estabelecem uma lista ou taxonomia de categorias de fatores de risco psicossocial de consideração obrigatória, e qual é exatamente essa lista. Enquanto isso não for verificado, este item não deve ser usado para afirmar que existe rol obrigatório de categorias, nem para enumerar categorias como se fossem exigência normativa.",
-    "fonte": "NR-1, capítulo 1.5, e eventuais anexos ou notas técnicas do MTE",
-    "referencia": "A confirmar: existência e conteúdo de rol oficial de categorias de fatores psicossociais",
+    "conteudo": "Não há na NR-1 rol taxativo de categorias de fator de risco psicossocial. O MTE publicou uma \"listagem exemplificativa\", expressamente não exaustiva, no Guia de informações sobre os Fatores de Riscos Psicossociais Relacionados ao Trabalho, que inclui: assédio de qualquer natureza no trabalho; má gestão de mudanças organizacionais; baixa clareza de papel ou função; baixas recompensas e reconhecimento; falta de suporte no trabalho; baixo controle ou falta de autonomia; baixa justiça organizacional; eventos violentos ou traumáticos; subcarga e sobrecarga de demandas; más relações no local de trabalho; condições de difícil comunicação; trabalho remoto e isolado. Por ser exemplificativa, a lista não dispensa a identificação própria de cada organização.",
+    "fonte": "MTE, Guia de informacoes sobre os Fatores de Riscos Psicossociais Relacionados ao Trabalho, Brasilia, 2025",
+    "referencia": "Seção com a listagem exemplificativa de fatores de risco psicossociais",
     "url": "",
-    "data_referencia": "2026-08-03",
-    "verificado": false
+    "data_referencia": "2026-08-04",
+    "verificado": true
   },
   {
     "id": "KB-009",
@@ -182,12 +192,12 @@
       "afastamento",
       "canal de denúncia"
     ],
-    "conteudo": "A norma não fixa uma lista obrigatória de fontes de dados para a identificação de perigos psicossociais. Na prática, organizações partem de informações que já possuem: indicadores de absenteísmo, dados de rotatividade, registros de afastamento, controle de jornada e horas extras, registros de canal de denúncia, e escuta estruturada de trabalhadores e gestores. Esses dados não constituem por si só a identificação, funcionam como ponto de partida para analisar as condições de trabalho que os produzem. A escolha do método é da organização, e o que se espera é que essa escolha seja registrada e justificável.",
-    "fonte": "NR-1, capítulo 1.5",
-    "referencia": "Capítulo 1.5 da NR-1, disposições gerais sobre levantamento de informações para identificação de perigos",
-    "url": "",
-    "data_referencia": "2026-08-03",
-    "verificado": false
+    "conteudo": "A norma não fixa lista obrigatória de fontes de dados. O item 1.5.4.2.1 exige levantamento preliminar de perigos e riscos antes do início do funcionamento, para as atividades existentes e nas mudanças ou introdução de novos processos. O item 1.5.4.4.2.1 determina que a organização selecione as ferramentas e técnicas de avaliação adequadas ao risco em avaliação. O Guia do MTE indica que a identificação exige reunir informações sobre o estabelecimento, os processos de trabalho e as características dos trabalhadores, podendo usar observação, questionários, oficinas ou combinação desses métodos. A escolha é da organização e precisa ser registrada.",
+    "fonte": "NR-1, Disposicoes Gerais e Gerenciamento de Riscos Ocupacionais (texto consolidado 2025); MTE, Guia de informacoes sobre os Fatores de Riscos Psicossociais Relacionados ao Trabalho, Brasilia, 2025",
+    "referencia": "Itens 1.5.4.2.1 e 1.5.4.4.2.1 da NR-1, e a seção de preparação do processo no Guia",
+    "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/nr-01-atualizada-2025-i-1.pdf",
+    "data_referencia": "2026-08-04",
+    "verificado": true
   },
   {
     "id": "KB-010",
@@ -202,12 +212,12 @@
       "classificação",
       "como avaliar"
     ],
-    "conteudo": "[PENDENTE DE VERIFICAÇÃO EM FONTE PRIMÁRIA] É preciso confirmar em fonte primária como a NR-1 trata a avaliação e a classificação do nível de risco quando aplicada a fatores psicossociais, em especial se há critério, escala ou matriz de gradação exigida, ou se a definição do método fica a cargo da organização. Sem essa verificação, não afirmar que existe matriz obrigatória nem descrever critérios de severidade e probabilidade como se fossem exigência da norma.",
-    "fonte": "NR-1, capítulo 1.5",
-    "referencia": "A confirmar: disposições sobre avaliação de riscos e classificação do nível de risco aplicadas a fatores psicossociais",
-    "url": "",
-    "data_referencia": "2026-08-03",
-    "verificado": false
+    "conteudo": "O item 1.5.4.4.2 da NR-1 determina que para cada risco seja indicado o nível de risco ocupacional, pela combinação da severidade das possíveis lesões ou agravos com a probabilidade de sua ocorrência. O item 1.5.4.4.2.1 deixa a escolha das ferramentas e técnicas com a organização, e o item 1.5.4.4.2.2 exige que ela detalhe em documento os critérios das gradações de severidade e de probabilidade, os níveis de risco e os critérios de classificação e de tomada de decisão. Para os fatores psicossociais, o item 1.5.4.4.5.3 determina que a probabilidade considere as exigências da atividade de trabalho e a eficácia das medidas já implementadas. Não há matriz única obrigatória, há obrigação de explicitar a matriz adotada.",
+    "fonte": "NR-1, Disposicoes Gerais e Gerenciamento de Riscos Ocupacionais (texto consolidado 2025)",
+    "referencia": "Itens 1.5.4.4.2, 1.5.4.4.2.1, 1.5.4.4.2.2 e 1.5.4.4.5.3",
+    "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/nr-01-atualizada-2025-i-1.pdf",
+    "data_referencia": "2026-08-04",
+    "verificado": true
   },
   {
     "id": "KB-011",
@@ -222,12 +232,12 @@
       "template",
       "lista de verificação"
     ],
-    "conteudo": "Não há protocolo operacional único, checklist nacional ou instrumento padronizado publicado para a fiscalização dos fatores de risco psicossociais. Qualquer material que se apresente como \"checklist oficial do MTE\" para esse tema deve ser tratado com desconfiança. A consequência prática é que não existe formulário a preencher para ficar em conformidade: o que se demonstra é a existência de um processo de gerenciamento de riscos que inclui esses fatores, com registro de método, decisões e acompanhamento.",
-    "fonte": "Ausência de instrumento normativo padronizado publicado",
-    "referencia": "Constatação de ausência: não localizado instrumento oficial padronizado de fiscalização para fatores psicossociais",
-    "url": "",
-    "data_referencia": "2026-08-03",
-    "verificado": false
+    "conteudo": "O MTE afirma expressamente que, até o momento, não há previsão de protocolo operacional único, checklist nacional específico ou instrumento padronizado exclusivo para fiscalização dos fatores de risco psicossociais no âmbito da NR-1 e da NR-17, além dos referenciais normativos e orientativos já existentes. Guias e manuais podem servir de suporte técnico à atuação fiscal, mas não substituem o exame concreto da conformidade nem configuram protocolo normativo autônomo. Qualquer material vendido como \"checklist oficial do MTE\" deve ser tratado com desconfiança.",
+    "fonte": "MTE, Perguntas e Respostas sobre o capitulo 1.5 da NR-1 (GRO/PGR), maio de 2026",
+    "referencia": "Resposta à pergunta 21",
+    "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/manuais-e-publicacoes/2026/perguntas-e-respostas-gro-pgr-maio-2026",
+    "data_referencia": "2026-08-04",
+    "verificado": true
   },
   {
     "id": "KB-012",
@@ -242,12 +252,12 @@
       "notificação",
       "quando podem autuar"
     ],
-    "conteudo": "A partir de 26 de maio de 2026 a fiscalização passa a admitir autuação quanto aos fatores de risco psicossociais, aplicando-se o critério de dupla visita nos 90 dias subsequentes. Na prática desse critério, a primeira visita tem caráter orientativo e a autuação fica reservada à constatação em visita posterior. Essa janela é transitória: encerrado o período, deixa de existir a etapa prévia de orientação como regra geral.",
-    "fonte": "Disposições sobre início da fiscalização com critério de dupla visita",
-    "referencia": "A confirmar o dispositivo exato que fixa o critério de dupla visita e o marco dos 90 dias contados de 26/05/2026",
-    "url": "",
-    "data_referencia": "2026-08-03",
-    "verificado": false
+    "conteudo": "Segundo o MTE, após a entrada em vigor do novo texto em 26/05/2026, aplica-se às disposições novas da NR-1, incluindo as relativas aos fatores de risco psicossociais, o critério de dupla visita, com caráter inicialmente orientativo. Durante os 90 dias subsequentes à entrada em vigor, a atuação da Inspeção do Trabalho tende a priorizar orientação, instrução e notificação quanto à necessidade de adequação, sem prejuízo da adoção de medidas administrativas nos casos cabíveis. O MTE ressalva que o período não é dispensa de adequação, e sim fase de orientação fiscal.",
+    "fonte": "MTE, Perguntas e Respostas sobre o capitulo 1.5 da NR-1 (GRO/PGR), maio de 2026",
+    "referencia": "Resposta à pergunta 20",
+    "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/manuais-e-publicacoes/2026/perguntas-e-respostas-gro-pgr-maio-2026",
+    "data_referencia": "2026-08-04",
+    "verificado": true
   },
   {
     "id": "KB-013",
@@ -259,12 +269,12 @@
       "o que a fiscalização pede",
       "documentos solicitados"
     ],
-    "conteudo": "[PENDENTE DE VERIFICAÇÃO EM FONTE PRIMÁRIA] É preciso confirmar se existe roteiro, instrução normativa interna ou orientação pública da Inspeção do Trabalho descrevendo os pontos examinados especificamente quanto a fatores psicossociais, e qual o seu conteúdo. Enquanto não verificado, não descrever etapas de uma ação fiscal como se fossem procedimento oficial documentado. Ver KB-011 quanto à ausência de instrumento padronizado.",
-    "fonte": "Eventual roteiro ou orientação da Inspeção do Trabalho",
-    "referencia": "A confirmar: existência de orientação pública sobre pontos de exame em ação fiscal neste tema",
-    "url": "",
-    "data_referencia": "2026-08-03",
-    "verificado": false
+    "conteudo": "Segundo o MTE, a fiscalização tende a observar a consistência técnica do processo de GRO adotado pela organização, a adequação da identificação de perigos e da avaliação de riscos às condições reais de trabalho, a implementação das medidas de prevenção e a conformidade documental e operacional com a NR-1 e a NR-17. O ponto central não é a presença prévia de determinado risco no inventário, e sim a consistência, a suficiência e a adequação do processo utilizado. Constatada a existência de perigos não identificados, avaliados ou gerenciados adequadamente, podem ser adotadas medidas administrativas, inclusive autuação.",
+    "fonte": "MTE, Perguntas e Respostas sobre o capitulo 1.5 da NR-1 (GRO/PGR), maio de 2026",
+    "referencia": "Respostas às perguntas 19 e 21",
+    "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/manuais-e-publicacoes/2026/perguntas-e-respostas-gro-pgr-maio-2026",
+    "data_referencia": "2026-08-04",
+    "verificado": true
   },
   {
     "id": "KB-014",
@@ -279,12 +289,12 @@
       "empregador",
       "SESMT"
     ],
-    "conteudo": "A responsabilidade por implementar e manter o gerenciamento de riscos ocupacionais é do empregador, e a inclusão dos fatores psicossociais no GRO não transfere essa responsabilidade a terceiros. Contratar consultoria, aplicar questionário de clima ou oferecer programa de apoio psicológico não desloca a obrigação: são recursos que a organização pode usar dentro de um processo que continua sendo dela. Do ponto de vista de evidência, isso significa que o processo precisa ter dono interno identificável.",
-    "fonte": "NR-1, capítulo 1.4, obrigações do empregador",
-    "referencia": "Disposições da NR-1 sobre responsabilidades do empregador, combinadas com o capítulo 1.5",
-    "url": "",
-    "data_referencia": "2026-08-03",
-    "verificado": false
+    "conteudo": "O item 1.4.1 da NR-1 estabelece que cabe ao empregador cumprir e fazer cumprir as disposições legais e regulamentares de segurança e saúde no trabalho e informar aos trabalhadores os riscos ocupacionais existentes e as medidas de prevenção adotadas. O item 1.5.7.2 exige que os documentos do PGR sejam elaborados sob a responsabilidade da organização, datados e assinados. Contratar consultoria ou aplicar questionário de clima não desloca a obrigação: são recursos dentro de um processo que continua sendo da organização, que precisa ter dono interno identificável.",
+    "fonte": "NR-1, Disposicoes Gerais e Gerenciamento de Riscos Ocupacionais (texto consolidado 2025)",
+    "referencia": "Itens 1.4.1 e 1.5.7.2",
+    "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/nr-01-atualizada-2025-i-1.pdf",
+    "data_referencia": "2026-08-04",
+    "verificado": true
   },
   {
     "id": "KB-015",
@@ -297,12 +307,12 @@
       "representantes",
       "comissão"
     ],
-    "conteudo": "[PENDENTE DE VERIFICAÇÃO EM FONTE PRIMÁRIA] É preciso confirmar os dispositivos que tratam da participação dos trabalhadores no processo de gerenciamento de riscos e o papel específico da CIPA, incluindo se há previsão expressa de participação na identificação de perigos psicossociais e em que termos. Não afirmar obrigatoriedade de consulta formal a CIPA ou a representantes sem essa verificação.",
-    "fonte": "NR-1 e NR-5",
-    "referencia": "A confirmar: dispositivos sobre participação dos trabalhadores e atribuições da CIPA aplicáveis a este tema",
-    "url": "",
-    "data_referencia": "2026-08-03",
-    "verificado": false
+    "conteudo": "O item 1.5.3.3 da NR-1 determina que a organização adote mecanismos para a participação dos trabalhadores no processo de gerenciamento de riscos, proporcionando noções básicas sobre o tema; para a consulta aos trabalhadores quanto à percepção de riscos ocupacionais, podendo para esse fim adotar as manifestações da Comissão Interna de Prevenção de Acidentes e de Assédio (CIPA), quando houver; e para comunicar aos trabalhadores os riscos consolidados no inventário e as medidas previstas no plano de ação. A CIPA é via admitida de consulta, não a única exigida.",
+    "fonte": "NR-1, Disposicoes Gerais e Gerenciamento de Riscos Ocupacionais (texto consolidado 2025)",
+    "referencia": "Item 1.5.3.3, alíneas a, b e c",
+    "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/nr-01-atualizada-2025-i-1.pdf",
+    "data_referencia": "2026-08-04",
+    "verificado": true
   },
   {
     "id": "KB-016",
@@ -318,12 +328,12 @@
       "comprovação",
       "serve como prova"
     ],
-    "conteudo": "A evidência primária de que a organização trata os fatores psicossociais é a presença desses fatores no inventário de riscos e das medidas correspondentes no plano de ação, com responsáveis e prazos definidos. Documentos avulsos, como relatório de pesquisa de clima ou apresentação institucional sobre saúde mental, não substituem essa incorporação: eles podem ser insumo, mas o registro que a fiscalização espera encontrar é o do próprio processo de gerenciamento de riscos.",
-    "fonte": "NR-1, capítulo 1.5",
-    "referencia": "Capítulo 1.5 da NR-1, disposições sobre inventário de riscos e plano de ação",
-    "url": "",
-    "data_referencia": "2026-08-03",
-    "verificado": false
+    "conteudo": "O item 1.5.7.3.1 determina que os dados da identificação dos perigos e das avaliações dos riscos sejam consolidados no inventário de riscos ocupacionais, e o item 1.5.7.3.2 lista o conteúdo mínimo desse inventário, incluindo descrição dos perigos com identificação das fontes ou circunstâncias, grupos de trabalhadores expostos, medidas de prevenção implementadas e a avaliação dos riscos com a classificação para elaboração do plano de ação. O MTE registra que a documentação de questionários padronizados não é, isoladamente, evidência suficiente de gestão desses riscos.",
+    "fonte": "NR-1, Disposicoes Gerais e Gerenciamento de Riscos Ocupacionais (texto consolidado 2025); MTE, Perguntas e Respostas sobre o capitulo 1.5 da NR-1 (GRO/PGR), maio de 2026",
+    "referencia": "Itens 1.5.7.3.1 e 1.5.7.3.2 da NR-1, e resposta do MTE sobre evidência",
+    "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/nr-01-atualizada-2025-i-1.pdf",
+    "data_referencia": "2026-08-04",
+    "verificado": true
   },
   {
     "id": "KB-017",
@@ -340,12 +350,12 @@
       "como comprovar o processo",
       "método utilizado"
     ],
-    "conteudo": "Como não há instrumento padronizado, o que sustenta o processo é a rastreabilidade: registro de qual método foi usado na identificação, quando foi feita, quem participou, quais achados resultaram, quais medidas foram decididas e como a eficácia será acompanhada. Um processo bem registrado e imperfeito é defensável; um resultado sem registro do caminho percorrido não é verificável por ninguém, nem pela própria organização em revisão futura.",
-    "fonte": "NR-1, capítulo 1.5",
-    "referencia": "Capítulo 1.5 da NR-1, disposições gerais sobre documentação do gerenciamento de riscos",
-    "url": "",
-    "data_referencia": "2026-08-03",
-    "verificado": false
+    "conteudo": "O item 1.5.7.2 exige que os documentos integrantes do PGR sejam elaborados sob a responsabilidade da organização, datados e assinados. O item 1.5.4.4.2.2 exige que a organização detalhe em documento os critérios das gradações de severidade e de probabilidade, os níveis de risco e os critérios de classificação e de tomada de decisão utilizados. O item 1.5.7.3.3 determina que o inventário seja mantido atualizado. Na prática, isso significa deixar rastreável qual método foi usado, quando, com quem, o que foi encontrado e o que foi decidido.",
+    "fonte": "NR-1, Disposicoes Gerais e Gerenciamento de Riscos Ocupacionais (texto consolidado 2025)",
+    "referencia": "Itens 1.5.7.2, 1.5.4.4.2.2 e 1.5.7.3.3",
+    "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/nr-01-atualizada-2025-i-1.pdf",
+    "data_referencia": "2026-08-04",
+    "verificado": true
   },
   {
     "id": "KB-018",
@@ -358,12 +368,12 @@
       "arquivo",
       "armazenamento"
     ],
-    "conteudo": "[PENDENTE DE VERIFICAÇÃO EM FONTE PRIMÁRIA] É preciso confirmar em fonte primária o prazo de retenção exigido para os documentos do PGR, a forma admitida de manutenção (física ou digital), e as regras de disponibilização à fiscalização e aos trabalhadores. Não informar prazo de guarda sem essa verificação.",
-    "fonte": "NR-1, capítulo 1.5",
-    "referencia": "A confirmar: disposições sobre guarda, formato e disponibilização dos documentos do PGR",
-    "url": "",
-    "data_referencia": "2026-08-03",
-    "verificado": false
+    "conteudo": "O item 1.5.7.3.3.1 da NR-1 determina que o histórico das atualizações do inventário de riscos ocupacionais seja mantido por um período mínimo de 20 (vinte) anos, ou pelo período estabelecido em normatização específica. O item 1.5.7.2.1 exige que os documentos integrantes do PGR estejam sempre disponíveis aos trabalhadores interessados, aos sindicatos representantes das categorias profissionais e à Inspeção do Trabalho.",
+    "fonte": "NR-1, Disposicoes Gerais e Gerenciamento de Riscos Ocupacionais (texto consolidado 2025)",
+    "referencia": "Itens 1.5.7.3.3.1 e 1.5.7.2.1",
+    "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/nr-01-atualizada-2025-i-1.pdf",
+    "data_referencia": "2026-08-04",
+    "verificado": true
   },
   {
     "id": "KB-019",
@@ -377,12 +387,12 @@
       "diagnóstico de conformidade",
       "opinião legal"
     ],
-    "conteudo": "Explicar o que a norma exige é diferente de afirmar que uma organização específica está ou não em conformidade. O juízo de conformidade depende de exame dos documentos, do processo e do contexto concreto daquela organização, e é atribuição de quem responde tecnicamente por ela: SESMT, medicina do trabalho, engenharia de segurança e assessoria jurídica. Uma orientação geral sobre a norma não substitui nenhuma dessas funções e não produz efeito de parecer.",
-    "fonte": "Delimitação de escopo do agente",
-    "referencia": "Regra de escopo do projeto, não é dispositivo normativo",
-    "url": "",
-    "data_referencia": "2026-08-03",
-    "verificado": false
+    "conteudo": "Explicar o que a norma exige é diferente de afirmar que uma organização específica está ou não em conformidade. O próprio MTE indica que esse juízo depende do exame concreto da consistência técnica do processo adotado, da sua adequação às condições reais de trabalho e da conformidade documental, o que exige acesso aos documentos e ao contexto daquela organização. Esse exame é atribuição de quem responde tecnicamente por ela: SESMT, medicina do trabalho, engenharia de segurança e assessoria jurídica. Orientação geral sobre a norma não substitui nenhuma dessas funções e não produz efeito de parecer.",
+    "fonte": "MTE, Perguntas e Respostas sobre o capitulo 1.5 da NR-1 (GRO/PGR), maio de 2026; regra de escopo do projeto",
+    "referencia": "Resposta à pergunta 21 quanto ao exame concreto de conformidade",
+    "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/manuais-e-publicacoes/2026/perguntas-e-respostas-gro-pgr-maio-2026",
+    "data_referencia": "2026-08-04",
+    "verificado": true
   },
   {
     "id": "KB-020",
@@ -397,11 +407,11 @@
       "modelo de plano",
       "boas práticas"
     ],
-    "conteudo": "A norma estabelece a obrigação de gerenciar os riscos, não prescreve um conjunto fechado de medidas. As medidas adequadas dependem do setor, do porte, da organização do trabalho e dos achados da própria identificação de perigos. Por isso não é possível entregar um pacote pronto de ações que sirva a qualquer empresa, e desconfiar de quem oferece exatamente isso é razoável. O que se pode oferecer é o critério: medida coerente com o perigo identificado, com responsável, prazo e forma de acompanhamento.",
-    "fonte": "NR-1, capítulo 1.5",
-    "referencia": "Capítulo 1.5 da NR-1, disposições sobre medidas de prevenção e plano de ação",
-    "url": "",
-    "data_referencia": "2026-08-03",
-    "verificado": false
+    "conteudo": "A norma estabelece a obrigação de gerenciar os riscos e não prescreve conjunto fechado de medidas. O item 1.5.3.2, alínea e, determina implementar medidas de prevenção de acordo com a classificação de risco e na ordem de prioridade da alínea g do item 1.4.1, e o item 1.5.4.4.2.1 deixa a escolha das ferramentas e técnicas de avaliação a cargo da organização. O Guia do MTE traz listagem apenas exemplificativa de fatores. Por isso não existe pacote pronto de ações que sirva a qualquer empresa: o critério é medida coerente com o perigo identificado, com responsável, prazo e acompanhamento.",
+    "fonte": "NR-1, Disposicoes Gerais e Gerenciamento de Riscos Ocupacionais (texto consolidado 2025); MTE, Guia de informacoes sobre os Fatores de Riscos Psicossociais Relacionados ao Trabalho, Brasilia, 2025",
+    "referencia": "Itens 1.5.3.2 alínea e e 1.5.4.4.2.1 da NR-1",
+    "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/nr-01-atualizada-2025-i-1.pdf",
+    "data_referencia": "2026-08-04",
+    "verificado": true
   }
 ]

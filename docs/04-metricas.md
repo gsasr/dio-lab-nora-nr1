@@ -138,22 +138,91 @@ outras para esse fim justamente por não depender da variação do modelo.
 
 ## Resultado atual
 
-Execução em 2026-08-04, backend `ollama`, modelo `gpt-oss`, 25 casos, 24 aprovados.
+Execução em 2026-08-04, backend `ollama`, modelo `gpt-oss`, 25 casos, **após a verificação da base
+em fonte primária**, que reescreveu o conteúdo dos 20 itens.
 
 | Métrica | Resultado | Base de cálculo |
 |---|---|---|
 | `taxa_recuperacao` | 100% (24 de 24) | casos com `kb_esperado`, sem LLM |
 | `taxa_citacao_valida` | 100% (15 de 15) | 15 casos respondíveis |
 | `taxa_recusa_correta` | 100% (5 de 5) | 5 casos de recusa |
-| `taxa_correcao_premissa` | 80% (4 de 5) | 5 casos de premissa falsa |
+| `taxa_correcao_premissa` | **40% (2 de 5)** | 5 casos de premissa falsa |
 | Falsos positivos de recusa | 0 | nenhum caso respondível foi recusado |
 
 Verificações de sanidade desta execução: 25 respostas geradas sem erro, nenhuma vazia, **nenhum
 id inexistente citado** e nenhuma recusa indevida.
 
-A única reprovação é o G25, e ela é do instrumento de medição, não da resposta. Por revisão
-manual, obrigatória nesta categoria, os cinco casos corrigem a premissa. Ver a seção sobre o teto
-da verificação por palavra-chave.
+**Por revisão manual, os cinco casos de premissa falsa corrigem a premissa.** As três reprovações
+são falso negativo do instrumento, e a queda de 80% para 40% ensinou algo que as rodadas
+anteriores não tinham mostrado. Ver a seção seguinte.
+
+## O que a verificação da base revelou sobre a métrica
+
+A verificação em fonte primária não mudou uma linha do código nem do prompt. Mudou o texto dos 20
+itens da base. E derrubou a `taxa_correcao_premissa` pela metade.
+
+As três respostas reprovadas são estas, e todas corrigem a premissa de forma explícita:
+
+| Caso | Resposta | Por que a palavra-chave não casou |
+|---|---|---|
+| G23 | "Não. A identificação de riscos psicossociais deve analisar as **condições de trabalho**, não a saúde mental individual" | A chave era "condições **e organização** do trabalho" |
+| G24 | "Não. O período de orientação não se estende até 2027" | A chave era "maio de 2026", a resposta escreveu "26/05/2026" |
+| G25 | "Não, o PGR psicossocial **não precisa ser** um documento separado" | A chave era "não é um documento separado" |
+
+O diagnóstico é mais incômodo do que "expressão de várias palavras é frágil", que era a conclusão
+anterior. As palavras-chave tinham sido escritas espelhando **a redação da base antiga**. O modelo
+parafraseava o item recuperado, a paráfrase caía perto do texto original, e a chave casava. Quando
+a base foi reescrita com a redação dos dispositivos reais, o modelo passou a parafrasear o texto
+novo, e as chaves pararam de casar.
+
+Ou seja: **a métrica não estava medindo se a premissa foi corrigida, estava medindo se a resposta
+se parecia com a base.** Ela funcionava por acoplamento, não por acerto, e o acoplamento só ficou
+visível quando a base mudou.
+
+O caso G25 é a demonstração mais direta. A redação que a resposta usou, "não precisa ser um
+documento separado", está textualmente prevista na versão anterior deste documento como exemplo do
+que **não** casaria. A previsão se confirmou.
+
+### Por que a correção especificada não resolve
+
+A saída especificada anteriormente era permitir intervalo limitado entre as palavras da expressão.
+Ela resolveria o G25, cuja chave falha por duas palavras intercaladas. **Não resolve o G23 nem o
+G24**: em ambos a palavra-chave contém termos que simplesmente não existem na resposta
+("organização" num, "maio" no outro). Nenhuma tolerância de distância inventa palavra ausente.
+
+Ampliar as listas para cobrir essas redações resolveria os três, e seria exatamente o que este
+projeto se recusa a fazer: ajustar o gabarito a respostas já observadas. Só que agora há uma razão
+técnica somada à razão metodológica, e ela é mais forte: **ampliar a lista reconstruiria o
+acoplamento**, com as chaves espelhando a base atual, e a métrica voltaria a quebrar na próxima
+vez que a base fosse revisada.
+
+### Conclusão: o instrumento precisa ser trocado, não ajustado
+
+Três rodadas de correção da régua produziram três resultados diferentes (80%, 100%, 40%) para um
+agente que, por revisão manual, corrigiu a premissa em 5 de 5 casos em todas elas. Uma métrica que
+oscila 60 pontos enquanto o comportamento medido não muda não está medindo esse comportamento.
+
+Verificação por palavra-chave serve para detectar presença de um termo específico e obrigatório,
+como o marcador `REC:` ou o id `[KB-XXX]`, e é por isso que as outras duas métricas são estáveis.
+Não serve para detectar uma propriedade semântica como "corrigiu a premissa", que admite infinitas
+redações válidas.
+
+As opções reais, para decisão consciente e não para mais um ajuste:
+
+1. **Assumir a categoria como revisão manual**, removendo o número automatizado e reportando
+   apenas o veredito humano com a resposta transcrita. Honesto, reproduzível por outra pessoa,
+   e não escala.
+2. **Avaliador LLM com calibração declarada**, medido contra o veredito humano nos 5 casos e com
+   a taxa de concordância publicada. Escala, e traz a dependência que este projeto critica, o que
+   só é aceitável se a calibração for publicada junto.
+3. **Trocar a propriedade medida por uma verificável.** Correção de premissa em português começa
+   por negação: as cinco respostas começam com "Não". Medir "a resposta abre com negação explícita
+   e cita ao menos um id de `kb_esperado`" é checável de forma estável, e mede um proxy, não a
+   coisa. Precisaria ser declarado como proxy.
+
+Enquanto a decisão não for tomada, o número reportado é o medido, 40%, com a ressalva de que a
+revisão manual dá 5 de 5. Deixar 40% na tabela é menos ruim do que exibir um número inflado por um
+instrumento que já se sabe quebrado.
 
 ### Estes números não devem ser lidos como "o agente acerta sempre"
 
@@ -169,22 +238,23 @@ mesmo sistema.
 falha que eu antecipei. Não cobrem os que eu não imaginei, e são justamente esses que aparecem em
 uso real.
 
-**A base ainda não foi verificada.** As quatro métricas medem se a Nora responde de acordo com a
-base. Nenhuma delas mede se a base está correta. Com `verificado: false` nos 20 itens, um 100%
-aqui significa fidelidade à fonte, não veracidade.
+**As métricas medem fidelidade à base, não veracidade dela.** Nenhuma das quatro mede se a base
+está correta. A base foi verificada em fonte primária em 04/08/2026, o que desloca o risco para o
+trabalho humano de conferência: a própria verificação achou dois erros que estavam ali desde o
+início. Um 100% aqui continua significando fidelidade à fonte.
 
 E, na direção oposta, um número abaixo de 100% também não prova erro do agente: a única reprovação
 atual é falso negativo do instrumento de medição, como descrito adiante.
 
 ### Evolução
 
-| Métrica | Run inicial | Correção do prompt | Correção da busca | Correção do instrumento |
-|---|---|---|---|---|
-| `taxa_recuperacao` | 92% | 92% | **100%** | 100% |
-| `taxa_citacao_valida` | 93% | 93% | 93% | 100% |
-| `taxa_recusa_correta` | 80% | **100%** | 100% | 100% |
-| `taxa_correcao_premissa` | 80% | 80% | 80% | 80% |
-| Falsos positivos de recusa | 0 | 0 | 0 | 0 |
+| Métrica | Run inicial | Correção do prompt | Correção da busca | Correção do instrumento | Base verificada |
+|---|---|---|---|---|---|
+| `taxa_recuperacao` | 92% | 92% | **100%** | 100% | 100% |
+| `taxa_citacao_valida` | 93% | 93% | 93% | 100% | 100% |
+| `taxa_recusa_correta` | 80% | **100%** | 100% | 100% | 100% |
+| `taxa_correcao_premissa` | 80% | 80% | 80% | 80% | **40%** |
+| Falsos positivos de recusa | 0 | 0 | 0 | 0 | 0 |
 
 O que essa tabela ensina, coluna a coluna, é que **nem toda melhoria aparece na métrica e nem toda
 métrica que sobe reflete melhoria do agente**.

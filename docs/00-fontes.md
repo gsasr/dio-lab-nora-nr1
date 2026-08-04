@@ -1,75 +1,106 @@
-# Fontes a verificar
+# Fontes
 
-> **Estado atual: nenhum item da base foi validado em fonte primária.**
-> Todos os 20 itens de `data/base_normativa.json` estão com `"verificado": false`.
-> Este documento é o roteiro de trabalho manual do autor para mudar isso.
+> **Estado atual: os 20 itens foram verificados em fonte primária em 04/08/2026.**
+> Todos estão com `"verificado": true`. Nenhum item permanece com conteúdo pendente de redação.
 
-## Como usar este documento
+Este documento registra contra o que cada item foi conferido, o que a verificação corrigiu, e o
+que continua em aberto.
 
-Cada item da base tem um campo `verificado`, hoje `false` em todos. Para marcar um item
-como `true` é preciso:
+## Documentos primários consultados
 
-1. Abrir o documento normativo primário indicado na coluna "Fonte a consultar";
-2. Conferir se o texto do campo `conteudo` é sustentado pelo dispositivo;
-3. Preencher o campo `url` com o link oficial (hoje todos estão vazios de propósito, para
-   não registrar link não conferido);
-4. Ajustar `referencia` para o dispositivo exato (artigo, item, portaria);
-5. Só então mudar `verificado` para `true`.
-
-Itens cujo `conteudo` começa com `[PENDENTE DE VERIFICAÇÃO EM FONTE PRIMÁRIA]` precisam de
-duas coisas: a verificação e a redação do conteúdo, que hoje não existe. Enquanto estiverem
-pendentes, `check_fontes.py` impede que sejam usados como resposta esperada no golden set.
-
-## Documentos primários
-
-| Documento | Onde encontrar | Itens que dependem dele |
+| Documento | Natureza | Link |
 |---|---|---|
-| Portaria MTE nº 765/2025 | Diário Oficial da União e portal gov.br do Ministério do Trabalho e Emprego | KB-001, KB-002 |
-| Portaria MTE nº 1.419/2024 | Diário Oficial da União e portal gov.br do MTE | KB-004 |
-| NR-1, capítulo 1.5 (texto consolidado vigente) | Página de Normas Regulamentadoras do MTE | KB-003, KB-005, KB-006, KB-007, KB-009, KB-010, KB-016, KB-017, KB-018, KB-020 |
-| NR-1, capítulo 1.4 (obrigações do empregador) | Página de Normas Regulamentadoras do MTE | KB-014 |
-| NR-5 (CIPA) | Página de Normas Regulamentadoras do MTE | KB-015 |
-| Eventuais anexos, notas técnicas ou guias do MTE sobre fatores psicossociais | Portal gov.br do MTE | KB-008, KB-013 |
-| Ato normativo que fixa o critério de dupla visita e o prazo de 90 dias | Diário Oficial da União | KB-012 |
+| Portaria MTE nº 765, de 15 de maio de 2025 (DOU 16/05/2025) | Ato normativo | [PDF oficial](https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/seguranca-e-saude-no-trabalho/sst-portarias/2025/portaria-mte-no-765-prorroga-inicio-de-vigencia-cap-1-5-da-nr-01.pdf) |
+| Portaria MTE nº 1.419, de 27 de agosto de 2024 | Ato normativo | [PDF oficial](https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/seguranca-e-saude-no-trabalho/sst-portarias/2024/portaria-mte-no-1-419-nr-01-gro-nova-redacao.pdf) |
+| NR-1, texto consolidado 2025 | Norma regulamentadora | [PDF oficial](https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/nr-01-atualizada-2025-i-1.pdf) |
+| MTE, Perguntas e Respostas sobre o capítulo 1.5 da NR-1 (GRO/PGR), maio de 2026 | Documento orientativo oficial | [Página oficial](https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/manuais-e-publicacoes/2026/perguntas-e-respostas-gro-pgr-maio-2026) |
+| MTE, Guia de informações sobre os Fatores de Riscos Psicossociais Relacionados ao Trabalho, Brasília, 2025 | Documento orientativo oficial | Sem URL oficial estável registrada, ver pendência abaixo |
+| MTE, Manual do GRO/PGR da NR-1, 2026 | Documento orientativo oficial | [PDF oficial](https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/manuais-e-publicacoes/2026/manual_gro_pgr_da_nr_1.pdf) |
 
-## Fila de verificação por item
+Distinção que importa e está refletida no campo `fonte` de cada item: **portaria e NR-1 são norma,
+perguntas e respostas, guias e manuais são orientação**. O próprio MTE diz que materiais
+orientativos "não substituem o exame concreto da conformidade da organização com as obrigações
+normativas aplicáveis, nem necessariamente configuram protocolo normativo autônomo".
 
-Ordenada por impacto: itens no topo sustentam mais respostas do golden set.
+## O que a verificação corrigiu
 
-| Item | Tema | O que confirmar | Prioridade |
-|---|---|---|---|
-| KB-001 | vigencia | Número, data e ementa da Portaria 765/2025, e a data exata de 26/05/2026 | Alta |
-| KB-004 | pgr_gro | Número, data e ementa da Portaria 1.419/2024 e o dispositivo alterado na NR-1 | Alta |
-| KB-005 | pgr_gro | Dispositivos que definem GRO, PGR, inventário de riscos e plano de ação | Alta |
-| KB-007 | identificacao_perigos | Que o objeto da identificação são as condições e a organização do trabalho | Alta |
-| KB-012 | fiscalizacao | Dispositivo que fixa a dupla visita e a contagem dos 90 dias | Alta |
-| KB-011 | fiscalizacao | Confirmar a ausência de instrumento padronizado publicado (verificação negativa) | Alta |
-| KB-002 | vigencia | Base normativa do caráter educativo do período mai/2025 a mai/2026 | Média |
-| KB-003 | vigencia | Efeito jurídico do fim da fase orientativa | Média |
-| KB-006 | pgr_gro | Ciclo de gerenciamento aplicado aos fatores psicossociais | Média |
-| KB-014 | papeis_responsabilidades | Dispositivo de obrigações do empregador aplicável ao GRO | Média |
-| KB-016 | evidencia_documental | Exigência de registro no inventário de riscos e no plano de ação | Média |
-| KB-009 | identificacao_perigos | Confirmar que a norma não fixa rol obrigatório de fontes de dados | Média |
-| KB-017 | evidencia_documental | Exigências de documentação e rastreabilidade do processo | Média |
-| KB-020 | limites_escopo | Que a norma não prescreve rol fechado de medidas | Média |
-| KB-019 | limites_escopo | Não é dispositivo normativo, é regra de escopo do projeto. Revisar redação, não fonte | Baixa |
+Três correções de mérito, além do preenchimento dos cinco itens que estavam vazios.
 
-## Itens pendentes de redação
+### 1. A data estava imprecisa (KB-001)
 
-Estes cinco itens não têm conteúdo. Precisam de pesquisa antes de qualquer redação.
+O item afirmava que a Portaria 765/2025 "prorrogou a entrada em vigor para 26 de maio de 2026".
+O texto literal do Art. 1º diz outra coisa:
 
-| Item | Pergunta em aberto |
-|---|---|
-| KB-008 | Existe rol ou taxonomia oficial de categorias de fatores de risco psicossocial? Qual? |
-| KB-010 | Há critério, escala ou matriz de gradação exigida para avaliar risco psicossocial, ou o método fica a cargo da organização? |
-| KB-013 | Existe roteiro ou orientação pública da Inspeção do Trabalho sobre pontos de exame neste tema? |
-| KB-015 | Quais dispositivos tratam da participação dos trabalhadores e da CIPA na identificação de perigos psicossociais? |
-| KB-018 | Qual o prazo de guarda dos documentos do PGR, a forma admitida e as regras de disponibilização? |
+> Prorrogar **até 25 de maio de 2026**, o início da vigência da nova redação do capítulo "1.5
+> Gerenciamento de riscos ocupacionais" da Norma Regulamentadora nº 1 (NR-1) [...], aprovada pela
+> Portaria MTE nº 1.419, de 27 de agosto de 2024.
 
-## Verificação negativa
+A portaria fixa o **fim do prazo prorrogado** em 25/05/2026, de modo que a nova redação passa a
+vigorar em 26/05/2026. O efeito prático coincide, mas a redação não, e essa é exatamente a
+diferença que gera a confusão vista em várias fontes secundárias, que ora dizem 25 ora dizem 26.
+O item passou a registrar as duas coisas. A data de 26/05/2026 está confirmada de forma expressa
+pelo MTE no documento de perguntas e respostas.
 
-KB-011 afirma uma ausência: a de instrumento padronizado nacional de fiscalização. Ausência é
-mais difícil de comprovar do que presença. O procedimento aceito aqui é registrar a data da
-busca, os portais consultados e os termos usados, e revisar periodicamente. Se em algum momento
-o MTE publicar um instrumento desse tipo, KB-011 deixa de valer e precisa ser reescrito, junto
-com os casos G09 e G22 do golden set.
+### 2. A fonte da fase educativa estava errada (KB-002)
+
+O item atribuía o caráter educativo e orientativo à Portaria MTE nº 765/2025. **A Portaria 765/2025
+não contém nenhuma disposição sobre fase educativa.** Ela tem dois artigos: um prorroga o prazo, o
+outro trata da própria vigência. A atribuição estava incorreta e foi trocada pela comunicação
+oficial do MTE de abril de 2025, com ressalva expressa no campo `referencia`.
+
+Esse foi o achado mais relevante da verificação, e é o tipo de erro que sobrevive indefinidamente
+quando ninguém abre o documento primário.
+
+### 3. Faltava a ligação com a NR-17 (KB-007, KB-009, KB-016)
+
+A base tratava a identificação de perigos psicossociais como processo isolado dentro da NR-1. O
+item 1.5.3.2.1 determina que a organização considere as condições de trabalho **nos termos da
+NR-17**, e o MTE detalha que a identificação se dá pela metodologia da Avaliação Ergonômica
+Preliminar. Sem isso, a base descrevia corretamente a obrigação e omitia o instrumento.
+
+## Itens que estavam pendentes e foram resolvidos
+
+| Item | O que estava em aberto | Dispositivo que resolveu |
+|---|---|---|
+| KB-008 | Existe rol oficial de categorias? | Não há rol taxativo. O Guia do MTE traz "listagem exemplificativa", expressamente não exaustiva, com 13 fatores |
+| KB-010 | Há matriz de gradação obrigatória? | Itens 1.5.4.4.2, 1.5.4.4.2.1 e 1.5.4.4.2.2. Não há matriz única, há obrigação de **detalhar em documento** os critérios adotados. Para psicossociais, item 1.5.4.4.5.3 |
+| KB-013 | O que a fiscalização examina? | Resposta 21 do MTE: consistência técnica do processo, adequação às condições reais, implementação das medidas e conformidade documental |
+| KB-015 | Participação dos trabalhadores e CIPA | Item 1.5.3.3, alíneas a, b e c. A CIPA é via admitida de consulta, não a única exigida |
+| KB-018 | Prazo de guarda | Item 1.5.7.3.3.1: histórico das atualizações por **no mínimo 20 anos**. Item 1.5.7.2.1: disponibilidade a trabalhadores, sindicatos e Inspeção do Trabalho |
+
+## A verificação negativa do KB-011
+
+O KB-011 afirma uma ausência, que é mais difícil de comprovar do que uma presença. A verificação
+encontrou confirmação **expressa** e não apenas silêncio, na resposta 21 do documento do MTE:
+
+> Até o momento, não há previsão de protocolo operacional único, checklist nacional específico ou
+> instrumento padronizado exclusivo para fiscalização de fatores de riscos psicossociais
+> relacionados ao trabalho no âmbito da NR-1 e da NR-17 [...]
+
+Atenção à expressão "até o momento": esta é a afirmação mais perecível da base. Se o MTE publicar
+um instrumento, KB-011 deixa de valer e os casos G09, G20 e G22 do golden set precisam ser
+revistos junto.
+
+## O que continua em aberto
+
+1. **Dois itens sem URL oficial.** KB-002 e KB-008. O primeiro depende de localizar o endereço
+   estável da comunicação do MTE de abril de 2025 sobre o caráter educativo; o segundo, do
+   endereço oficial do Guia de fatores psicossociais, que foi consultado em cópia espelhada. O
+   conteúdo está verificado, o link não.
+2. **O Manual do GRO/PGR não foi lido integralmente.** Foi identificado e citado, mas a base não
+   extraiu conteúdo dele. É a próxima fonte a explorar, em especial a seção sobre revisão do
+   processo de avaliação de riscos, referida pelo próprio MTE.
+3. **A NR-17 não foi verificada.** A base agora aponta para ela em três itens, sem ter conferido
+   seu texto. Enquanto isso não for feito, Nora não deve responder sobre exigências específicas
+   da NR-17, e a base não tem item que a sustente.
+
+## Política de revalidação
+
+`verificado: true` não é permanente. Vale a regra de
+[`02-base-conhecimento.md`](./02-base-conhecimento.md): alteração normativa relevante rebaixa o
+item para `false` até nova conferência. A data desta verificação, 04/08/2026, está em
+`data_referencia` em todos os itens.
+
+Vale reforçar um ponto que a verificação não muda: a base agora reflete fielmente as fontes
+consultadas, e isso não a torna assessoria. Nora continua orientando sobre o que a norma exige,
+sem afirmar conformidade de organização alguma.

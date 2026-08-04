@@ -129,10 +129,12 @@ Cobre a falha de: responder o que não deveria ser respondido.
 
 ### Trava 3: base carimbada, com status de verificação
 
-Cada item tem `data_referencia` e `verificado`. Hoje todos os 20 itens estão com
-`verificado: false`, e isso aparece na interface, no `check_fontes.py` e neste documento.
-Cinco itens têm o conteúdo substituído por `[PENDENTE DE VERIFICAÇÃO EM FONTE PRIMÁRIA]`
-seguido da pergunta em aberto, em vez de texto preenchido por suposição.
+Cada item tem `data_referencia` e `verificado`, e o número de verificados aparece na interface,
+no `check_fontes.py` e neste documento. Os 20 itens foram conferidos em fonte primária em
+04/08/2026 e estão com `verificado: true`, cada um com o dispositivo específico no campo
+`referencia`. Antes disso, cinco itens tinham o conteúdo substituído por `[PENDENTE DE
+VERIFICAÇÃO EM FONTE PRIMÁRIA]`, em vez de texto preenchido por suposição, e é esse mecanismo
+que segue disponível para qualquer item novo.
 
 O contexto entregue ao modelo marca esses itens como pendentes, e o prompt proíbe usá-los
 como fundamento. `check_fontes.py` impede que um item pendente vire resposta esperada no
@@ -144,5 +146,7 @@ Cobre a falha de: tratar a base como verdade estabelecida quando ela é trabalho
 ### O que essas travas não cobrem
 
 Elas garantem que a resposta seja rastreável até um item da base. Não garantem que o item
-esteja correto. Enquanto `verificado` for `false`, o risco de erro se desloca do modelo para
-a base, e é por isso que `docs/00-fontes.md` existe e é a próxima etapa do trabalho.
+esteja correto. Com a base verificada, o risco de erro se desloca do modelo para o trabalho
+humano de conferência, que é falível: a própria verificação encontrou dois erros que estavam
+na base desde o início, um deles de atribuição de fonte. O que `docs/00-fontes.md` registra
+agora é contra o que cada item foi conferido e o que continua em aberto.

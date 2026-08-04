@@ -57,26 +57,27 @@ Roteiro para gravação. Tempo indicado por bloco, total de 3 minutos.
 > Um comando roda a avaliação inteira e gera um relatório. Isso é reproduzível, ao contrário de
 > "testei e pareceu bom".
 >
-> Tem mais uma coisa, e essa é a que eu mais defendo: dos 20 itens da base, zero estão verificados
-> em fonte primária hoje, e cinco estão explicitamente vazios, marcados como pendentes. Isso
-> aparece na tela, no validador e na documentação. A base declara o próprio estado em vez de
-> fingir autoridade que ainda não tem.
+> Tem mais uma coisa, e essa é a que eu mais defendo: cada item da base tem carimbo de data e
+> status de verificação, e isso aparece na tela, no validador e na documentação. Enquanto os itens
+> não estavam conferidos, o projeto mostrava zero verificados e deixava cinco explicitamente
+> vazios, em vez de preencher lacuna com suposição. Quando a conferência foi feita, ela achou dois
+> erros que estavam ali desde o começo, incluindo uma fonte atribuída à portaria errada. É esse o
+> ponto: a base declara o próprio estado, e é isso que permite descobrir que ela estava errada.
 
 ## Bloco 5: escopo e fechamento (20 segundos)
 
-> O que fica de fora, de propósito: não é produto, é projeto de estudo. A base não está verificada,
-> a busca é lexical e não capta paráfrase, não há autenticação, não há multiusuário, não há
-> integração com sistema de SST, e não há dado de empresa real, o exemplo usado é fictício.
+> O que fica de fora, de propósito: não é produto, é projeto de estudo. São 20 itens de base, a
+> busca é lexical e depende de vocabulário previsto, não há autenticação, não há multiusuário, não
+> há integração com sistema de SST, e não há dado de empresa real, o exemplo usado é fictício.
 >
-> A próxima etapa não é adicionar recurso, é verificar os 20 itens em fonte primária. Enquanto isso
-> não estiver feito, o rigor está na engenharia e ainda não está no conteúdo, e o projeto diz isso
-> na cara de quem usa.
+> A próxima etapa não é adicionar recurso, é ampliar a cobertura e conferir a NR-17, para a qual a
+> base hoje aponta sem ter verificado. O projeto diz isso na cara de quem usa, em vez de esconder.
 
 ## Checklist de gravação
 
 - [ ] Duração dentro de 3 minutos
 - [ ] Demonstração ao vivo de uma resposta com citação e de uma recusa
-- [ ] Mostrar a sidebar com "0 / 20 itens verificados" na tela
+- [ ] Mostrar a sidebar com a contagem de itens verificados e a data de referência na tela
 - [ ] Mostrar a saída de `python src/eval.py` ou o `out/eval_report.md`
 - [ ] Áudio limpo, sem ruído de fundo
 - [ ] Nenhuma tela com dado de empresa real, usar apenas `data/empresa_exemplo.json`

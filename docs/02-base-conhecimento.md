@@ -14,11 +14,11 @@ o tema exige.
   "titulo": "Prazo de vigência da nova redação do capítulo 1.5 da NR-1",
   "termos_busca": ["prazo", "vigência", "entrada em vigor", "prorrogação"],
   "conteudo": "texto explicativo objetivo, de 3 a 8 linhas",
-  "fonte": "Portaria MTE nº 765/2025",
-  "referencia": "dispositivo, artigo, item ou portaria específica",
-  "url": "",
-  "data_referencia": "2026-08-03",
-  "verificado": false
+  "fonte": "Portaria MTE nº 765, de 15 de maio de 2025",
+  "referencia": "Art. 1º",
+  "url": "https://www.gov.br/trabalho-e-emprego/...",
+  "data_referencia": "2026-08-04",
+  "verificado": true
 }
 ```
 
@@ -29,11 +29,11 @@ o tema exige.
 | `titulo` | Frase curta que descreve o item. Recebe o maior peso na busca lexical |
 | `termos_busca` | Vocabulário alternativo pelo qual o item deve ser encontrado. Lista obrigatória e não vazia, com o mesmo peso do título. Ver a seção sobre a busca |
 | `conteudo` | O texto que vai ao modelo. De 3 a 8 linhas, objetivo, sem hedge decorativo |
-| `fonte` | Nome do documento normativo. Obrigatório, inclusive em item pendente |
-| `referencia` | Dispositivo específico. Em item ainda não verificado, descreve o que precisa ser confirmado |
-| `url` | Link oficial. **Hoje vazio em todos os itens**, de propósito: link não conferido é passivo, não ativo |
+| `fonte` | Nome do documento, com número e data quando houver. Obrigatório, inclusive em item pendente. Distingue norma (portaria, NR) de orientação (guia, manual, perguntas e respostas) |
+| `referencia` | Dispositivo específico (artigo, item numerado, pergunta do documento oficial). Em item ainda não verificado, descreve o que precisa ser confirmado |
+| `url` | Link oficial. Preenchido apenas depois de aberto e conferido: link não verificado é passivo, não ativo. **Hoje preenchido em 18 dos 20 itens** |
 | `data_referencia` | Data de corte da informação, ou seja, a data até a qual o conteúdo foi compilado. Não é a data de publicação do ato normativo |
-| `verificado` | `true` apenas após conferência no documento primário. **Hoje `false` em todos os 20 itens** |
+| `verificado` | `true` apenas após conferência no documento primário. **Hoje `true` nos 20 itens, conferidos em 04/08/2026** |
 
 ### Temas
 
@@ -53,7 +53,8 @@ Três consequências práticas:
 
 1. **Não preencher lacuna com suposição.** Onde o conteúdo não é sustentável, o campo `conteudo`
    recebe `[PENDENTE DE VERIFICAÇÃO EM FONTE PRIMÁRIA]` seguido da pergunta exata em aberto.
-   Cinco dos 20 itens estão nesse estado hoje: KB-008, KB-010, KB-013, KB-015 e KB-018.
+   Nenhum item está nesse estado hoje. Cinco estiveram (KB-008, KB-010, KB-013, KB-015 e KB-018)
+   até a verificação de 04/08/2026, e o mecanismo segue disponível para qualquer item novo.
 2. **Nível de generalidade honesto.** O conteúdo é escrito no nível que a fonte sustenta. Onde se
    sabe que existe uma exigência mas não o seu detalhamento, o item afirma a exigência e para
    ali, em vez de detalhar por conta própria.
@@ -66,26 +67,31 @@ Três consequências práticas:
 | Indicador | Valor |
 |---|---|
 | Total de itens | 20 |
-| Verificados em fonte primária | 0 |
-| Com conteúdo pendente de redação | 5 |
-| Com `url` preenchida | 0 |
-| Data de corte | 2026-08-03 |
+| Verificados em fonte primária | 20 |
+| Com conteúdo pendente de redação | 0 |
+| Com `url` preenchida | 18 |
+| Data de corte | 2026-08-04 |
 
-Zero verificados é um dado, não um defeito escondido. O projeto expõe esse número na interface,
-no validador e na documentação, porque uma base não verificada apresentada como verificada é
+O projeto expõe esse número na interface, no validador e na documentação, e o expunha do mesmo
+jeito quando ele era zero, porque uma base não verificada apresentada como verificada é
 exatamente o problema que a Nora existe para não reproduzir.
+
+A verificação valeu a pena por um motivo concreto: ela **achou dois erros** que estavam na base
+desde o início. O mais grave era de proveniência, uma disposição atribuída a uma portaria que não
+a contém. Estão registrados em [`00-fontes.md`](./00-fontes.md), junto com o que continua em
+aberto, incluindo os dois itens ainda sem URL oficial.
 
 ## Cobertura por tema
 
-| Tema | Itens | Pendentes |
+| Tema | Itens | Fonte predominante |
 |---|---|---|
-| `vigencia` | KB-001, KB-002, KB-003 | nenhum |
-| `pgr_gro` | KB-004, KB-005, KB-006 | nenhum |
-| `identificacao_perigos` | KB-007, KB-008, KB-009, KB-010 | KB-008, KB-010 |
-| `fiscalizacao` | KB-011, KB-012, KB-013 | KB-013 |
-| `papeis_responsabilidades` | KB-014, KB-015 | KB-015 |
-| `evidencia_documental` | KB-016, KB-017, KB-018 | KB-018 |
-| `limites_escopo` | KB-019, KB-020 | nenhum |
+| `vigencia` | KB-001, KB-002, KB-003 | Portarias 765/2025 e 1.419/2024 |
+| `pgr_gro` | KB-004, KB-005, KB-006 | NR-1, itens 1.5.3 e 1.5.7 |
+| `identificacao_perigos` | KB-007, KB-008, KB-009, KB-010 | NR-1, itens 1.5.3.2.1 e 1.5.4, e Guia do MTE |
+| `fiscalizacao` | KB-011, KB-012, KB-013 | Perguntas e respostas do MTE |
+| `papeis_responsabilidades` | KB-014, KB-015 | NR-1, itens 1.4.1, 1.5.3.3 e 1.5.7.2 |
+| `evidencia_documental` | KB-016, KB-017, KB-018 | NR-1, item 1.5.7 |
+| `limites_escopo` | KB-019, KB-020 | NR-1 e delimitação do projeto |
 
 ## Dados auxiliares
 

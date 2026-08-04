@@ -53,11 +53,11 @@ recuperado, a pergunta e a instrução de fechamento.
 ```text
 CONTEXTO (itens da base normativa):
 
-[KB-001] Prazo de vigência da nova redação do capítulo 1.5 da NR-1 | fonte: Portaria MTE nº 765/2025 | referência: ... | data de referência: 2026-08-03
-A Portaria MTE nº 765/2025 prorrogou a entrada em vigor da nova redação do capítulo 1.5 da NR-1 para 26 de maio de 2026. ...
+[KB-001] Prazo de vigência da nova redação do capítulo 1.5 da NR-1 | fonte: Portaria MTE nº 765, de 15 de maio de 2025 | referência: Art. 1º | data de referência: 2026-08-04
+A Portaria MTE nº 765, de 15 de maio de 2025 (DOU de 16/05/2025), prorrogou "até 25 de maio de 2026" o início da vigência da nova redação do capítulo 1.5 da NR-1 ...
 
-[KB-013] O que a auditoria fiscal examina neste tema | fonte: ... | data de referência: 2026-08-03 | STATUS: PENDENTE DE VERIFICAÇÃO
-[PENDENTE DE VERIFICAÇÃO EM FONTE PRIMÁRIA] É preciso confirmar ...
+[KB-013] O que a auditoria fiscal examina neste tema | fonte: MTE, Perguntas e Respostas sobre o capítulo 1.5 da NR-1 (GRO/PGR), maio de 2026 | referência: Respostas às perguntas 19 e 21 | data de referência: 2026-08-04
+Segundo o MTE, a fiscalização tende a observar a consistência técnica do processo de GRO ...
 
 PERGUNTA DO USUÁRIO:
 Qual é o prazo de vigência da nova redação do capítulo 1.5 da NR-1?
@@ -69,7 +69,8 @@ Dois detalhes importam:
 
 - Itens pendentes entram no contexto **marcados** com `STATUS: PENDENTE DE VERIFICAÇÃO`. Eles não
   são escondidos do modelo, porque o modelo precisa saber que o assunto existe e está em aberto.
-  O que ele não pode é usá-los como fundamento.
+  O que ele não pode é usá-los como fundamento. Após a verificação de 04/08/2026 nenhum item está
+  nesse estado, e o exemplo acima é ilustrativo: o mecanismo continua ativo para itens novos.
 - Quando a busca não recupera nada, o bloco vira `CONTEXTO: nenhum item da base foi recuperado
   para esta pergunta.`, que empurra a resposta para a recusa.
 
