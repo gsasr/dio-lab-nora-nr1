@@ -18,8 +18,16 @@ from pathlib import Path
 CAMINHO_BASE = Path(__file__).resolve().parent.parent / "data" / "base_normativa.json"
 
 PESO_TITULO = 3
+PESO_TERMOS = 3
 PESO_TEMA = 2
 PESO_CORPO = 1
+
+# Dois termos casam quando compartilham um prefixo desse tamanho. É um
+# substituto barato para stemming: resolve "registrar" contra "registro" e
+# "psicossociais" contra "psicossocial" sem tabela de sufixos nem dependência
+# externa. Cinco caracteres é curto o bastante para pegar flexão e longo o
+# bastante para não aproximar palavras de raízes diferentes.
+TAMANHO_PREFIXO = 5
 
 MARCADOR_PENDENTE = "[PENDENTE"
 
@@ -86,10 +94,34 @@ def item_pendente(item: dict) -> bool:
     return item.get("conteudo", "").lstrip().startswith(MARCADOR_PENDENTE)
 
 
+def _prefixo_comum(primeiro: str, segundo: str) -> int:
+    """Conta quantos caracteres iniciais duas palavras têm em comum."""
+    tamanho = 0
+    for caractere_a, caractere_b in zip(primeiro, segundo):
+        if caractere_a != caractere_b:
+            break
+        tamanho += 1
+    return tamanho
+
+
+def _casa(termo: str, tokens: set[str]) -> bool:
+    """Indica se o termo aparece no conjunto, aceitando variação de flexão."""
+    if termo in tokens:
+        return True
+    if len(termo) < TAMANHO_PREFIXO:
+        return False
+    return any(
+        len(outro) >= TAMANHO_PREFIXO
+        and _prefixo_comum(termo, outro) >= TAMANHO_PREFIXO
+        for outro in tokens
+    )
+
+
 def _pontuar(item: dict, termos: list[str]) -> int:
     """Calcula o score de um item para os termos da pergunta."""
     titulo = set(tokenizar(item.get("titulo", "")))
     tema = set(tokenizar(item.get("tema", "")))
+    busca = set(tokenizar(" ".join(item.get("termos_busca", []))))
     corpo = set(
         tokenizar(
             " ".join(
@@ -104,11 +136,13 @@ def _pontuar(item: dict, termos: list[str]) -> int:
 
     score = 0
     for termo in set(termos):
-        if termo in titulo:
+        if _casa(termo, titulo):
             score += PESO_TITULO
-        if termo in tema:
+        if _casa(termo, busca):
+            score += PESO_TERMOS
+        if _casa(termo, tema):
             score += PESO_TEMA
-        if termo in corpo:
+        if _casa(termo, corpo):
             score += PESO_CORPO
     return score
 

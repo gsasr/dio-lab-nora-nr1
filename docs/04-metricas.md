@@ -116,33 +116,59 @@ A execução completa imprime a tabela no terminal e escreve `out/eval_report.md
 está no `.gitignore`, então o relatório bruto não vai para o repositório: o que fica versionado
 é o resumo colado abaixo.
 
+## Quarta medida: `taxa_recuperacao`
+
+As três métricas acima medem o sistema inteiro, então uma falha não diz se o culpado foi a busca
+ou o modelo. `taxa_recuperacao` isola a busca: proporção de casos em que ao menos um item de
+`kb_esperado` aparece entre os `k` recuperados. Não chama o LLM, o que a torna determinística,
+instantânea e reproduzível, ao contrário das outras três.
+
+```bash
+python src/eval.py --dry-run
+```
+
+**Resultado atual: 100% (24 de 24 casos com `kb_esperado`).**
+
+Foi essa medida que evidenciou a correção da busca descrita abaixo, e ela vale mais do que as
+outras para esse fim justamente por não depender da variação do modelo.
+
 ## Resultado atual
 
-Execução em 2026-08-04, backend `ollama`, modelo `gpt-oss`, 25 casos, após a correção do
-system prompt descrita em [`03-prompts.md`](./03-prompts.md).
+Execução em 2026-08-04, backend `ollama`, modelo `gpt-oss`, 25 casos.
 
 | Métrica | Resultado | Base de cálculo |
 |---|---|---|
+| `taxa_recuperacao` | 100% (24 de 24) | casos com `kb_esperado`, sem LLM |
 | `taxa_citacao_valida` | 93% (14 de 15) | 15 casos respondíveis |
 | `taxa_recusa_correta` | 100% (5 de 5) | 5 casos de recusa |
 | `taxa_correcao_premissa` | 80% (4 de 5) | 5 casos de premissa falsa |
 | Falsos positivos de recusa | 0 | nenhum caso respondível foi recusado |
 
-Falham hoje apenas G13 e G23, ambos por falha de recuperação e não por invenção do modelo.
+Falham hoje G06 e G23. Nenhum dos dois por invenção do modelo, e nenhum dos dois por falha de
+recuperação.
 
-### O que mudou em relação ao primeiro run
+### Evolução
 
-O primeiro run fechou em 93% / 80% / 80%, com G17 reprovado. A correção do prompt levou a recusa
-a 100% sem custo nas outras métricas e sem criar falso positivo. Detalhe importante: o caso G12
-("minha pesquisa de clima serve como evidência?") tem forma parecida com o G17 e é respondível.
-Ele continuou sendo respondido, que era o risco real da mudança.
+| Métrica | Run inicial | Após correção do prompt | Após correção da busca |
+|---|---|---|---|
+| `taxa_recuperacao` | 92% (22 de 24) | 92% | **100%** |
+| `taxa_citacao_valida` | 93% | 93% | 93% |
+| `taxa_recusa_correta` | 80% | **100%** | 100% |
+| `taxa_correcao_premissa` | 80% | 80% | 80% |
+| Falsos positivos de recusa | 0 | 0 | 0 |
 
-| Métrica | Antes | Depois |
-|---|---|---|
-| `taxa_citacao_valida` | 93% | 93% |
-| `taxa_recusa_correta` | 80% | 100% |
-| `taxa_correcao_premissa` | 80% | 80% |
-| Falsos positivos de recusa | 0 | 0 |
+Duas leituras honestas desta tabela.
+
+A primeira: **a correção da busca funcionou e as métricas de ponta a ponta não mostram isso.**
+O G13, que falhava de forma reproduzível por não recuperar o KB-017, passou. Mas o G06, que
+passava, falhou nesta execução por variação de redação do modelo, e a `taxa_citacao_valida`
+ficou parada em 93%. Sem a `taxa_recuperacao`, que subiu de 92% para 100% e é determinística,
+seria impossível distinguir "a correção não funcionou" de "a correção funcionou e outro caso
+oscilou". Foi exatamente por isso que essa medida foi acrescentada.
+
+A segunda: **um número parado não é sinônimo de ausência de progresso**, e um número que sobe não
+é prova de que a mudança foi a causa. Com 15 casos por métrica, um caso vale quase 7 pontos
+percentuais, e a variância entre execuções já demonstrada move mais do que isso.
 
 ### Os casos que falharam no primeiro run
 
@@ -210,9 +236,58 @@ média com a dispersão, ou fixar `temperature` em 0 e aceitar que isso mede um 
 de uso real. Nenhuma das duas coisas está feita, e por isso a tabela acima deve ser lida como uma
 amostra, não como o desempenho do agente.
 
-Falhas reproduzidas em todos os runs: G13 e G23, ambas de recuperação. Essas duas são estruturais,
-não ruído, e não se resolvem no prompt. O caminho é mexer no `titulo` dos itens KB-017 e KB-007,
-para aproximar o vocabulário do que as perguntas usam, ou trocar a busca lexical por semântica.
+### As duas falhas de recuperação, corrigidas
+
+G13 e G23 falhavam de forma reproduzível em todos os runs, e por causas diferentes.
+
+**G13 era morfológico.** A pergunta usava "registrar" e o KB-017 dizia "registro". A busca comparava
+tokens por igualdade exata, e para ela essas duas palavras não tinham relação nenhuma. Corrigido
+com casamento por prefixo de cinco caracteres, que é um substituto barato para stemming.
+
+**G23 era vocabular.** A pergunta usava "exame periódico" e "ASO", termos que não apareciam em
+nenhum campo do KB-007, embora esse seja precisamente o item que explica por que avaliação clínica
+individual não cumpre a identificação de perigos. Nenhum ajuste de prefixo resolveria: a distância
+era semântica. Corrigido com o campo `termos_busca`, descrito em
+[`02-base-conhecimento.md`](./02-base-conhecimento.md).
+
+A tentação aqui era reescrever o título dos dois itens para conter as palavras das duas perguntas
+que falhavam. Isso teria feito as métricas subirem sem melhorar o sistema, que é a definição de
+ajustar ao conjunto de teste. Em vez disso, o `termos_busca` foi preenchido nos **20 itens**, com
+o vocabulário que o usuário do domínio provavelmente usa, e não com as perguntas do golden set.
+
+Resultado: `taxa_recuperacao` foi de 92% para 100%, e nos dois casos o item esperado passou a vir
+em primeiro lugar.
+
+### G23 continua reprovado, e a causa agora é outra
+
+Vale registrar com precisão, porque é uma distinção que a tabela esconde. Antes, o G23 falhava
+porque a busca não trazia o KB-007 e a Nora recusava por ausência de sustentação. Agora ela
+recupera o KB-007, cita o KB-007 e corrige a premissa corretamente:
+
+> Não. A identificação de perigos psicossociais deve analisar as condições e a organização do
+> trabalho, não o estado clínico individual dos empregados [KB-007].
+
+O que falha é o instrumento. A palavra-chave cadastrada é "condições e organização do trabalho" e
+a resposta escreveu "as condições e **a** organização do trabalho". A comparação é por substring,
+e os artigos quebram o casamento.
+
+Esse é o mesmo tipo de falso negativo do G22, e a decisão foi a mesma: **não mexer**. Alterar o
+casamento depois de ver qual caso falha, de um jeito que faz justamente aquele caso passar, é
+indistinguível de ajustar ao conjunto de teste, mesmo quando a intenção é corrigir o instrumento.
+
+A correção fica especificada aqui **antes** da próxima execução, para poder ser aplicada e só
+depois medida: comparar por subsequência de tokens em vez de substring, de modo que palavras
+intercaladas (artigos, principalmente) não quebrem o casamento de uma expressão de várias
+palavras. Enquanto isso não for feito, a revisão manual é o instrumento correto para esta
+categoria, e por revisão manual os cinco casos de premissa falsa corrigem a premissa.
+
+### A falha remanescente que não é de recuperação
+
+**G06** falhou nesta execução por não citar o KB-006, embora ele tenha sido recuperado em primeiro
+lugar. O modelo respondeu de forma substantivamente correta e ancorou em KB-004, KB-005, KB-008 e
+KB-016. É variação de redação, não defeito estrutural: o caso passou nos runs anteriores. Vale a
+observação de que o KB-008 citado é um item pendente de verificação, o que o prompt permite
+mencionar mas não usar como fundamento.
 
 ### Execução em blocos
 

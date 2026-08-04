@@ -12,6 +12,7 @@ o tema exige.
   "id": "KB-001",
   "tema": "vigencia",
   "titulo": "Prazo de vigência da nova redação do capítulo 1.5 da NR-1",
+  "termos_busca": ["prazo", "vigência", "entrada em vigor", "prorrogação"],
   "conteudo": "texto explicativo objetivo, de 3 a 8 linhas",
   "fonte": "Portaria MTE nº 765/2025",
   "referencia": "dispositivo, artigo, item ou portaria específica",
@@ -26,6 +27,7 @@ o tema exige.
 | `id` | Identificador estável no formato `KB-XXX`, sequencial. É o que aparece nas citações da resposta e no golden set. Nunca reaproveitar um id retirado |
 | `tema` | Um dos sete temas fechados, usado como peso na busca e como eixo de cobertura da base |
 | `titulo` | Frase curta que descreve o item. Recebe o maior peso na busca lexical |
+| `termos_busca` | Vocabulário alternativo pelo qual o item deve ser encontrado. Lista obrigatória e não vazia, com o mesmo peso do título. Ver a seção sobre a busca |
 | `conteudo` | O texto que vai ao modelo. De 3 a 8 linhas, objetivo, sem hedge decorativo |
 | `fonte` | Nome do documento normativo. Obrigatório, inclusive em item pendente |
 | `referencia` | Dispositivo específico. Em item ainda não verificado, descreve o que precisa ser confirmado |
@@ -106,15 +108,37 @@ agente e não é usada na busca.
 
 `base.buscar()` normaliza o texto (minúsculas, remoção de acentos, remoção de pontuação),
 descarta stopwords em português e pontua cada item pela sobreposição de termos, com peso 3 no
-`titulo`, 2 no `tema` e 1 no corpo. Os `k` itens de maior score entram no contexto. Itens com
-score zero são descartados.
+`titulo`, 3 nos `termos_busca`, 2 no `tema` e 1 no corpo. Os `k` itens de maior score entram no
+contexto. Itens com score zero são descartados.
 
-O que isso implica, sem eufemismo:
+Duas correções foram feitas depois que a avaliação expôs falhas concretas de recuperação.
 
-- **Não capta sinônimo nem paráfrase.** Uma pergunta sobre "adoecimento mental no trabalho" pode
-  não recuperar um item que fala em "fatores de risco psicossociais", porque não há termo em comum.
+**Casamento por prefixo, no lugar de igualdade exata.** Dois termos casam quando compartilham os
+cinco primeiros caracteres. É um substituto barato para stemming e resolve a flexão, que era a
+causa do caso G13: a pergunta usava "registrar" e o item dizia "registro", e a igualdade exata não
+via relação nenhuma entre as duas palavras. Cinco caracteres é curto o bastante para pegar flexão
+e longo o bastante para não aproximar raízes diferentes.
+
+**Campo `termos_busca`.** Cada item declara o vocabulário alternativo pelo qual deve ser
+encontrado. Isso resolve a lacuna que o prefixo não alcança, que é semântica e não morfológica.
+O caso G23 perguntava sobre "exame periódico" e "ASO", termos que não apareciam em nenhum campo
+do KB-007, embora esse seja exatamente o item que explica por que avaliação clínica individual
+não cumpre a identificação de perigos. Declarar esses termos no item não é ajustar o teste, é
+modelar o domínio: quem pergunta sobre ASO nesse contexto deve mesmo cair no KB-007.
+
+O campo é obrigatório e não pode ser vazio, e `check_fontes.py` reprova a base sem ele. A regra
+ao escrever um item novo é listar como o usuário provavelmente vai perguntar, não repetir o que
+já está no título.
+
+O que continua valendo como limitação, sem eufemismo:
+
+- **Não capta paráfrase que não tenha sido antecipada.** `termos_busca` cobre o vocabulário que
+  alguém previu ao escrever o item. Uma formulação que ninguém imaginou continua sem recuperar
+  nada, e a manutenção desse campo é trabalho humano recorrente.
 - **Não entende negação nem contexto.** "não preciso de PGR" e "preciso de PGR" recuperam os
   mesmos itens.
+- **O casamento por prefixo aproxima palavras que só parecem próximas.** "trabalho" e
+  "trabalhador" casam, o que aqui ajuda, mas é sorte do domínio e não garantia do método.
 - **Favorece quem já conhece o vocabulário do domínio.** Isso é aceitável para o público-alvo,
   que é profissional de SST e RH, e seria inaceitável para o público geral.
 

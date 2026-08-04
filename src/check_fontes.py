@@ -23,7 +23,17 @@ from base import carregar_base, item_pendente
 CAMINHO_GOLDEN = Path(__file__).resolve().parent.parent / "data" / "golden_set.jsonl"
 PADRAO_ID = re.compile(r"^KB-(\d{3})$")
 
-CAMPOS_OBRIGATORIOS = ("id", "tema", "titulo", "conteudo", "fonte", "referencia", "data_referencia", "verificado")
+CAMPOS_OBRIGATORIOS = (
+    "id",
+    "tema",
+    "titulo",
+    "termos_busca",
+    "conteudo",
+    "fonte",
+    "referencia",
+    "data_referencia",
+    "verificado",
+)
 TEMAS_VALIDOS = {
     "vigencia",
     "pgr_gro",
@@ -70,6 +80,14 @@ def verificar_estrutura(itens: list[dict]) -> list[str]:
         if item.get("tema") not in TEMAS_VALIDOS:
             problemas.append(
                 f"{identificador}: tema inválido: {item.get('tema')!r}"
+            )
+
+        termos = item.get("termos_busca")
+        if not isinstance(termos, list) or not termos:
+            problemas.append(
+                f"{identificador}: 'termos_busca' deve ser uma lista não vazia. "
+                f"Sem ela o item só é alcançado por quem usa exatamente o "
+                f"vocabulário do título"
             )
     return problemas
 

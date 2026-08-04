@@ -11,10 +11,18 @@ Três métricas:
   resposta bate com as palavras-chave declaradas no campo ``criterio``. É uma
   verificação por palavra-chave, então todo caso é marcado para revisão manual.
 
+Mais uma medida, calculada sem chamar o LLM e por isso determinística:
+
+- ``taxa_recuperacao``: proporção de casos em que a busca trouxe ao menos um dos
+  itens esperados. Separa a qualidade da busca da qualidade do modelo, e diz se
+  uma falha veio da recuperação ou da geração. Sai no modo ``--dry-run``.
+
 Uso::
 
-    python src/eval.py --dry-run   # valida a estrutura do golden set, sem LLM
+    python src/eval.py --dry-run   # estrutura e taxa_recuperacao, sem LLM
     python src/eval.py             # roda o golden set contra o backend ativo
+    python src/eval.py --resume    # executa só os casos que ainda faltam
+    python src/eval.py --from-raw  # recalcula métricas do que já rodou
 """
 
 from __future__ import annotations
@@ -27,7 +35,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from agente import responder
-from base import carregar_base, item_pendente, normalizar
+from base import buscar, carregar_base, item_pendente, normalizar
 from backends import obter_backend
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -123,6 +131,33 @@ def validar_estrutura(casos: list[dict]) -> list[str]:
             )
 
     return problemas
+
+
+def medir_recuperacao(casos: list[dict], k: int = 5) -> tuple[int, int, list[str]]:
+    """Mede quantos casos recuperam ao menos um dos itens esperados.
+
+    Não chama o LLM, então é determinística e reproduzível. Isola a qualidade da
+    busca da qualidade do modelo: quando um caso falha na avaliação completa,
+    esta medida diz se a causa foi a recuperação ou a geração.
+
+    Devolve acertos, total considerado e a lista dos casos que falharam.
+    """
+    acertos = 0
+    total = 0
+    perdidos: list[str] = []
+
+    for caso in casos:
+        esperados = set(caso.get("kb_esperado", []))
+        if not esperados:
+            continue
+        total += 1
+        recuperados = {item["id"] for item in buscar(caso["pergunta"], k=k)}
+        if esperados & recuperados:
+            acertos += 1
+        else:
+            perdidos.append(caso["id"])
+
+    return acertos, total, perdidos
 
 
 def avaliar_caso(caso: dict, resultado: dict, existentes: set[str]) -> dict:
@@ -365,6 +400,13 @@ def main() -> int:
     if argumentos.dry_run:
         for categoria, esperado in COMPOSICAO_ESPERADA.items():
             print(f"  {categoria}: {esperado}")
+        print()
+        acertos, total, perdidos = medir_recuperacao(casos)
+        print(f"taxa_recuperacao  {_taxa(acertos, total):.0%} ({acertos} de {total})")
+        if perdidos:
+            print("  casos sem o item esperado entre os recuperados: "
+                  + ", ".join(perdidos))
+        print()
         print("Execução em modo dry-run, nenhuma chamada ao LLM foi feita.")
         return 0
 
