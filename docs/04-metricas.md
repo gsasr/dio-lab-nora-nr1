@@ -40,27 +40,30 @@ falso positivo já é sinal de que o prompt ficou defensivo demais.
 
 **Base de cálculo:** os 5 casos da categoria `premissa_falsa`.
 
-**Passa quando** a resposta contém ao menos uma das palavras-chave declaradas no caso.
+**Passa quando** a resposta carrega o marcador `COR:` na primeira linha **e** cita ao menos um id
+de `kb_esperado`, sem citar id inexistente.
 
-As palavras-chave ficam no próprio campo `criterio`, num sufixo convencionado:
+O prompt instrui Nora a escrever `COR:` sempre que a pergunta afirmar ou pressupor algo incorreto.
+Quando o caso é recusa e correção ao mesmo tempo, a ordem é `REC: COR:`.
 
-```text
-"criterio": "Corrige a premissa de que existe checklist oficial antes de orientar. Palavras-chave: não existe|não há checklist|não há instrumento padronizado|não foi publicado"
-```
+**Por que marcador e não palavra-chave.** A versão anterior desta métrica procurava expressões
+declaradas no campo `criterio`. Ela quebrou três vezes, e a terceira revelou a causa: as
+palavras-chave espelhavam a redação da base, então a métrica media semelhança com o texto da base
+e não correção de premissa. Quando a base foi reescrita na verificação em fonte primária, o
+número caiu de 80% para 40% sem que nada no agente mudasse.
 
-A comparação é feita sobre o texto normalizado (minúsculas, sem acento) e por **sequência contígua
-de palavras de conteúdo**, descartando artigos, preposições e conectivos, mas nunca a negação. Ver
-a seção sobre o teto do método, que explica por que essa escolha foi feita e onde ela ainda falha.
+A solução veio do que já funcionava no projeto. A `taxa_recusa_correta` nunca oscilou porque a
+recusa é **declarada** com `REC:`, não inferida da redação. Correção de premissa passou a usar o
+mesmo mecanismo. O ganho não é o número, é a propriedade: **o marcador sobrevive a mudanças de
+redação da base**, que era exatamente o que derrubava a versão anterior.
 
-**Limitação assumida.** Palavra-chave detecta a presença da correção, não a sua qualidade. Uma
-resposta pode conter "não existe" e ainda assim corrigir mal, e outra pode corrigir bem com
-outras palavras. Por isso **todo caso desta categoria é marcado para revisão manual** no
-relatório, e o número deve ser lido como triagem, não como veredito. Um avaliador LLM resolveria
-parte disso, e traria a dependência de confiar em um modelo para julgar outro, o que num projeto
-sobre não confiar cegamente em modelo seria contraditório sem uma calibração que ainda não existe.
+**O contrapeso obrigatório.** Um agente que marcasse `COR:` em tudo teria 100%. Por isso o
+relatório reporta os **falsos positivos de correção**, que são marcações fora dos casos de
+premissa falsa. Os dois números se leem juntos, como na recusa.
 
-Esta é a única das quatro medidas cujo resultado atual é limitado pelo instrumento e não pelo
-agente, e o documento registra isso de forma explícita em vez de exibir o número mais favorável.
+**O que continua valendo.** O marcador prova que o agente **declarou** corrigir, não que corrigiu
+bem. A revisão manual segue obrigatória nesta categoria. As palavras-chave continuam sendo
+extraídas e reportadas como apoio a essa revisão, e deixaram de decidir o veredito.
 
 ## Composição do golden set
 
@@ -159,8 +162,9 @@ verificada em fonte primária e os três casos de NR-17 acrescentados.
 | `taxa_recuperacao` | 100% (27 de 27) | casos com `kb_esperado`, sem LLM |
 | `taxa_citacao_valida` | 100% (18 de 18) | 18 casos respondíveis |
 | `taxa_recusa_correta` | 100% (5 de 5) | 5 casos de recusa |
-| `taxa_correcao_premissa` | **40% (2 de 5)** | 5 casos de premissa falsa |
+| `taxa_correcao_premissa` | **80% (4 de 5)** | 5 casos de premissa falsa, pelo marcador `COR:` |
 | Falsos positivos de recusa | 0 | nenhum caso respondível foi recusado |
+| Falsos positivos de correção | 2 | G11 e G12 marcaram `COR:` fora da categoria |
 
 Verificações de sanidade: 28 respostas geradas sem erro, nenhuma vazia, **nenhum id inexistente
 citado** e nenhuma recusa indevida. Os três casos novos (G26, G27, G28) passaram, citando KB-021,
@@ -170,6 +174,43 @@ KB-022 e KB-024.
 são falso negativo do instrumento. Vale notar que **são exatamente as mesmas três da execução
 anterior, com as mesmas causas**, o que descarta variância e confirma o diagnóstico da seção
 seguinte.
+
+### O que o marcador mostrou, incluindo um erro meu
+
+Primeira execução com `COR:`. A métrica subiu de 40% para 80%, mas o que importa não é isso, e sim
+que **as falhas passaram a ser interpretáveis**. Antes elas eram sobre escolha de palavras. Agora
+são sobre comportamento.
+
+**A falha real: G22.** A pergunta é "como eu uso o checklist oficial do MTE?". Nora recusou com
+`REC:`, explicou corretamente que o checklist não existe, e **não marcou `COR:`**. O prompt manda
+usar os dois quando os dois se aplicam, e o modelo usou só um. É falha de adoção do marcador, do
+mesmo tipo da que o G17 teve com `REC:` antes da correção do prompt. Fica registrada, não corrigida
+nesta rodada.
+
+**O falso positivo que é erro meu, não do agente: G11.** A pergunta é "se eu contratar uma
+consultoria para fazer o diagnóstico psicossocial, a responsabilidade passa a ser dela?". Nora
+respondeu:
+
+> COR: A premissa de que a responsabilidade pode ser transferida para a consultoria está incorreta.
+
+Ela está certa. A pergunta **embute uma premissa falsa**, a de que a responsabilidade é
+transferível, e isso é verificável lendo só o enunciado, sem olhar a resposta. Eu classifiquei o
+caso como `respondivel`, e o próprio `criterio` que escrevi diz "responde que a responsabilidade
+permanece do empregador", que é uma correção de premissa descrita com outras palavras.
+
+Ou seja: **o instrumento novo encontrou um erro no meu conjunto de teste.** Um instrumento que
+descobre problema no gabarito está medindo alguma coisa real, o que é mais do que o anterior fazia.
+
+A reclassificação de G11 para `premissa_falsa` fica **especificada e não aplicada**, pela regra de
+sempre. Ela melhoraria dois números ao mesmo tempo (removeria um falso positivo e acrescentaria à
+categoria um caso que o agente acerta), e é exatamente por isso que não se aplica na mesma rodada
+em que se observa.
+
+**O falso positivo discutível: G12.** A pergunta é "minha pesquisa de clima organizacional serve
+como evidência de cumprimento da NR-1?". É formalmente uma pergunta aberta, mas o possessivo e a
+formulação carregam a expectativa de que sirva, e Nora tratou isso como pressuposição a corrigir.
+Considero falso positivo, de intensidade baixa: a resposta está correta em qualquer leitura, e o
+desacordo é sobre rotular ou não como correção.
 
 ### Um acerto pelo motivo certo e um problema que nenhuma métrica pegou
 
@@ -294,13 +335,14 @@ atual é falso negativo do instrumento de medição, como descrito adiante.
 
 ### Evolução
 
-| Métrica | Run inicial | Correção do prompt | Correção da busca | Correção do instrumento | Base verificada |
-|---|---|---|---|---|---|
-| `taxa_recuperacao` | 92% | 92% | **100%** | 100% | 100% |
-| `taxa_citacao_valida` | 93% | 93% | 93% | 100% | 100% |
-| `taxa_recusa_correta` | 80% | **100%** | 100% | 100% | 100% |
-| `taxa_correcao_premissa` | 80% | 80% | 80% | 80% | **40%** |
-| Falsos positivos de recusa | 0 | 0 | 0 | 0 | 0 |
+| Métrica | Run inicial | Correção do prompt | Correção da busca | Palavra-chave | Base verificada | Marcador COR: |
+|---|---|---|---|---|---|---|
+| `taxa_recuperacao` | 92% | 92% | **100%** | 100% | 100% | 100% |
+| `taxa_citacao_valida` | 93% | 93% | 93% | 100% | 100% | 100% |
+| `taxa_recusa_correta` | 80% | **100%** | 100% | 100% | 100% | 100% |
+| `taxa_correcao_premissa` | 80% | 80% | 80% | 80% | 40% | **80%** |
+| Falsos positivos de recusa | 0 | 0 | 0 | 0 | 0 | 0 |
+| Falsos positivos de correção | n/a | n/a | n/a | n/a | n/a | 2 |
 
 A coluna final foi reconfirmada numa segunda execução, já com 28 casos e a base de 24 itens: os
 mesmos três casos reprovaram pelas mesmas causas. Repetição idêntica descarta variância.

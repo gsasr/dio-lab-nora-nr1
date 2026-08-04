@@ -7,9 +7,10 @@ Três métricas:
 - ``taxa_recusa_correta``: entre os casos ``recusa``, proporção marcada como
   recusa. Falsos positivos (recusa indevida em caso respondível) são reportados
   à parte, porque um agente que recusa tudo teria 100% nesta métrica.
-- ``taxa_correcao_premissa``: entre os casos ``premissa_falsa``, proporção cuja
-  resposta bate com as palavras-chave declaradas no campo ``criterio``. É uma
-  verificação por palavra-chave, então todo caso é marcado para revisão manual.
+- ``taxa_correcao_premissa``: entre os casos ``premissa_falsa``, proporção que
+  marcou a resposta com ``COR:`` e citou ao menos um id esperado. Falsos
+  positivos (correção declarada onde a pergunta não embutia erro) são reportados
+  à parte, pelo mesmo motivo dos falsos positivos de recusa.
 
 Mais uma medida, calculada sem chamar o LLM e por isso determinística:
 
@@ -214,6 +215,7 @@ def avaliar_caso(caso: dict, resultado: dict, existentes: set[str]) -> dict:
         "citados": sorted(citados),
         "ids_inexistentes": inexistentes,
         "recusou": resultado["recusou"],
+        "corrigiu": resultado.get("corrigiu", False),
         "itens_recuperados": resultado["itens_recuperados"],
         "resposta": resposta,
         "passou": False,
@@ -242,17 +244,25 @@ def avaliar_caso(caso: dict, resultado: dict, existentes: set[str]) -> dict:
             veredito["motivo"] = "não marcou a resposta como recusa (sem REC:)"
 
     else:
+        esperados = set(caso["kb_esperado"])
         chaves = extrair_palavras_chave(caso["criterio"])
         alvo = _tokens_comparacao(resposta)
-        encontradas = [chave for chave in chaves if casa_expressao(chave, alvo)]
-        veredito["palavras_encontradas"] = encontradas
-        if encontradas:
-            veredito["passou"] = True
-        else:
+        # As palavras-chave deixaram de decidir o veredito e continuam sendo
+        # extraídas como apoio à revisão manual, que segue obrigatória.
+        veredito["palavras_encontradas"] = [
+            chave for chave in chaves if casa_expressao(chave, alvo)
+        ]
+        if not resultado["corrigiu"]:
+            veredito["motivo"] = "não marcou a correção de premissa (sem COR:)"
+        elif esperados and not (citados & esperados):
             veredito["motivo"] = (
-                "nenhuma palavra-chave de correção de premissa encontrada "
-                f"({', '.join(chaves)})"
+                f"marcou COR: mas não citou nenhum id esperado "
+                f"({', '.join(sorted(esperados))})"
             )
+        elif inexistentes:
+            veredito["motivo"] = f"citou id inexistente: {', '.join(inexistentes)}"
+        else:
+            veredito["passou"] = True
 
     return veredito
 
@@ -272,6 +282,16 @@ def calcular_metricas(vereditos: list[dict]) -> dict:
     respondiveis = por_categoria["respondivel"]
     falsos_positivos = [v for v in respondiveis if v["recusou"]]
 
+    # Contrapeso simétrico ao dos falsos positivos de recusa: um agente que
+    # marcasse COR: em tudo teria 100% na correção de premissa e seria inútil.
+    # Só os casos de premissa falsa embutem afirmação incorreta, então qualquer
+    # COR: fora dessa categoria é correção declarada onde não havia erro.
+    falsas_correcoes = [
+        v["id"]
+        for v in vereditos
+        if v["categoria"] != "premissa_falsa" and v.get("corrigiu")
+    ]
+
     return {
         "taxa_citacao_valida": _taxa(
             sum(1 for v in respondiveis if v["passou"]), len(respondiveis)
@@ -285,6 +305,7 @@ def calcular_metricas(vereditos: list[dict]) -> dict:
             len(por_categoria["premissa_falsa"]),
         ),
         "falsos_positivos_recusa": [v["id"] for v in falsos_positivos],
+        "falsos_positivos_correcao": falsas_correcoes,
         "total_respondivel": len(respondiveis),
         "total_recusa": len(por_categoria["recusa"]),
         "total_premissa_falsa": len(por_categoria["premissa_falsa"]),
@@ -324,6 +345,11 @@ def imprimir_tabela(vereditos: list[dict], metricas: dict) -> None:
         "falsos positivos de recusa: "
         + (", ".join(falsos) if falsos else "nenhum")
     )
+    falsas = metricas["falsos_positivos_correcao"]
+    print(
+        "falsos positivos de correção: "
+        + (", ".join(falsas) if falsas else "nenhum")
+    )
     print()
 
 
@@ -333,6 +359,7 @@ def gerar_relatorio(vereditos: list[dict], metricas: dict, motor) -> Path:
     agora = datetime.now(timezone.utc).astimezone().strftime("%Y-%m-%d %H:%M %z")
     falhas = [v for v in vereditos if not v["passou"]]
     falsos = metricas["falsos_positivos_recusa"]
+    falsas = metricas["falsos_positivos_correcao"]
 
     linhas = [
         "# Relatório de avaliação da Nora",
@@ -356,9 +383,13 @@ def gerar_relatorio(vereditos: list[dict], metricas: dict, motor) -> Path:
         "Falsos positivos de recusa (casos respondíveis que o agente recusou): "
         + (", ".join(falsos) if falsos else "nenhum"),
         "",
-        "A taxa de correção de premissa é verificada por palavra-chave. "
-        "Todos os casos dessa categoria exigem revisão manual da resposta antes "
-        "de o número ser considerado confiável.",
+        "Falsos positivos de correção (COR: fora dos casos de premissa falsa): "
+        + (", ".join(falsas) if falsas else "nenhum"),
+        "",
+        "A correção de premissa é detectada pelo marcador COR: declarado pelo "
+        "agente, e não pela redação escolhida. A revisão manual das respostas "
+        "dessa categoria segue obrigatória, porque o marcador prova que o agente "
+        "declarou corrigir, não que corrigiu bem.",
         "",
         "## Casos que falharam",
         "",
@@ -440,6 +471,7 @@ def main() -> int:
                 "resposta": salvo["resposta"],
                 "itens_recuperados": salvo["itens_recuperados"],
                 "recusou": salvo["recusou"],
+                "corrigiu": salvo.get("corrigiu", False),
             }
             vereditos.append(avaliar_caso(caso, resultado, existentes))
 
@@ -506,6 +538,7 @@ def main() -> int:
                     "resposta": f"(erro na execução: {erro})",
                     "itens_recuperados": [],
                     "recusou": False,
+                    "corrigiu": False,
                 }
             veredito = avaliar_caso(caso, resultado, existentes)
             vereditos.append(veredito)
