@@ -134,41 +134,59 @@ outras para esse fim justamente por não depender da variação do modelo.
 
 ## Resultado atual
 
-Execução em 2026-08-04, backend `ollama`, modelo `gpt-oss`, 25 casos.
+Execução em 2026-08-04, backend `ollama`, modelo `gpt-oss`, 25 casos, todos aprovados.
 
 | Métrica | Resultado | Base de cálculo |
 |---|---|---|
 | `taxa_recuperacao` | 100% (24 de 24) | casos com `kb_esperado`, sem LLM |
-| `taxa_citacao_valida` | 93% (14 de 15) | 15 casos respondíveis |
+| `taxa_citacao_valida` | 100% (15 de 15) | 15 casos respondíveis |
 | `taxa_recusa_correta` | 100% (5 de 5) | 5 casos de recusa |
-| `taxa_correcao_premissa` | 80% (4 de 5) | 5 casos de premissa falsa |
+| `taxa_correcao_premissa` | 100% (5 de 5) | 5 casos de premissa falsa |
 | Falsos positivos de recusa | 0 | nenhum caso respondível foi recusado |
 
-Falham hoje G06 e G23. Nenhum dos dois por invenção do modelo, e nenhum dos dois por falha de
-recuperação.
+Verificações de sanidade desta execução: 25 respostas geradas sem erro, nenhuma vazia, **nenhum
+id inexistente citado** e nenhuma recusa indevida.
+
+### Este número não deve ser lido como "o agente acerta sempre"
+
+Vale mais do que a tabela. Três razões para tratar o 100% como uma amostra otimista.
+
+**A variância entre execuções já foi demonstrada neste mesmo projeto.** G03, G06 e G22 passaram em
+umas execuções e falharam em outras, sem que nada no sistema tivesse mudado entre elas. Com 15
+casos na maior categoria, um caso vale quase 7 pontos percentuais, e a oscilação observada move
+mais do que isso. Uma única execução em 100% e uma única execução em 93% são compatíveis com o
+mesmo sistema.
+
+**O conjunto é pequeno e foi escrito pelo mesmo autor do agente.** 25 casos cobrem os modos de
+falha que eu antecipei. Não cobrem os que eu não imaginei, e são justamente esses que aparecem em
+uso real.
+
+**A base ainda não foi verificada.** As quatro métricas medem se a Nora responde de acordo com a
+base. Nenhuma delas mede se a base está correta. Com `verificado: false` nos 20 itens, um 100%
+aqui significa fidelidade à fonte, não veracidade.
 
 ### Evolução
 
-| Métrica | Run inicial | Após correção do prompt | Após correção da busca |
-|---|---|---|---|
-| `taxa_recuperacao` | 92% (22 de 24) | 92% | **100%** |
-| `taxa_citacao_valida` | 93% | 93% | 93% |
-| `taxa_recusa_correta` | 80% | **100%** | 100% |
-| `taxa_correcao_premissa` | 80% | 80% | 80% |
-| Falsos positivos de recusa | 0 | 0 | 0 |
+| Métrica | Run inicial | Correção do prompt | Correção da busca | Correção do instrumento |
+|---|---|---|---|---|
+| `taxa_recuperacao` | 92% | 92% | **100%** | 100% |
+| `taxa_citacao_valida` | 93% | 93% | 93% | 100% |
+| `taxa_recusa_correta` | 80% | **100%** | 100% | 100% |
+| `taxa_correcao_premissa` | 80% | 80% | 80% | **100%** |
+| Falsos positivos de recusa | 0 | 0 | 0 | 0 |
 
-Duas leituras honestas desta tabela.
+O que essa tabela ensina, coluna a coluna, é que **nem toda melhoria aparece na métrica e nem toda
+métrica que sobe reflete melhoria do agente**.
 
-A primeira: **a correção da busca funcionou e as métricas de ponta a ponta não mostram isso.**
-O G13, que falhava de forma reproduzível por não recuperar o KB-017, passou. Mas o G06, que
-passava, falhou nesta execução por variação de redação do modelo, e a `taxa_citacao_valida`
-ficou parada em 93%. Sem a `taxa_recuperacao`, que subiu de 92% para 100% e é determinística,
-seria impossível distinguir "a correção não funcionou" de "a correção funcionou e outro caso
-oscilou". Foi exatamente por isso que essa medida foi acrescentada.
+A terceira coluna corrigiu duas falhas reais de recuperação e a `taxa_citacao_valida` não se
+mexeu, porque um caso passou a acertar e outro oscilou para o erro no mesmo run. Só a
+`taxa_recuperacao`, determinística, mostrou o progresso.
 
-A segunda: **um número parado não é sinônimo de ausência de progresso**, e um número que sobe não
-é prova de que a mudança foi a causa. Com 15 casos por métrica, um caso vale quase 7 pontos
-percentuais, e a variância entre execuções já demonstrada move mais do que isso.
+A quarta coluna não mudou uma linha do agente: corrigiu a régua. Os 20 pontos que faltavam em
+`taxa_correcao_premissa` eram falso negativo do instrumento, o que foi comprovado reavaliando as
+**mesmas respostas** do run anterior com o critério novo, via `--from-raw`, sem chamar o modelo.
+A subida da `taxa_citacao_valida` de 93% para 100% na mesma coluna, por outro lado, é variância:
+foi o G06 voltando a passar, e não efeito da mudança.
 
 ### Os casos que falharam no primeiro run
 
@@ -258,7 +276,46 @@ o vocabulário que o usuário do domínio provavelmente usa, e não com as pergu
 Resultado: `taxa_recuperacao` foi de 92% para 100%, e nos dois casos o item esperado passou a vir
 em primeiro lugar.
 
-### G23 continua reprovado, e a causa agora é outra
+### O G23 e a correção do instrumento de medição
+
+A correção abaixo foi **especificada antes de ser aplicada**, e ficou registrada neste documento
+por uma execução inteira antes de entrar no código. Isso não é formalidade: é o que separa
+consertar a régua de ajustá-la ao resultado que se quer.
+
+O texto que estava aqui na versão anterior deste arquivo dizia, palavra por palavra, o que seria
+feito: "comparar por subsequência de tokens em vez de substring, de modo que palavras intercaladas
+(artigos, principalmente) não quebrem o casamento de uma expressão de várias palavras". Foi
+exatamente isso, sem ampliar nenhuma palavra-chave.
+
+**O que mudou.** A comparação deixou de ser por substring do texto normalizado e passou a ser por
+sequência contígua de palavras de conteúdo, descartando artigos, preposições e conectivos. A
+negação ficou **deliberadamente fora** da lista de descarte: quase toda palavra-chave desta
+categoria é uma negação ("não existe", "não há checklist"), e ignorar o "não" faria a expressão
+casar com a afirmação contrária, que é precisamente o erro que a métrica existe para pegar.
+
+**Como foi validado.** Duas verificações, antes de olhar o resultado do run:
+
+1. **Isolamento.** As 25 respostas do run anterior foram reavaliadas com o critério novo, via
+   `--from-raw`, sem chamar o modelo. Mesmas respostas, régua nova: 80% viraram 100%. Isso prova
+   que a diferença estava inteiramente no instrumento.
+2. **Testes negativos.** Nove pares de resposta e palavra-chave, metade construída para **não**
+   casar. Uma resposta afirmando "existe um checklist oficial" não casa com "não existe"; uma
+   resposta com a data errada não casa com "26 de maio de 2026"; tokens corretos espalhados em
+   frases diferentes não casam. Uma régua mais tolerante que aprova tudo não vale nada, e esses
+   testes são o que sustenta que não é o caso.
+
+### Uma aprovação por marcador fraco, registrada
+
+O G25 passou casando apenas "inventário de riscos", que é um marcador fraco para a premissa em
+questão (PGR psicossocial como documento separado). O veredito está correto no mérito, a resposta
+corrige a premissa de forma explícita ("não há exigência de um documento separado"), mas ela
+corrige com uma redação que nenhuma das palavras-chave fortes previa.
+
+Ou seja: acertou pelo motivo errado. A correção indicada é **remover** "inventário de riscos" da
+lista do G25, o que só pode manter ou baixar a métrica, nunca subi-la. Fica especificada aqui para
+ser aplicada antes da próxima execução, pela mesma disciplina descrita acima.
+
+### Histórico: como o G23 falhava antes
 
 Vale registrar com precisão, porque é uma distinção que a tabela esconde. Antes, o G23 falhava
 porque a busca não trazia o KB-007 e a Nora recusava por ausência de sustentação. Agora ela
@@ -267,27 +324,22 @@ recupera o KB-007, cita o KB-007 e corrige a premissa corretamente:
 > Não. A identificação de perigos psicossociais deve analisar as condições e a organização do
 > trabalho, não o estado clínico individual dos empregados [KB-007].
 
-O que falha é o instrumento. A palavra-chave cadastrada é "condições e organização do trabalho" e
-a resposta escreveu "as condições e **a** organização do trabalho". A comparação é por substring,
-e os artigos quebram o casamento.
+O que falhava era o instrumento. A palavra-chave cadastrada é "condições e organização do
+trabalho" e a resposta escreveu "as condições e **a** organização do trabalho". A comparação era
+por substring, e os artigos quebravam o casamento.
 
-Esse é o mesmo tipo de falso negativo do G22, e a decisão foi a mesma: **não mexer**. Alterar o
-casamento depois de ver qual caso falha, de um jeito que faz justamente aquele caso passar, é
-indistinguível de ajustar ao conjunto de teste, mesmo quando a intenção é corrigir o instrumento.
+Na ocasião a decisão foi **não mexer**, a mesma tomada no G22: alterar o casamento logo depois de
+ver qual caso falha, de um jeito que faz justamente aquele caso passar, é indistinguível de
+ajustar ao conjunto de teste, mesmo quando a intenção é consertar o instrumento. A correção foi
+especificada, publicada, e só aplicada depois. Está descrita na seção acima.
 
-A correção fica especificada aqui **antes** da próxima execução, para poder ser aplicada e só
-depois medida: comparar por subsequência de tokens em vez de substring, de modo que palavras
-intercaladas (artigos, principalmente) não quebrem o casamento de uma expressão de várias
-palavras. Enquanto isso não for feito, a revisão manual é o instrumento correto para esta
-categoria, e por revisão manual os cinco casos de premissa falsa corrigem a premissa.
+### Sobre o G06
 
-### A falha remanescente que não é de recuperação
-
-**G06** falhou nesta execução por não citar o KB-006, embora ele tenha sido recuperado em primeiro
-lugar. O modelo respondeu de forma substantivamente correta e ancorou em KB-004, KB-005, KB-008 e
-KB-016. É variação de redação, não defeito estrutural: o caso passou nos runs anteriores. Vale a
-observação de que o KB-008 citado é um item pendente de verificação, o que o prompt permite
-mencionar mas não usar como fundamento.
+O G06 falhou em uma execução por não citar o KB-006, embora ele tivesse sido recuperado em
+primeiro lugar, e voltou a passar na execução seguinte sem que nada tivesse mudado. É o exemplo
+mais claro da variância discutida adiante. Vale a observação de que, naquela resposta, o modelo
+citou o KB-008, que é item pendente de verificação: o prompt permite mencionar um pendente, mas
+não usá-lo como fundamento, e essa distinção não é verificada por nenhuma métrica atual.
 
 ### Execução em blocos
 

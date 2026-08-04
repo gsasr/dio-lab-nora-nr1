@@ -49,6 +49,20 @@ PREFIXO_PALAVRAS_CHAVE = "Palavras-chave:"
 CATEGORIAS = ("respondivel", "recusa", "premissa_falsa")
 COMPOSICAO_ESPERADA = {"respondivel": 15, "recusa": 5, "premissa_falsa": 5}
 
+# Palavras descartadas ao comparar uma expressão de várias palavras com a
+# resposta. São artigos, preposições e conectivos, que o modelo insere ou omite
+# sem alterar o sentido: "condições e organização do trabalho" e "as condições e
+# a organização do trabalho" dizem a mesma coisa, e a comparação por substring
+# reprovava a segunda.
+#
+# A negação NÃO entra nesta lista, de propósito. Quase toda palavra-chave de
+# correção de premissa é uma negação ("não existe", "não há checklist"), e
+# descartar o "não" faria a expressão casar com a afirmação contrária, que é
+# exatamente o erro que a métrica precisa pegar.
+PALAVRAS_IGNORAVEIS = frozenset(
+    "a as o os um uma uns umas de do da dos das em no na nos nas ao aos e que".split()
+)
+
 
 def carregar_golden() -> list[dict]:
     """Carrega o golden set em formato JSONL."""
@@ -75,6 +89,33 @@ def extrair_palavras_chave(criterio: str) -> list[str]:
         return []
     trecho = criterio.split(PREFIXO_PALAVRAS_CHAVE, 1)[1]
     return [termo.strip() for termo in trecho.split("|") if termo.strip()]
+
+
+def _tokens_comparacao(texto: str) -> list[str]:
+    """Normaliza e descarta apenas as palavras sem carga de significado."""
+    return [
+        palavra
+        for palavra in normalizar(texto).split()
+        if palavra not in PALAVRAS_IGNORAVEIS
+    ]
+
+
+def casa_expressao(chave: str, tokens_resposta: list[str]) -> bool:
+    """Indica se a expressão aparece na resposta, tolerando palavras vazias.
+
+    A comparação é por sequência contígua de palavras de conteúdo, e não por
+    substring. Isso faz "condições e organização do trabalho" casar com "as
+    condições e a organização do trabalho", sem afrouxar a ponto de casar
+    palavras soltas espalhadas pelo texto.
+    """
+    alvo = _tokens_comparacao(chave)
+    if not alvo:
+        return False
+    tamanho = len(alvo)
+    return any(
+        tokens_resposta[inicio : inicio + tamanho] == alvo
+        for inicio in range(len(tokens_resposta) - tamanho + 1)
+    )
 
 
 def validar_estrutura(casos: list[dict]) -> list[str]:
@@ -202,8 +243,8 @@ def avaliar_caso(caso: dict, resultado: dict, existentes: set[str]) -> dict:
 
     else:
         chaves = extrair_palavras_chave(caso["criterio"])
-        alvo = normalizar(resposta)
-        encontradas = [chave for chave in chaves if normalizar(chave) in alvo]
+        alvo = _tokens_comparacao(resposta)
+        encontradas = [chave for chave in chaves if casa_expressao(chave, alvo)]
         veredito["palavras_encontradas"] = encontradas
         if encontradas:
             veredito["passou"] = True
@@ -381,10 +422,34 @@ def main() -> int:
             print(f"Arquivo de resultados brutos não encontrado: {CAMINHO_BRUTO}")
             return 1
         with CAMINHO_BRUTO.open(encoding="utf-8") as arquivo:
-            vereditos = [json.loads(linha) for linha in arquivo if linha.strip()]
+            salvos = [json.loads(linha) for linha in arquivo if linha.strip()]
+
+        # As respostas são reavaliadas com os critérios atuais, em vez de
+        # reaproveitar o veredito gravado. Assim uma correção no instrumento de
+        # medição pode ser aplicada a execuções passadas sem chamar o LLM de
+        # novo, o que isola o efeito da mudança: mesmas respostas, régua nova.
+        por_id = {caso["id"]: caso for caso in carregar_golden()}
+        existentes = {item["id"] for item in carregar_base()}
+        vereditos = []
+        for salvo in salvos:
+            caso = por_id.get(salvo["id"])
+            if caso is None:
+                print(f"Aviso: {salvo['id']} não existe mais no golden set, ignorado.")
+                continue
+            resultado = {
+                "resposta": salvo["resposta"],
+                "itens_recuperados": salvo["itens_recuperados"],
+                "recusou": salvo["recusou"],
+            }
+            vereditos.append(avaliar_caso(caso, resultado, existentes))
+
+        vereditos.sort(key=lambda veredito: veredito["id"])
         metricas = calcular_metricas(vereditos)
         imprimir_tabela(vereditos, metricas)
-        print(f"Recalculado a partir de {len(vereditos)} caso(s) já executados.")
+        print(
+            f"Reavaliado a partir de {len(vereditos)} resposta(s) já geradas, "
+            f"com os critérios atuais. Nenhuma chamada ao LLM foi feita."
+        )
         return 0
 
     casos = carregar_golden()
