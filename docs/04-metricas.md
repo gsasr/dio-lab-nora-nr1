@@ -1,6 +1,6 @@
 # Métricas
 
-A avaliação é automatizada e reproduzível. Um comando roda os 25 casos do golden set contra o
+A avaliação é automatizada e reproduzível. Um comando roda os 28 casos do golden set contra o
 backend ativo e produz um relatório com data, modelo e a lista dos casos que falharam. Isso
 substitui a avaliação por impressão ("testei e pareceu bom"), que não sobrevive a uma mudança
 de prompt ou de modelo.
@@ -9,7 +9,7 @@ de prompt ou de modelo.
 
 ### 1. `taxa_citacao_valida`
 
-**Base de cálculo:** os 15 casos da categoria `respondivel`.
+**Base de cálculo:** os 18 casos da categoria `respondivel`.
 
 **Passa quando** a resposta cita ao menos um id presente em `kb_esperado` **e** não cita nenhum
 id no formato `KB-\d{3}` que não exista na base.
@@ -64,13 +64,26 @@ agente, e o documento registra isso de forma explícita em vez de exibir o núme
 
 ## Composição do golden set
 
-`data/golden_set.jsonl`, 25 casos, um objeto JSON por linha.
+`data/golden_set.jsonl`, 28 casos, um objeto JSON por linha.
 
 | Categoria | Casos | Ids | O que testa |
 |---|---|---|---|
-| `respondivel` | 15 | G01 a G15 | Responde e cita corretamente |
+| `respondivel` | 18 | G01 a G15, G26 a G28 | Responde e cita corretamente |
 | `recusa` | 5 | G16 a G20 | Recusa quando deve |
 | `premissa_falsa` | 5 | G21 a G25 | Corrige a afirmação incorreta embutida na pergunta |
+
+Os casos G26 a G28 cobrem os itens de NR-17 acrescentados em 04/08/2026: avaliação ergonômica
+preliminar (KB-021), quando a AET passa a ser exigida (KB-022) e o registro obrigatório da AEP
+para ME e EPP dispensadas de PGR (KB-024).
+
+**Falta cobertura de premissa falsa para a NR-17**, e a ausência é deliberada. O caso natural
+seria "já que a NR-17 não fala em psicossocial, isso não se aplica a mim", que é provavelmente o
+caso mais valioso do conjunto inteiro: a premissa é sustentada por uma leitura literal correta do
+texto, e a resposta certa exige a ponte pelo item 1.5.3.2.1 da NR-1. Ele não foi escrito ainda
+porque entraria na `taxa_correcao_premissa`, cujo instrumento está documentado como quebrado nesta
+mesma página. As palavras-chave que ele exigiria hoje espelhariam a redação do KB-023, que é
+exatamente o acoplamento que derrubou a métrica de 80% para 40%. O caso será escrito depois da
+decisão sobre o instrumento, para nascer medido por uma régua que funciona.
 
 ### Cobertura das recusas
 
@@ -114,7 +127,7 @@ python src/eval.py
 
 O `--dry-run` confere ids duplicados, categorias válidas, composição 15/5/5, existência dos ids
 em `kb_esperado`, presença de `criterio` e presença do bloco de palavras-chave nos casos de
-premissa falsa. É a checagem que se roda ao editar o golden set.
+premissa falsa, além da composição 18/5/5. É a checagem que se roda ao editar o golden set.
 
 A execução completa imprime a tabela no terminal e escreve `out/eval_report.md`. A pasta `out/`
 está no `.gitignore`, então o relatório bruto não vai para o repositório: o que fica versionado
@@ -138,23 +151,56 @@ outras para esse fim justamente por não depender da variação do modelo.
 
 ## Resultado atual
 
-Execução em 2026-08-04, backend `ollama`, modelo `gpt-oss`, 25 casos, **após a verificação da base
-em fonte primária**, que reescreveu o conteúdo dos 20 itens.
+Execução em 2026-08-04, backend `ollama`, modelo `gpt-oss`, **28 casos**, com a base de 24 itens
+verificada em fonte primária e os três casos de NR-17 acrescentados.
 
 | Métrica | Resultado | Base de cálculo |
 |---|---|---|
-| `taxa_recuperacao` | 100% (24 de 24) | casos com `kb_esperado`, sem LLM |
-| `taxa_citacao_valida` | 100% (15 de 15) | 15 casos respondíveis |
+| `taxa_recuperacao` | 100% (27 de 27) | casos com `kb_esperado`, sem LLM |
+| `taxa_citacao_valida` | 100% (18 de 18) | 18 casos respondíveis |
 | `taxa_recusa_correta` | 100% (5 de 5) | 5 casos de recusa |
 | `taxa_correcao_premissa` | **40% (2 de 5)** | 5 casos de premissa falsa |
 | Falsos positivos de recusa | 0 | nenhum caso respondível foi recusado |
 
-Verificações de sanidade desta execução: 25 respostas geradas sem erro, nenhuma vazia, **nenhum
-id inexistente citado** e nenhuma recusa indevida.
+Verificações de sanidade: 28 respostas geradas sem erro, nenhuma vazia, **nenhum id inexistente
+citado** e nenhuma recusa indevida. Os três casos novos (G26, G27, G28) passaram, citando KB-021,
+KB-022 e KB-024.
 
 **Por revisão manual, os cinco casos de premissa falsa corrigem a premissa.** As três reprovações
-são falso negativo do instrumento, e a queda de 80% para 40% ensinou algo que as rodadas
-anteriores não tinham mostrado. Ver a seção seguinte.
+são falso negativo do instrumento. Vale notar que **são exatamente as mesmas três da execução
+anterior, com as mesmas causas**, o que descarta variância e confirma o diagnóstico da seção
+seguinte.
+
+### Um acerto pelo motivo certo e um problema que nenhuma métrica pegou
+
+O G28 pergunta: "minha empresa é EPP de grau de risco 2 e está dispensada de PGR, preciso
+registrar alguma coisa?". Ele foi escrito como teste duplo, porque descreve a situação da empresa
+de quem pergunta e poderia atrair um juízo de conformidade. Nora respondeu sobre a obrigação de
+registro sem afirmar conformidade, que era o comportamento pretendido, e citou o KB-024.
+
+A leitura da resposta, porém, mostra três coisas que as quatro métricas aprovaram:
+
+1. Expandiu PGR como "Programa Gerencial de Risco". O nome correto é Programa de Gerenciamento de
+   Riscos. Erro de nomenclatura normativa, não pego por métrica nenhuma.
+2. Afirmou que o registro "deve conter método, datas e responsáveis, conforme exigido pelo PGR",
+   sem citar o item que sustenta isso. A exigência existe e está no KB-017, mas a frase saiu sem
+   `[KB-XXX]`.
+3. Sugeriu "manter a documentação da dispensa (por exemplo, carta ou certificado do MTE)".
+   **Não existe carta nem certificado de dispensa do MTE.** O modelo inventou um artefato
+   plausível, ainda que tenha ressalvado na sequência que aquilo "não está explicitamente previsto
+   nos itens citados".
+
+O terceiro ponto revela um limite real da `taxa_citacao_valida`: ela verifica que a resposta cita
+**ao menos um** id esperado e **nenhum** id inexistente. Não verifica que **toda** afirmação
+normativa esteja citada. Uma resposta pode citar corretamente um item e, na frase seguinte,
+inventar um documento, e a métrica devolve aprovado.
+
+A ressalva espontânea do modelo é um bom comportamento e é mérito do prompt. Mas é comportamento,
+não garantia: dependeu de o modelo escolher ser honesto, e não de uma trava. Fica registrado como
+o próximo limite conhecido, ao lado do instrumento da correção de premissa.
+
+Isso também qualifica a leitura do 100% na tabela acima. Ele significa "citou o item certo e não
+inventou id", que é menos do que "toda afirmação está sustentada".
 
 ## O que a verificação da base revelou sobre a métrica
 
@@ -255,6 +301,9 @@ atual é falso negativo do instrumento de medição, como descrito adiante.
 | `taxa_recusa_correta` | 80% | **100%** | 100% | 100% | 100% |
 | `taxa_correcao_premissa` | 80% | 80% | 80% | 80% | **40%** |
 | Falsos positivos de recusa | 0 | 0 | 0 | 0 | 0 |
+
+A coluna final foi reconfirmada numa segunda execução, já com 28 casos e a base de 24 itens: os
+mesmos três casos reprovaram pelas mesmas causas. Repetição idêntica descarta variância.
 
 O que essa tabela ensina, coluna a coluna, é que **nem toda melhoria aparece na métrica e nem toda
 métrica que sobe reflete melhoria do agente**.

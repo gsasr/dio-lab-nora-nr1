@@ -82,7 +82,7 @@ dio-lab-nora-nr1/
 ├─ data/
 │  ├─ base_normativa.json       base de conhecimento, 24 itens KB-XXX
 │  ├─ empresa_exemplo.json      empresa fictícia, só para exemplos
-│  └─ golden_set.jsonl          conjunto de avaliação, 25 casos
+│  └─ golden_set.jsonl          conjunto de avaliação, 28 casos
 ├─ docs/
 │  ├─ 00-fontes.md              roteiro de verificação em fonte primária
 │  ├─ 01-documentacao-agente.md caso de uso, persona, arquitetura, anti-alucinação
@@ -180,7 +180,7 @@ código 1 e lista os problemas em caso de falha.
 
 ```bash
 python src/eval.py --dry-run    # valida a estrutura do golden set, sem chamar o LLM
-python src/eval.py              # executa os 25 casos contra o backend ativo
+python src/eval.py              # executa os 28 casos contra o backend ativo
 python src/eval.py --resume     # executa só os casos que ainda faltam
 python src/eval.py --from-raw   # recalcula as métricas do que já rodou, sem LLM
 ```
@@ -198,7 +198,7 @@ As três métricas:
 | Métrica | O que mede |
 |---|---|
 | `taxa_recuperacao` | Proporção de casos em que a busca trouxe o item esperado. Não usa LLM, então é determinística e sai no `--dry-run` |
-| `taxa_citacao_valida` | Entre os 15 casos respondíveis, proporção que citou ao menos um id esperado e nenhum id inexistente |
+| `taxa_citacao_valida` | Entre os 18 casos respondíveis, proporção que citou ao menos um id esperado e nenhum id inexistente |
 | `taxa_recusa_correta` | Entre os 5 casos de recusa, proporção corretamente marcada. Falsos positivos são reportados à parte |
 | `taxa_correcao_premissa` | Entre os 5 casos de premissa falsa, proporção que corrigiu a premissa. Verificação por palavra-chave, com revisão manual sinalizada |
 
