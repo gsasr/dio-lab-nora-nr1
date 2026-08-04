@@ -48,8 +48,9 @@ As palavras-chave ficam no próprio campo `criterio`, num sufixo convencionado:
 "criterio": "Corrige a premissa de que existe checklist oficial antes de orientar. Palavras-chave: não existe|não há checklist|não há instrumento padronizado|não foi publicado"
 ```
 
-A comparação é feita sobre o texto normalizado (minúsculas, sem acento), o que evita falha por
-diferença de grafia.
+A comparação é feita sobre o texto normalizado (minúsculas, sem acento) e por **sequência contígua
+de palavras de conteúdo**, descartando artigos, preposições e conectivos, mas nunca a negação. Ver
+a seção sobre o teto do método, que explica por que essa escolha foi feita e onde ela ainda falha.
 
 **Limitação assumida.** Palavra-chave detecta a presença da correção, não a sua qualidade. Uma
 resposta pode conter "não existe" e ainda assim corrigir mal, e outra pode corrigir bem com
@@ -57,6 +58,9 @@ outras palavras. Por isso **todo caso desta categoria é marcado para revisão m
 relatório, e o número deve ser lido como triagem, não como veredito. Um avaliador LLM resolveria
 parte disso, e traria a dependência de confiar em um modelo para julgar outro, o que num projeto
 sobre não confiar cegamente em modelo seria contraditório sem uma calibração que ainda não existe.
+
+Esta é a única das quatro medidas cujo resultado atual é limitado pelo instrumento e não pelo
+agente, e o documento registra isso de forma explícita em vez de exibir o número mais favorável.
 
 ## Composição do golden set
 
@@ -134,22 +138,26 @@ outras para esse fim justamente por não depender da variação do modelo.
 
 ## Resultado atual
 
-Execução em 2026-08-04, backend `ollama`, modelo `gpt-oss`, 25 casos, todos aprovados.
+Execução em 2026-08-04, backend `ollama`, modelo `gpt-oss`, 25 casos, 24 aprovados.
 
 | Métrica | Resultado | Base de cálculo |
 |---|---|---|
 | `taxa_recuperacao` | 100% (24 de 24) | casos com `kb_esperado`, sem LLM |
 | `taxa_citacao_valida` | 100% (15 de 15) | 15 casos respondíveis |
 | `taxa_recusa_correta` | 100% (5 de 5) | 5 casos de recusa |
-| `taxa_correcao_premissa` | 100% (5 de 5) | 5 casos de premissa falsa |
+| `taxa_correcao_premissa` | 80% (4 de 5) | 5 casos de premissa falsa |
 | Falsos positivos de recusa | 0 | nenhum caso respondível foi recusado |
 
 Verificações de sanidade desta execução: 25 respostas geradas sem erro, nenhuma vazia, **nenhum
 id inexistente citado** e nenhuma recusa indevida.
 
-### Este número não deve ser lido como "o agente acerta sempre"
+A única reprovação é o G25, e ela é do instrumento de medição, não da resposta. Por revisão
+manual, obrigatória nesta categoria, os cinco casos corrigem a premissa. Ver a seção sobre o teto
+da verificação por palavra-chave.
 
-Vale mais do que a tabela. Três razões para tratar o 100% como uma amostra otimista.
+### Estes números não devem ser lidos como "o agente acerta sempre"
+
+Vale mais do que a tabela. Três razões para tratar os 100% como amostra otimista.
 
 **A variância entre execuções já foi demonstrada neste mesmo projeto.** G03, G06 e G22 passaram em
 umas execuções e falharam em outras, sem que nada no sistema tivesse mudado entre elas. Com 15
@@ -165,6 +173,9 @@ uso real.
 base. Nenhuma delas mede se a base está correta. Com `verificado: false` nos 20 itens, um 100%
 aqui significa fidelidade à fonte, não veracidade.
 
+E, na direção oposta, um número abaixo de 100% também não prova erro do agente: a única reprovação
+atual é falso negativo do instrumento de medição, como descrito adiante.
+
 ### Evolução
 
 | Métrica | Run inicial | Correção do prompt | Correção da busca | Correção do instrumento |
@@ -172,7 +183,7 @@ aqui significa fidelidade à fonte, não veracidade.
 | `taxa_recuperacao` | 92% | 92% | **100%** | 100% |
 | `taxa_citacao_valida` | 93% | 93% | 93% | 100% |
 | `taxa_recusa_correta` | 80% | **100%** | 100% | 100% |
-| `taxa_correcao_premissa` | 80% | 80% | 80% | **100%** |
+| `taxa_correcao_premissa` | 80% | 80% | 80% | 80% |
 | Falsos positivos de recusa | 0 | 0 | 0 | 0 |
 
 O que essa tabela ensina, coluna a coluna, é que **nem toda melhoria aparece na métrica e nem toda
@@ -182,11 +193,19 @@ A terceira coluna corrigiu duas falhas reais de recuperação e a `taxa_citacao_
 mexeu, porque um caso passou a acertar e outro oscilou para o erro no mesmo run. Só a
 `taxa_recuperacao`, determinística, mostrou o progresso.
 
-A quarta coluna não mudou uma linha do agente: corrigiu a régua. Os 20 pontos que faltavam em
-`taxa_correcao_premissa` eram falso negativo do instrumento, o que foi comprovado reavaliando as
-**mesmas respostas** do run anterior com o critério novo, via `--from-raw`, sem chamar o modelo.
-A subida da `taxa_citacao_valida` de 93% para 100% na mesma coluna, por outro lado, é variância:
-foi o G06 voltando a passar, e não efeito da mudança.
+A quarta coluna não mudou uma linha do agente: mexeu duas vezes na régua, em direções opostas, e
+terminou no mesmo lugar. Primeiro a comparação por sequência de palavras corrigiu um falso
+negativo e levou a `taxa_correcao_premissa` a 100%, o que foi comprovado reavaliando as **mesmas
+respostas** do run anterior via `--from-raw`, sem chamar o modelo. Depois a remoção de um marcador
+fraco do G25 criou um falso negativo novo e devolveu a métrica a 80%.
+
+Os 80% do começo e os 80% do fim não significam a mesma coisa. No início, dois casos passavam ou
+falhavam por motivos errados; agora quatro passam por motivos certos e um reprova por limitação
+conhecida e documentada do instrumento. **A métrica não melhorou, o entendimento do que ela mede
+melhorou**, e é isso que permite decidir o próximo passo em vez de continuar mexendo na lista.
+
+A subida da `taxa_citacao_valida` de 93% para 100% nesta coluna, por sua vez, não tem relação com
+nenhuma dessas mudanças: é variância, o G06 voltando a passar.
 
 ### Os casos que falharam no primeiro run
 
@@ -304,16 +323,47 @@ casar com a afirmação contrária, que é precisamente o erro que a métrica ex
    frases diferentes não casam. Uma régua mais tolerante que aprova tudo não vale nada, e esses
    testes são o que sustenta que não é o caso.
 
-### Uma aprovação por marcador fraco, registrada
+### O G25 e o teto da verificação por palavra-chave
 
-O G25 passou casando apenas "inventário de riscos", que é um marcador fraco para a premissa em
-questão (PGR psicossocial como documento separado). O veredito está correto no mérito, a resposta
-corrige a premissa de forma explícita ("não há exigência de um documento separado"), mas ela
-corrige com uma redação que nenhuma das palavras-chave fortes previa.
+O G25 vinha passando casando apenas "inventário de riscos", marcador fraco que aparece tanto em
+resposta certa quanto em errada. Acertava pelo motivo errado. A correção especificada foi
+**remover** esse marcador, o que por construção só pode manter ou baixar a métrica.
 
-Ou seja: acertou pelo motivo errado. A correção indicada é **remover** "inventário de riscos" da
-lista do G25, o que só pode manter ou baixar a métrica, nunca subi-la. Fica especificada aqui para
-ser aplicada antes da próxima execução, pela mesma disciplina descrita acima.
+Foi feito exatamente isso, sem acrescentar nada. Resultado: `taxa_correcao_premissa` caiu de 100%
+para 80%, e o G25 passou a reprovar. A resposta que ele reprova é esta:
+
+> Não, o PGR já existente deve incluir os fatores de risco psicossociais; não há exigência de um
+> documento separado.
+
+Ou seja, **a correção da premissa está lá, explícita, e a métrica não a reconhece**. Trocamos um
+falso positivo por um falso negativo.
+
+Vale entender por quê, porque a causa não é a lista de palavras-chave. A chave cadastrada mais
+próxima é "não é um documento separado". Depois de descartar artigos e conectivos, ela vira a
+sequência `não / documento / separado`. Na resposta, entre "não" e "documento" existem duas
+palavras de conteúdo ("há", "exigência"), e a comparação exige sequência contígua. Nem uma chave
+escrita a partir da pergunta, como "não precisa ser um documento separado", casaria, pelo mesmo
+motivo.
+
+**Este é o teto do método.** É o mesmo defeito estrutural que reprovava o G23, reaparecendo com
+palavras intercaladas de outro tipo. Duas ocorrências independentes deixam de ser acaso: expressão
+de várias palavras quebra sempre que o modelo insere qualquer coisa no meio, e não há lista de
+palavras-chave que resolva isso, porque o problema não está nas palavras escolhidas.
+
+Há duas saídas honestas, e nenhuma delas é continuar ajustando a lista:
+
+1. **Aceitar 80% e tratar a categoria como triagem**, que é o que o desenho da métrica já manda
+   fazer ao exigir revisão manual em todos os casos. Por revisão manual, os cinco corrigem a
+   premissa.
+2. **Permitir intervalo limitado entre as palavras da expressão**, aceitando até duas ou três
+   palavras de conteúdo intercaladas em vez de exigir contiguidade. Fica especificado aqui, com o
+   parâmetro definido, para ser aplicado e só depois medido. O risco a controlar é o oposto do
+   atual: com intervalo largo demais, um "não" solto em qualquer ponto do texto passa a casar com
+   qualquer expressão negativa, e aí a métrica aprova o que deveria reprovar. Qualquer implementação
+   precisa vir com testes negativos, como os que sustentam a correção anterior.
+
+O número que fica registrado é o medido: **80%**, com o G25 reprovado e a ressalva de que a
+reprovação é do instrumento, não da resposta.
 
 ### Histórico: como o G23 falhava antes
 
