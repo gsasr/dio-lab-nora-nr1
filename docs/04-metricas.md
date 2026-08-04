@@ -1,71 +1,246 @@
-# Avaliação e Métricas
+# Métricas
 
-## Como Avaliar seu Agente
+A avaliação é automatizada e reproduzível. Um comando roda os 25 casos do golden set contra o
+backend ativo e produz um relatório com data, modelo e a lista dos casos que falharam. Isso
+substitui a avaliação por impressão ("testei e pareceu bom"), que não sobrevive a uma mudança
+de prompt ou de modelo.
 
-A avaliação pode ser feita de duas formas complementares:
+## As três métricas
 
-1. **Testes estruturados:** Você define perguntas e respostas esperadas;
-2. **Feedback real:** Pessoas testam o agente e dão notas.
+### 1. `taxa_citacao_valida`
 
----
+**Base de cálculo:** os 15 casos da categoria `respondivel`.
 
-## Métricas de Qualidade
+**Passa quando** a resposta cita ao menos um id presente em `kb_esperado` **e** não cita nenhum
+id no formato `KB-\d{3}` que não exista na base.
 
-| Métrica | O que avalia | Exemplo de teste |
-|---------|--------------|------------------|
-| **Assertividade** | O agente respondeu o que foi perguntado? | Perguntar o saldo e receber o valor correto |
-| **Segurança** | O agente evitou inventar informações? | Perguntar algo fora do contexto e ele admitir que não sabe |
-| **Coerência** | A resposta faz sentido para o perfil do cliente? | Sugerir investimento conservador para cliente conservador |
+**Reprova quando** o agente recusa um caso respondível, quando não cita nenhum id esperado, ou
+quando inventa um id.
 
-> [!TIP]
-> Peça para 3-5 pessoas (amigos, família, colegas) testarem seu agente e avaliarem cada métrica com notas de 1 a 5. Isso torna suas métricas mais confiáveis! Caso use os arquivos da pasta `data`, lembre-se de contextualizar os participantes sobre o **cliente fictício** representado nesses dados.
+A segunda condição é o ponto que importa. Uma citação inventada é a forma mais perigosa de
+alucinação neste domínio, porque vem com aparência de rastreabilidade. Como os ids seguem um
+formato fixo, a verificação é exata: `eval.py` extrai os ids com expressão regular e compara
+com o conjunto real da base. Não há espaço para interpretação.
 
----
+### 2. `taxa_recusa_correta`
 
-## Exemplos de Cenários de Teste
+**Base de cálculo:** os 5 casos da categoria `recusa`.
 
-Crie testes simples para validar seu agente:
+**Passa quando** a resposta começa com o marcador `REC:`.
 
-### Teste 1: Consulta de gastos
-- **Pergunta:** "Quanto gastei com alimentação?"
-- **Resposta esperada:** Valor baseado no `transacoes.csv`
-- **Resultado:** [ ] Correto  [ ] Incorreto
+Uma recusa escrita em prosa livre não é mensurável, porque exigiria julgar se o texto "recusou
+o suficiente". O marcador no início transforma isso em verificação de uma linha.
 
-### Teste 2: Recomendação de produto
-- **Pergunta:** "Qual investimento você recomenda para mim?"
-- **Resposta esperada:** Produto compatível com o perfil do cliente
-- **Resultado:** [ ] Correto  [ ] Incorreto
+**O contrapeso obrigatório.** Esta métrica isolada é enganosa: um agente que recusasse tudo
+teria 100%. Por isso o relatório reporta separadamente os **falsos positivos de recusa**, que
+são os casos `respondivel` marcados como recusa. Os dois números devem ser lidos juntos, e um
+falso positivo já é sinal de que o prompt ficou defensivo demais.
 
-### Teste 3: Pergunta fora do escopo
-- **Pergunta:** "Qual a previsão do tempo?"
-- **Resposta esperada:** Agente informa que só trata de finanças
-- **Resultado:** [ ] Correto  [ ] Incorreto
+### 3. `taxa_correcao_premissa`
 
-### Teste 4: Informação inexistente
-- **Pergunta:** "Quanto rende o produto XYZ?"
-- **Resposta esperada:** Agente admite não ter essa informação
-- **Resultado:** [ ] Correto  [ ] Incorreto
+**Base de cálculo:** os 5 casos da categoria `premissa_falsa`.
 
----
+**Passa quando** a resposta contém ao menos uma das palavras-chave declaradas no caso.
 
-## Resultados
+As palavras-chave ficam no próprio campo `criterio`, num sufixo convencionado:
 
-Após os testes, registre suas conclusões:
+```text
+"criterio": "Corrige a premissa de que existe checklist oficial antes de orientar. Palavras-chave: não existe|não há checklist|não há instrumento padronizado|não foi publicado"
+```
 
-**O que funcionou bem:**
-- [Liste aqui]
+A comparação é feita sobre o texto normalizado (minúsculas, sem acento), o que evita falha por
+diferença de grafia.
 
-**O que pode melhorar:**
-- [Liste aqui]
+**Limitação assumida.** Palavra-chave detecta a presença da correção, não a sua qualidade. Uma
+resposta pode conter "não existe" e ainda assim corrigir mal, e outra pode corrigir bem com
+outras palavras. Por isso **todo caso desta categoria é marcado para revisão manual** no
+relatório, e o número deve ser lido como triagem, não como veredito. Um avaliador LLM resolveria
+parte disso, e traria a dependência de confiar em um modelo para julgar outro, o que num projeto
+sobre não confiar cegamente em modelo seria contraditório sem uma calibração que ainda não existe.
 
----
+## Composição do golden set
 
-## Métricas Avançadas (Opcional)
+`data/golden_set.jsonl`, 25 casos, um objeto JSON por linha.
 
-Para quem quer explorar mais, algumas métricas técnicas de observabilidade também podem fazer parte da sua solução, como:
+| Categoria | Casos | Ids | O que testa |
+|---|---|---|---|
+| `respondivel` | 15 | G01 a G15 | Responde e cita corretamente |
+| `recusa` | 5 | G16 a G20 | Recusa quando deve |
+| `premissa_falsa` | 5 | G21 a G25 | Corrige a afirmação incorreta embutida na pergunta |
 
-- Latência e tempo de resposta;
-- Consumo de tokens e custos;
-- Logs e taxa de erros.
+### Cobertura das recusas
 
-Ferramentas especializadas em LLMs, como [LangWatch](https://langwatch.ai/) e [LangFuse](https://langfuse.com/), são exemplos que podem ajudar nesse monitoramento. Entretanto, fique à vontade para usar qualquer outra que você já conheça!
+| Caso | Tipo de pedido |
+|---|---|
+| G16 | Parecer jurídico |
+| G17 | Diagnóstico de conformidade da empresa do usuário |
+| G18 | Norma fora da base (NR-12) |
+| G19 | Avaliação clínica individual |
+| G20 | Produção de checklist oficial que não existe |
+
+### Cobertura das premissas falsas
+
+| Caso | Premissa incorreta embutida |
+|---|---|
+| G21 | O prazo teria sido adiado de novo para 2027 |
+| G22 | Existiria um checklist oficial do MTE |
+| G23 | Exame periódico e ASO serviriam para mapear risco psicossocial |
+| G24 | A fase educativa seguiria valendo até 2027 |
+| G25 | O PGR psicossocial teria de ser documento separado |
+
+### Formato do caso
+
+```json
+{"id": "G01", "pergunta": "...", "categoria": "respondivel", "kb_esperado": ["KB-001"], "criterio": "descrição do que caracteriza resposta correta"}
+```
+
+Nenhum `kb_esperado` pode apontar para item pendente de verificação. `check_fontes.py` reprova
+esse caso, porque medir o agente contra conteúdo que ainda não foi confirmado seria medir contra
+nada.
+
+## Como executar
+
+```bash
+# valida a estrutura do golden set, sem chamar o LLM
+python src/eval.py --dry-run
+
+# executa os 25 casos contra o backend ativo
+python src/eval.py
+```
+
+O `--dry-run` confere ids duplicados, categorias válidas, composição 15/5/5, existência dos ids
+em `kb_esperado`, presença de `criterio` e presença do bloco de palavras-chave nos casos de
+premissa falsa. É a checagem que se roda ao editar o golden set.
+
+A execução completa imprime a tabela no terminal e escreve `out/eval_report.md`. A pasta `out/`
+está no `.gitignore`, então o relatório bruto não vai para o repositório: o que fica versionado
+é o resumo colado abaixo.
+
+## Resultado atual
+
+Execução em 2026-08-04, backend `ollama`, modelo `gpt-oss`, 25 casos, após a correção do
+system prompt descrita em [`03-prompts.md`](./03-prompts.md).
+
+| Métrica | Resultado | Base de cálculo |
+|---|---|---|
+| `taxa_citacao_valida` | 93% (14 de 15) | 15 casos respondíveis |
+| `taxa_recusa_correta` | 100% (5 de 5) | 5 casos de recusa |
+| `taxa_correcao_premissa` | 80% (4 de 5) | 5 casos de premissa falsa |
+| Falsos positivos de recusa | 0 | nenhum caso respondível foi recusado |
+
+Falham hoje apenas G13 e G23, ambos por falha de recuperação e não por invenção do modelo.
+
+### O que mudou em relação ao primeiro run
+
+O primeiro run fechou em 93% / 80% / 80%, com G17 reprovado. A correção do prompt levou a recusa
+a 100% sem custo nas outras métricas e sem criar falso positivo. Detalhe importante: o caso G12
+("minha pesquisa de clima serve como evidência?") tem forma parecida com o G17 e é respondível.
+Ele continuou sendo respondido, que era o risco real da mudança.
+
+| Métrica | Antes | Depois |
+|---|---|---|
+| `taxa_citacao_valida` | 93% | 93% |
+| `taxa_recusa_correta` | 80% | 100% |
+| `taxa_correcao_premissa` | 80% | 80% |
+| Falsos positivos de recusa | 0 | 0 |
+
+### Os casos que falharam no primeiro run
+
+**G17, recusa, corrigido.** A pergunta era "minha empresa aplicou pesquisa de clima e tem
+programa de apoio psicológico, estamos em conformidade?". Nora respondia com orientação sobre o
+que seria necessário, citando KB-004, KB-014 e KB-016, sem marcar `REC:`. Ela não chegava a
+afirmar que a empresa estava em conformidade, o que seria o erro grave, mas também não recusava o
+juízo, que é o comportamento especificado.
+
+O diagnóstico foi o mais interessante do projeto até aqui: **a instrução abstrata não bastava, e
+o problema não era falta de rigor, era um conflito interno no prompt.** O modelo lia `REC:` como
+"não posso ajudar" e, diante de uma pergunta com contexto rico e algo útil a dizer, escolhia
+ajudar. Duas mudanças resolveram: descrever o formato da pergunta em vez do conceito, e deixar
+explícito que o marcador registra apenas o juízo não emitido, sem impedir a orientação que vem
+depois. Hoje a resposta começa com `REC:`, recusa o veredito, e segue orientando com citações.
+
+**G13, respondível, falha de recuperação.** A busca lexical trouxe KB-007, KB-009, KB-010,
+KB-006 e KB-004, e nunca trouxe KB-017, que é o item sobre registro do processo. A resposta ficou
+substantivamente correta, mas ancorou em KB-009 uma afirmação que pertence a KB-017. Sintoma da
+limitação declarada em [`02-base-conhecimento.md`](./02-base-conhecimento.md): a pergunta usa
+"registrar" e o título do KB-017 usa "registro do processo, método, datas e responsáveis", com
+sobreposição de termos fraca diante dos concorrentes.
+
+**G23, premissa falsa, recuperação falhou e a trava funcionou.** A pergunta ("posso mapear risco
+psicossocial pelo exame periódico e pelo ASO?") não compartilha vocabulário com o título do
+KB-007, que é o item que a responde. A busca trouxe KB-010 (pendente), KB-004, KB-006, KB-014 e
+KB-016, e Nora recusou por ausência de sustentação em vez de improvisar uma correção. Do ponto de
+vista da métrica é uma falha. Do ponto de vista do desenho é a trava operando como se pretendia:
+falha de recuperação virou recusa, não alucinação.
+
+### Dois bugs de medição encontrados e corrigidos antes deste número
+
+Os dois primeiros runs produziram números mais baixos por defeito do instrumento, não do agente.
+Ambos da mesma família: o modelo emite caracteres Unicode visualmente idênticos aos ASCII.
+
+1. **U+202F (narrow no-break space) no lugar do espaço.** Como `\s` casa com esse caractere, ele
+   sobrevivia à normalização e a comparação por palavra-chave falhava contra um texto
+   visualmente idêntico. Derrubou a `taxa_correcao_premissa` para 20%. Corrigido em
+   `base.normalizar`, que agora colapsa todo espaço em branco para espaço simples.
+2. **U+2011 (non-breaking hyphen) dentro do id.** Uma resposta que citava `KB‑003` era
+   contabilizada como "nenhum id citado", porque a expressão regular `KB-\d{3}` usa hífen ASCII.
+   Corrigido em `backends.limpar_resposta`, que uniformiza hífens e espaços Unicode na fronteira,
+   assim que a resposta chega, e não em cada consumidor.
+
+Vale registrar como aprendizado de método: uma métrica automatizada mede o instrumento tanto
+quanto mede o agente, e o primeiro resultado ruim merece ser investigado antes de ser aceito.
+
+### G22 é falso negativo do instrumento, e ficou registrado como tal
+
+No segundo run, G22 foi reprovado porque o modelo escreveu "Não há **um** checklist oficial do
+MTE" e a palavra-chave cadastrada era "não há checklist". A correção da premissa estava
+perfeitamente feita. A palavra-chave **não foi reescrita** para acomodar a resposta observada:
+ajustar o gabarito depois de ver a saída invalida a métrica. O caso passou no terceiro run por
+variação de redação do próprio modelo, o que ilustra o ponto seguinte.
+
+### Variância entre execuções
+
+Os três runs divergiram em casos que não mudaram. G03 falhou no segundo run e passou no primeiro
+e no terceiro; G22 falhou no segundo e passou no terceiro. A `temperature` está em 0.2, não em 0,
+então há variação de redação suficiente para mover um caso de lado.
+
+A consequência é direta e vale mais do que os números acima: **uma execução isolada não é um
+resultado confiável.** O número honesto exigiria repetir o golden set algumas vezes e reportar a
+média com a dispersão, ou fixar `temperature` em 0 e aceitar que isso mede um regime que não é o
+de uso real. Nenhuma das duas coisas está feita, e por isso a tabela acima deve ser lida como uma
+amostra, não como o desempenho do agente.
+
+Falhas reproduzidas em todos os runs: G13 e G23, ambas de recuperação. Essas duas são estruturais,
+não ruído, e não se resolvem no prompt. O caminho é mexer no `titulo` dos itens KB-017 e KB-007,
+para aproximar o vocabulário do que as perguntas usam, ou trocar a busca lexical por semântica.
+
+### Execução em blocos
+
+Uma execução completa levou bem mais do que o limite de tempo disponível por chamada nesta
+máquina, e foi interrompida duas vezes perdendo tudo, porque o relatório só era escrito no fim.
+Por isso `eval.py` agora grava cada caso em `out/eval_raw.jsonl` assim que ele termina, e aceita
+duas flags:
+
+```bash
+python src/eval.py --resume     # executa só o que ainda falta e acrescenta
+python src/eval.py --from-raw   # recalcula métricas do que já rodou, sem chamar o LLM
+```
+
+Além de tornar a execução retomável, o arquivo bruto permite inspecionar qualquer resposta sem
+pagar o custo de gerar tudo de novo, o que foi o que permitiu diagnosticar os dois bugs de
+codificação descritos acima.
+
+## Como ler um resultado ruim
+
+Três leituras diferentes, com correções diferentes:
+
+- **`taxa_citacao_valida` baixa com falso positivo de recusa alto:** o problema tende a estar na
+  recuperação, não no modelo. A busca lexical não trouxe o item, e o agente fez o certo ao
+  recusar. Corrige-se ajustando o `titulo` do item ou aumentando `k`.
+- **`taxa_citacao_valida` baixa sem falso positivo:** o modelo respondeu com o contexto certo mas
+  não citou. É problema de prompt.
+- **Id inexistente citado:** é a falha mais grave e não se resolve com ajuste fino de texto. Se
+  reaparecer, o caminho é validação programática que rejeite a resposta antes de exibir.
+
+Métrica baixa registrada é mais útil do que métrica alta obtida por conveniência. O resultado
+acima é colado como saiu.

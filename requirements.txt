@@ -1,0 +1,11 @@
+# Interface
+streamlit>=1.30
+
+# Backend local
+ollama>=0.3
+
+# Backend de API compatível com OpenAI (opcional, só se NORA_BACKEND=api)
+openai>=1.30
+
+# Carga de variáveis de ambiente a partir de .env
+python-dotenv>=1.0

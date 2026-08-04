@@ -1,44 +1,86 @@
-# Pitch (3 minutos)
+# Pitch, 3 minutos
 
-> [!TIP]
-> Você pode usar alguns slides pra apoiar no seu Pitch e mostrar sua solução na prática.
- 
-## Roteiro Sugerido
+Roteiro para gravação. Tempo indicado por bloco, total de 3 minutos.
 
-### 1. O Problema (30 seg)
-> Qual dor do cliente você resolve?
+## Bloco 1: o problema (35 segundos)
 
-[Sua descrição aqui]
+> Desde 26 de maio de 2026, gerenciar fatores de risco psicossociais deixou de ser boa prática e
+> passou a ser obrigação exigível dentro do PGR. A Portaria 1.419 de 2024 colocou esses fatores no
+> gerenciamento de riscos ocupacionais, e a Portaria 765 de 2025 fixou essa data.
+>
+> Só que existe um detalhe que muita gente descobre tarde: não existe checklist oficial. Não
+> existe instrumento padronizado de fiscalização para esse tema. Não existe pacote de medidas que
+> sirva para qualquer empresa.
+>
+> E quando não existe referência oficial, o espaço é ocupado por quem promete conformidade rápida.
+> Pior: é ocupado por ferramenta de IA que responde qualquer pergunta com a mesma confiança,
+> inclusive as que ela não tem como responder. A pessoa age com base naquilo e descobre o erro na
+> ação fiscal.
 
-### 2. A Solução (1 min)
-> Como seu agente resolve esse problema?
+## Bloco 2: a solução (35 segundos)
 
-[Sua descrição aqui]
+> Nora é uma assistente de orientação sobre a NR-1 e riscos psicossociais. Ela explica o que a
+> norma exige, que tipo de evidência a fiscalização espera encontrar, e qual o próximo passo
+> razoável.
+>
+> O que ela não faz é o ponto central, e é regra de sistema, não aviso de rodapé: não emite parecer
+> jurídico, não diz se a sua empresa está em conformidade, não substitui SESMT nem medicina do
+> trabalho, não avalia trabalhador nenhum, e não inventa checklist oficial, porque ele não existe.
 
-### 3. Demonstração (1 min)
-> Mostre o agente funcionando (pode ser gravação de tela)
+## Bloco 3: como funciona (50 segundos)
 
-[Descreva o que será mostrado]
+> Por trás dela existe uma base normativa fechada, de 20 itens, cada um com fonte, referência,
+> data de corte e status de verificação.
+>
+> A pergunta chega, o sistema recupera os itens relevantes por busca lexical, e o modelo responde
+> só com o que veio nesse contexto. Toda afirmação normativa cita o identificador do item que a
+> sustenta, no formato KB e três dígitos.
+>
+> Quando a base não sustenta a resposta, Nora recusa. E a recusa é marcada com o prefixo REC, no
+> início do texto. Isso parece detalhe de implementação, e é o que torna a recusa detectável por
+> programa, e portanto mensurável.
+>
+> Roda com modelo local via Ollama ou com API compatível com OpenAI. Trocar de backend é trocar
+> uma variável de ambiente.
 
-### 4. Diferencial e Impacto (30 seg)
-> Por que essa solução é inovadora e qual é o impacto dela na sociedade?
+## Bloco 4: o diferencial (40 segundos)
 
-[Sua descrição aqui]
+> O diferencial não é a cobertura, é a disciplina, e ela é medida.
+>
+> Existe um conjunto de avaliação com 25 casos: 15 que ela deve responder, 5 que ela deve recusar,
+> e 5 que embutem uma afirmação falsa e que ela deve corrigir antes de responder.
+>
+> Três métricas saem disso: quanto ela cita corretamente, quanto ela recusa corretamente, e quanto
+> ela corrige a premissa. E, principalmente, quantos falsos positivos de recusa ela produz, porque
+> um agente que recusa tudo teria cem por cento na segunda métrica e seria inútil.
+>
+> Um comando roda a avaliação inteira e gera um relatório. Isso é reproduzível, ao contrário de
+> "testei e pareceu bom".
+>
+> Tem mais uma coisa, e essa é a que eu mais defendo: dos 20 itens da base, zero estão verificados
+> em fonte primária hoje, e cinco estão explicitamente vazios, marcados como pendentes. Isso
+> aparece na tela, no validador e na documentação. A base declara o próprio estado em vez de
+> fingir autoridade que ainda não tem.
 
----
+## Bloco 5: escopo e fechamento (20 segundos)
 
-## Checklist do Pitch
+> O que fica de fora, de propósito: não é produto, é projeto de estudo. A base não está verificada,
+> a busca é lexical e não capta paráfrase, não há autenticação, não há multiusuário, não há
+> integração com sistema de SST, e não há dado de empresa real, o exemplo usado é fictício.
+>
+> A próxima etapa não é adicionar recurso, é verificar os 20 itens em fonte primária. Enquanto isso
+> não estiver feito, o rigor está na engenharia e ainda não está no conteúdo, e o projeto diz isso
+> na cara de quem usa.
 
-- [ ] Duração máxima de 3 minutos
-- [ ] Problema claramente definido
-- [ ] Solução demonstrada na prática
-- [ ] Diferencial explicado
-- [ ] Áudio e vídeo com boa qualidade
+## Checklist de gravação
 
----
+- [ ] Duração dentro de 3 minutos
+- [ ] Demonstração ao vivo de uma resposta com citação e de uma recusa
+- [ ] Mostrar a sidebar com "0 / 20 itens verificados" na tela
+- [ ] Mostrar a saída de `python src/eval.py` ou o `out/eval_report.md`
+- [ ] Áudio limpo, sem ruído de fundo
+- [ ] Nenhuma tela com dado de empresa real, usar apenas `data/empresa_exemplo.json`
 
-## Link do Vídeo
+## Link do vídeo
 
-> Cole aqui o link do seu pitch (YouTube, Loom, Google Drive, etc.)
-
-[Link do vídeo]
+[a preencher após a gravação]
