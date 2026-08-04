@@ -29,7 +29,7 @@ Roteiro para gravação. Tempo indicado por bloco, total de 3 minutos.
 
 ## Bloco 3: como funciona (50 segundos)
 
-> Por trás dela existe uma base normativa fechada, de 20 itens, cada um com fonte, referência,
+> Por trás dela existe uma base normativa fechada, de 24 itens, cada um com fonte, referência,
 > data de corte e status de verificação.
 >
 > A pergunta chega, o sistema recupera os itens relevantes por busca lexical, e o modelo responde
@@ -66,7 +66,7 @@ Roteiro para gravação. Tempo indicado por bloco, total de 3 minutos.
 
 ## Bloco 5: escopo e fechamento (20 segundos)
 
-> O que fica de fora, de propósito: não é produto, é projeto de estudo. São 20 itens de base, a
+> O que fica de fora, de propósito: não é produto, é projeto de estudo. São 24 itens de base, a
 > busca é lexical e depende de vocabulário previsto, não há autenticação, não há multiusuário, não
 > há integração com sistema de SST, e não há dado de empresa real, o exemplo usado é fictício.
 >

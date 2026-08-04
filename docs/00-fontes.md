@@ -1,6 +1,6 @@
 # Fontes
 
-> **Estado atual: os 20 itens foram verificados em fonte primária em 04/08/2026.**
+> **Estado atual: os 24 itens foram verificados em fonte primária em 04/08/2026.**
 > Todos estão com `"verificado": true`. Nenhum item permanece com conteúdo pendente de redação.
 
 Este documento registra contra o que cada item foi conferido, o que a verificação corrigiu, e o
@@ -16,6 +16,7 @@ que continua em aberto.
 | MTE, Perguntas e Respostas sobre o capítulo 1.5 da NR-1 (GRO/PGR), maio de 2026 | Documento orientativo oficial | [Página oficial](https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/manuais-e-publicacoes/2026/perguntas-e-respostas-gro-pgr-maio-2026) |
 | MTE, Guia de informações sobre os Fatores de Riscos Psicossociais Relacionados ao Trabalho, Brasília, 2025 | Documento orientativo oficial | Sem URL oficial estável registrada, ver pendência abaixo |
 | MTE, Manual do GRO/PGR da NR-1, 2026 | Documento orientativo oficial | [PDF oficial](https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/manuais-e-publicacoes/2026/manual_gro_pgr_da_nr_1.pdf) |
+| NR-17, Ergonomia (texto atualizado 2022) | Norma regulamentadora | [PDF oficial](https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/arquivos/normas-regulamentadoras/nr-17-atualizada-2022.pdf) |
 
 Distinção que importa e está refletida no campo `fonte` de cada item: **portaria e NR-1 são norma,
 perguntas e respostas, guias e manuais são orientação**. O próprio MTE diz que materiais
@@ -58,6 +59,24 @@ item 1.5.3.2.1 determina que a organização considere as condições de trabalh
 NR-17**, e o MTE detalha que a identificação se dá pela metodologia da Avaliação Ergonômica
 Preliminar. Sem isso, a base descrevia corretamente a obrigação e omitia o instrumento.
 
+A NR-17 foi conferida em seguida e gerou quatro itens novos, KB-021 a KB-024.
+
+### 4. O vocabulário da NR-17 não é o mesmo da NR-1 (KB-023)
+
+Descoberta da conferência da NR-17, e é uma armadilha de leitura. **O corpo da NR-17 não usa a
+expressão "fatores de risco psicossociais".** O item 17.4.1 fala em "aspectos cognitivos que
+possam comprometer a segurança e a saúde do trabalhador", e o 17.4.3 em "exigência cognitiva". A
+expressão "aspectos psicossociais do trabalho" aparece apenas no Anexo I, sobre operadores de
+checkout, que é setorial.
+
+Quem procurar "psicossocial" no texto da NR-17 e não encontrar pode concluir, erradamente, que a
+norma não trata do tema. Ela trata, com outro vocabulário, e é a NR-1 que faz a ponte no item
+1.5.3.2.1. O KB-023 registra essa diferença de forma explícita.
+
+Note também que o item 17.3.1.2 é **permissivo** quanto à integração: a AEP "pode ser
+contemplada" nas etapas do item 1.5.4 da NR-1. Já o registro da AEP é obrigatório, pelo item
+17.3.1.2.1.
+
 ## Itens que estavam pendentes e foram resolvidos
 
 | Item | O que estava em aberto | Dispositivo que resolveu |
@@ -90,9 +109,13 @@ revistos junto.
 2. **O Manual do GRO/PGR não foi lido integralmente.** Foi identificado e citado, mas a base não
    extraiu conteúdo dele. É a próxima fonte a explorar, em especial a seção sobre revisão do
    processo de avaliação de riscos, referida pelo próprio MTE.
-3. **A NR-17 não foi verificada.** A base agora aponta para ela em três itens, sem ter conferido
-   seu texto. Enquanto isso não for feito, Nora não deve responder sobre exigências específicas
-   da NR-17, e a base não tem item que a sustente.
+3. **Os quatro itens de NR-17 não têm cobertura no golden set.** KB-021 a KB-024 foram
+   adicionados depois da última execução completa da avaliação, e nenhum caso do conjunto de 25
+   os exercita. A `taxa_recuperacao` continua em 100% para os casos existentes, mas os itens
+   novos não estão sendo medidos de ponta a ponta.
+4. **As métricas publicadas são anteriores a esses quatro itens.** A execução registrada em
+   [`04-metricas.md`](./04-metricas.md) rodou com a base de 20 itens. Acrescentar itens muda o
+   contexto recuperado e pode mudar respostas.
 
 ## Política de revalidação
 

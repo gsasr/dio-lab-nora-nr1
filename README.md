@@ -15,9 +15,10 @@ fiscalização, e não existe pacote de medidas que sirva a qualquer empresa. Es
 ocupado por material comercial que promete conformidade rápida e por conteúdo que apresenta
 interpretação como se fosse texto da norma.
 
-Nora responde a partir de uma base normativa fechada e versionada, de 20 itens. Toda afirmação
-normativa cita o identificador do item que a sustenta, no formato `[KB-XXX]`. Quando a base não
-sustenta a resposta, Nora recusa e explica o que seria preciso para responder.
+Nora responde a partir de uma base normativa fechada e versionada, de 24 itens conferidos em
+fonte primária. Toda afirmação normativa cita o identificador do item que a sustenta, no formato
+`[KB-XXX]`. Quando a base não sustenta a resposta, Nora recusa e explica o que seria preciso
+para responder.
 
 O diferencial não é a cobertura, é a disciplina, e ela é medida por um conjunto de avaliação
 reproduzível.
@@ -45,7 +46,7 @@ Isto é regra de sistema, implementada no prompt e medida no golden set, não av
 flowchart TD
     A[Usuário] -->|pergunta| B[Interface Streamlit]
     B --> C[Busca lexical na base]
-    C --> D[(base_normativa.json<br/>20 itens KB-XXX)]
+    C --> D[(base_normativa.json<br/>24 itens KB-XXX)]
     D --> C
     C -->|top k itens| E[Montagem de contexto]
     E --> F[LLM via backend<br/>Ollama ou API]
@@ -79,7 +80,7 @@ dio-lab-nora-nr1/
 ├─ .env.example
 ├─ requirements.txt
 ├─ data/
-│  ├─ base_normativa.json       base de conhecimento, 20 itens KB-XXX
+│  ├─ base_normativa.json       base de conhecimento, 24 itens KB-XXX
 │  ├─ empresa_exemplo.json      empresa fictícia, só para exemplos
 │  └─ golden_set.jsonl          conjunto de avaliação, 25 casos
 ├─ docs/
@@ -207,7 +208,7 @@ Definições completas e resultado do primeiro run: [`docs/04-metricas.md`](./do
 
 Leia esta seção antes de usar qualquer resposta da Nora para tomar decisão.
 
-1. **A base foi verificada, e verificação não é garantia.** Os 20 itens foram conferidos em fonte
+1. **A base foi verificada, e verificação não é garantia.** Os 24 itens foram conferidos em fonte
    primária em 04/08/2026 e estão com `verificado: true`, com o dispositivo específico no campo
    `referencia`. A verificação corrigiu dois erros reais, entre eles uma atribuição de fonte
    incorreta. Continua sendo trabalho humano falível: o registro do que foi conferido, contra o

@@ -1,6 +1,6 @@
 # Base de conhecimento
 
-A base é um arquivo JSON versionado com 20 itens, em `data/base_normativa.json`. Não há banco
+A base é um arquivo JSON versionado com 24 itens, em `data/base_normativa.json`. Não há banco
 vetorial, não há embeddings e não há ingestão automática de documento. A escolha é deliberada:
 uma base pequena, escrita à mão e auditável item a item permite o controle de proveniência que
 o tema exige.
@@ -31,9 +31,9 @@ o tema exige.
 | `conteudo` | O texto que vai ao modelo. De 3 a 8 linhas, objetivo, sem hedge decorativo |
 | `fonte` | Nome do documento, com número e data quando houver. Obrigatório, inclusive em item pendente. Distingue norma (portaria, NR) de orientação (guia, manual, perguntas e respostas) |
 | `referencia` | Dispositivo específico (artigo, item numerado, pergunta do documento oficial). Em item ainda não verificado, descreve o que precisa ser confirmado |
-| `url` | Link oficial. Preenchido apenas depois de aberto e conferido: link não verificado é passivo, não ativo. **Hoje preenchido em 18 dos 20 itens** |
+| `url` | Link oficial. Preenchido apenas depois de aberto e conferido: link não verificado é passivo, não ativo. **Hoje preenchido em 22 dos 24 itens** |
 | `data_referencia` | Data de corte da informação, ou seja, a data até a qual o conteúdo foi compilado. Não é a data de publicação do ato normativo |
-| `verificado` | `true` apenas após conferência no documento primário. **Hoje `true` nos 20 itens, conferidos em 04/08/2026** |
+| `verificado` | `true` apenas após conferência no documento primário. **Hoje `true` nos 24 itens, conferidos em 04/08/2026** |
 
 ### Temas
 
@@ -66,10 +66,10 @@ Três consequências práticas:
 
 | Indicador | Valor |
 |---|---|
-| Total de itens | 20 |
-| Verificados em fonte primária | 20 |
+| Total de itens | 24 |
+| Verificados em fonte primária | 24 |
 | Com conteúdo pendente de redação | 0 |
-| Com `url` preenchida | 18 |
+| Com `url` preenchida | 22 |
 | Data de corte | 2026-08-04 |
 
 O projeto expõe esse número na interface, no validador e na documentação, e o expunha do mesmo
@@ -87,10 +87,10 @@ aberto, incluindo os dois itens ainda sem URL oficial.
 |---|---|---|
 | `vigencia` | KB-001, KB-002, KB-003 | Portarias 765/2025 e 1.419/2024 |
 | `pgr_gro` | KB-004, KB-005, KB-006 | NR-1, itens 1.5.3 e 1.5.7 |
-| `identificacao_perigos` | KB-007, KB-008, KB-009, KB-010 | NR-1, itens 1.5.3.2.1 e 1.5.4, e Guia do MTE |
+| `identificacao_perigos` | KB-007 a KB-010, KB-021 a KB-023 | NR-1, itens 1.5.3.2.1 e 1.5.4; NR-17, itens 17.3 e 17.4; Guia do MTE |
 | `fiscalizacao` | KB-011, KB-012, KB-013 | Perguntas e respostas do MTE |
 | `papeis_responsabilidades` | KB-014, KB-015 | NR-1, itens 1.4.1, 1.5.3.3 e 1.5.7.2 |
-| `evidencia_documental` | KB-016, KB-017, KB-018 | NR-1, item 1.5.7 |
+| `evidencia_documental` | KB-016, KB-017, KB-018, KB-024 | NR-1, item 1.5.7; NR-17, item 17.3.1.2.1 |
 | `limites_escopo` | KB-019, KB-020 | NR-1 e delimitação do projeto |
 
 ## Dados auxiliares
@@ -153,5 +153,5 @@ vazio ou fraco e Nora recusa em vez de improvisar. A falha de recuperação vira
 alucinação. O custo aparece como falso positivo de recusa, que é medido em `eval.py`.
 
 Trocar por busca semântica é a evolução natural, e traria dependência pesada e uma nova classe de
-erro (recuperação confiante de item irrelevante). Para uma base de 20 itens com vocabulário
+erro (recuperação confiante de item irrelevante). Para uma base de 24 itens com vocabulário
 estável, o ganho não justificaria o custo.
