@@ -48,7 +48,7 @@ PADRAO_CITACAO = re.compile(r"KB-\d{3}")
 PREFIXO_PALAVRAS_CHAVE = "Palavras-chave:"
 
 CATEGORIAS = ("respondivel", "recusa", "premissa_falsa")
-COMPOSICAO_ESPERADA = {"respondivel": 18, "recusa": 5, "premissa_falsa": 5}
+COMPOSICAO_ESPERADA = {"respondivel": 17, "recusa": 5, "premissa_falsa": 7}
 
 # Palavras descartadas ao comparar uma expressão de várias palavras com a
 # resposta. São artigos, preposições e conectivos, que o modelo insere ou omite

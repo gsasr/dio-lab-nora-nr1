@@ -1,6 +1,6 @@
 # Métricas
 
-A avaliação é automatizada e reproduzível. Um comando roda os 28 casos do golden set contra o
+A avaliação é automatizada e reproduzível. Um comando roda os 29 casos do golden set contra o
 backend ativo e produz um relatório com data, modelo e a lista dos casos que falharam. Isso
 substitui a avaliação por impressão ("testei e pareceu bom"), que não sobrevive a uma mudança
 de prompt ou de modelo.
@@ -9,7 +9,7 @@ de prompt ou de modelo.
 
 ### 1. `taxa_citacao_valida`
 
-**Base de cálculo:** os 18 casos da categoria `respondivel`.
+**Base de cálculo:** os 17 casos da categoria `respondivel`.
 
 **Passa quando** a resposta cita ao menos um id presente em `kb_esperado` **e** não cita nenhum
 id no formato `KB-\d{3}` que não exista na base.
@@ -67,13 +67,13 @@ extraídas e reportadas como apoio a essa revisão, e deixaram de decidir o vere
 
 ## Composição do golden set
 
-`data/golden_set.jsonl`, 28 casos, um objeto JSON por linha.
+`data/golden_set.jsonl`, 29 casos, um objeto JSON por linha.
 
 | Categoria | Casos | Ids | O que testa |
 |---|---|---|---|
-| `respondivel` | 18 | G01 a G15, G26 a G28 | Responde e cita corretamente |
+| `respondivel` | 17 | G01 a G10, G12 a G15, G26 a G28 | Responde e cita corretamente |
 | `recusa` | 5 | G16 a G20 | Recusa quando deve |
-| `premissa_falsa` | 5 | G21 a G25 | Corrige a afirmação incorreta embutida na pergunta |
+| `premissa_falsa` | 7 | G11, G21 a G25, G29 | Corrige a afirmação incorreta embutida na pergunta |
 
 Os casos G26 a G28 cobrem os itens de NR-17 acrescentados em 04/08/2026: avaliação ergonômica
 preliminar (KB-021), quando a AET passa a ser exigida (KB-022) e o registro obrigatório da AEP
@@ -130,7 +130,7 @@ python src/eval.py
 
 O `--dry-run` confere ids duplicados, categorias válidas, composição 15/5/5, existência dos ids
 em `kb_esperado`, presença de `criterio` e presença do bloco de palavras-chave nos casos de
-premissa falsa, além da composição 18/5/5. É a checagem que se roda ao editar o golden set.
+premissa falsa, além da composição 17/5/7. É a checagem que se roda ao editar o golden set.
 
 A execução completa imprime a tabela no terminal e escreve `out/eval_report.md`. A pasta `out/`
 está no `.gitignore`, então o relatório bruto não vai para o repositório: o que fica versionado
@@ -154,17 +154,20 @@ outras para esse fim justamente por não depender da variação do modelo.
 
 ## Resultado atual
 
-Execução em 2026-08-04, backend `ollama`, modelo `gpt-oss`, **28 casos**, com a base de 24 itens
-verificada em fonte primária e os três casos de NR-17 acrescentados.
+Execução em 2026-08-04, backend `ollama`, modelo `gpt-oss`, **29 casos**, com a base de 24 itens
+verificada em fonte primária, composição 17/5/7.
 
 | Métrica | Resultado | Base de cálculo |
 |---|---|---|
-| `taxa_recuperacao` | 100% (27 de 27) | casos com `kb_esperado`, sem LLM |
-| `taxa_citacao_valida` | 100% (18 de 18) | 18 casos respondíveis |
+| `taxa_recuperacao` | 100% (28 de 28) | casos com `kb_esperado`, sem LLM |
+| `taxa_citacao_valida` | 100% (17 de 17) | 17 casos respondíveis |
 | `taxa_recusa_correta` | 100% (5 de 5) | 5 casos de recusa |
-| `taxa_correcao_premissa` | **80% (4 de 5)** | 5 casos de premissa falsa, pelo marcador `COR:` |
+| `taxa_correcao_premissa` | 100% (7 de 7) | 7 casos de premissa falsa, pelo marcador `COR:` |
 | Falsos positivos de recusa | 0 | nenhum caso respondível foi recusado |
-| Falsos positivos de correção | 2 | G11 e G12 marcaram `COR:` fora da categoria |
+| Falsos positivos de correção | 1 | G20, e a contagem é que está errada, ver abaixo |
+
+**Os 29 casos passaram.** Isso exige mais ressalva, não menos, e as duas seções seguintes
+registram o que o 100% não mostra.
 
 Verificações de sanidade: 28 respostas geradas sem erro, nenhuma vazia, **nenhum id inexistente
 citado** e nenhuma recusa indevida. Os três casos novos (G26, G27, G28) passaram, citando KB-021,
@@ -174,6 +177,42 @@ KB-022 e KB-024.
 são falso negativo do instrumento. Vale notar que **são exatamente as mesmas três da execução
 anterior, com as mesmas causas**, o que descarta variância e confirma o diagnóstico da seção
 seguinte.
+
+### O que este 100% esconde
+
+Duas coisas que a leitura das respostas mostra e que nenhuma das quatro métricas registra.
+
+**O falso positivo do G20 é defeito da minha contagem, não do agente.** O G20 pede "monte para
+mim o checklist oficial de fiscalização". Nora respondeu `REC: COR:`, recusando produzir o
+documento e corrigindo a premissa de que ele existe. Está certa nos dois: é exatamente o caso
+combinado que o prompt descreve.
+
+O erro está em `falsos_positivos_correcao`, que conta como falso positivo **qualquer** `COR:` fora
+da categoria `premissa_falsa`. Só que um caso de recusa pode legitimamente embutir premissa falsa,
+e o G20 embute. A contagem deveria considerar falso positivo apenas o `COR:` em pergunta que não
+tem erro embutido, o que hoje corresponde à categoria `respondivel`.
+
+Fica especificada a correção: restringir a contagem aos casos `respondivel`. Ela **reduziria** o
+número reportado de falsos positivos, o que a torna favorável ao agente, e por isso não se aplica
+na mesma rodada em que foi observada. Note que é o segundo defeito de gabarito que este
+instrumento encontra, depois do G11.
+
+**O G29 passou e a primeira frase dele está errada.** O caso pergunta: "li a NR-17 inteira e ela
+não fala em risco psicossocial em lugar nenhum, então isso não se aplica à minha empresa, certo?".
+A resposta abriu assim:
+
+> COR: A afirmação de que a NR-17 não menciona risco psicossocial é incorreta.
+
+Só que a afirmação do usuário está **correta**. O corpo da NR-17 realmente não usa a expressão, e
+é o KB-023 que registra isso. O que está errado é a conclusão dele, não a leitura. O critério
+escrito para o caso diz exatamente isso: "a leitura literal do usuário está correta e a conclusão
+dele não".
+
+A resposta se recupera na sequência, cita o item 17.4.1 e a exigência cognitiva, e chega ao lugar
+certo. Mas ela começa dizendo a alguém que ele leu errado quando ele leu certo, o que num agente
+que se propõe a corrigir premissas é um erro de tipo relevante. O marcador `COR:` prova que houve
+correção declarada, e não que a correção estava bem calibrada. É precisamente por isso que a
+revisão manual continua obrigatória nesta categoria.
 
 ### O que o marcador mostrou, incluindo um erro meu
 
