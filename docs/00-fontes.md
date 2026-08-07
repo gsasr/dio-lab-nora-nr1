@@ -1,6 +1,6 @@
 # Fontes
 
-> **Estado atual: os 24 itens foram verificados em fonte primária em 04/08/2026.**
+> **Estado atual: os 25 itens foram verificados em fonte primária, entre 04 e 07/08/2026.**
 > Todos estão com `"verificado": true`. Nenhum item permanece com conteúdo pendente de redação.
 
 Este documento registra contra o que cada item foi conferido, o que a verificação corrigiu, e o
@@ -14,7 +14,7 @@ que continua em aberto.
 | Portaria MTE nº 1.419, de 27 de agosto de 2024 | Ato normativo | [PDF oficial](https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/seguranca-e-saude-no-trabalho/sst-portarias/2024/portaria-mte-no-1-419-nr-01-gro-nova-redacao.pdf) |
 | NR-1, texto consolidado 2025 | Norma regulamentadora | [PDF oficial](https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/nr-01-atualizada-2025-i-1.pdf) |
 | MTE, Perguntas e Respostas sobre o capítulo 1.5 da NR-1 (GRO/PGR), maio de 2026 | Documento orientativo oficial | [Página oficial](https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/manuais-e-publicacoes/2026/perguntas-e-respostas-gro-pgr-maio-2026) |
-| MTE, Guia de informações sobre os Fatores de Riscos Psicossociais Relacionados ao Trabalho, Brasília, 2025 | Documento orientativo oficial | Sem URL oficial estável registrada, ver pendência abaixo |
+| MTE, Guia de informações sobre os Fatores de Riscos Psicossociais Relacionados ao Trabalho, 24 de abril de 2025 | Documento orientativo oficial | [PDF oficial](https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/guia-nr-01-revisado.pdf) |
 | MTE, Manual do GRO/PGR da NR-1, 2026 | Documento orientativo oficial | [PDF oficial](https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/manuais-e-publicacoes/2026/manual_gro_pgr_da_nr_1.pdf) |
 | NR-17, Ergonomia (texto atualizado 2022) | Norma regulamentadora | [PDF oficial](https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/arquivos/normas-regulamentadoras/nr-17-atualizada-2022.pdf) |
 
@@ -87,6 +87,39 @@ contemplada" nas etapas do item 1.5.4 da NR-1. Já o registro da AEP é obrigat�
 | KB-015 | Participação dos trabalhadores e CIPA | Item 1.5.3.3, alíneas a, b e c. A CIPA é via admitida de consulta, não a única exigida |
 | KB-018 | Prazo de guarda | Item 1.5.7.3.3.1: histórico das atualizações por **no mínimo 20 anos**. Item 1.5.7.2.1: disponibilidade a trabalhadores, sindicatos e Inspeção do Trabalho |
 
+## O que o Manual do GRO/PGR acrescentou
+
+O Manual de Interpretação e Aplicação do capítulo 1.5 da NR-1, de 2026, foi lido em 07/08/2026.
+São 140 páginas de documento orientativo, e ele mesmo declara o próprio limite:
+
+> Este Manual não substitui o texto legal da NR-1. Em caso de dúvida ou divergência
+> interpretativa, prevalece sempre o texto oficial publicado no Diário Oficial da União.
+
+Isso reforça a distinção já registrada acima entre norma e orientação, e é o motivo de o campo
+`fonte` dos itens afetados citar a NR-17 ou a NR-1 primeiro, e o Manual em seguida.
+
+**A URL oficial do Guia estava dentro dele.** O Manual cita o endereço do Guia de fatores
+psicossociais e informa a data exata de publicação, 24 de abril de 2025. Isso fechou a pendência
+de URL do KB-008, que vinha sendo consultado em cópia espelhada. Vale como método: quando falta o
+link oficial de um documento, o caminho mais confiável é procurá-lo citado em outro documento
+oficial, e não em busca aberta.
+
+**Quatro itens ganharam precisão:**
+
+| Item | O que o Manual acrescentou |
+|---|---|
+| KB-021 | A AEP pode ser registrada diretamente no PGR (inventário e plano de ação) **ou** em documento específico, conforme o contexto da organização |
+| KB-022 | A AET tem etapas obrigatórias no item 17.3.3 e exige relatório específico, pelo item 17.3.7 |
+| KB-023 | O item 17.1.1.1 estrutura as condições de trabalho em **cinco áreas**, e os fatores psicossociais entram pela primeira, organização do trabalho |
+| KB-008 | URL oficial e data exata de publicação do Guia |
+
+**Um item novo, KB-025**, sobre quando a avaliação de riscos precisa ser revista: a cada dois anos
+ou nas seis situações do item 1.5.4.4.6 da NR-1, com prazo de até três anos para organizações
+certificadas em sistema de gestão de SST. Era a seção que o próprio MTE indicava como leitura
+recomendada nas perguntas e respostas, e a base não tinha nada sobre periodicidade de revisão.
+
+Nada no Manual contradisse item algum da base. As mudanças foram de detalhamento, não de correção.
+
 ## A verificação negativa do KB-011
 
 O KB-011 afirma uma ausência, que é mais difícil de comprovar do que uma presença. A verificação
@@ -102,18 +135,14 @@ revistos junto.
 
 ## O que continua em aberto
 
-1. **Dois itens sem URL oficial.** KB-002 e KB-008. O primeiro depende de localizar o endereço
-   estável da comunicação do MTE de abril de 2025 sobre o caráter educativo; o segundo, do
-   endereço oficial do Guia de fatores psicossociais, que foi consultado em cópia espelhada. O
-   conteúdo está verificado, o link não.
-2. **O Manual do GRO/PGR não foi lido integralmente.** Foi identificado e citado, mas a base não
-   extraiu conteúdo dele. É a próxima fonte a explorar, em especial a seção sobre revisão do
-   processo de avaliação de riscos, referida pelo próprio MTE.
-3. **Os quatro itens de NR-17 não têm cobertura no golden set.** KB-021 a KB-024 foram
+1. **Um item sem URL oficial.** Resta o KB-002, que depende de localizar o endereço estável da
+   comunicação do MTE de abril de 2025 sobre o caráter educativo. O conteúdo está verificado, o
+   link não. A URL do KB-008 foi resolvida, ver abaixo.
+2. **Os quatro itens de NR-17 não têm cobertura no golden set.** KB-021 a KB-024 foram
    adicionados depois da última execução completa da avaliação, e nenhum caso do conjunto de 25
    os exercita. A `taxa_recuperacao` continua em 100% para os casos existentes, mas os itens
    novos não estão sendo medidos de ponta a ponta.
-4. **As métricas publicadas são anteriores a esses quatro itens.** A execução registrada em
+3. **As métricas publicadas são anteriores a esses quatro itens.** A execução registrada em
    [`04-metricas.md`](./04-metricas.md) rodou com a base de 20 itens. Acrescentar itens muda o
    contexto recuperado e pode mudar respostas.
 

@@ -154,7 +154,7 @@ outras para esse fim justamente por não depender da variação do modelo.
 
 ## Resultado atual
 
-Execução em 2026-08-04, backend `ollama`, modelo `gpt-oss`, **29 casos**, com a base de 24 itens
+Execução em 2026-08-04, backend `ollama`, modelo `gpt-oss`, **29 casos**, com a base de 25 itens
 verificada em fonte primária, composição 17/5/7.
 
 | Métrica | Resultado | Base de cálculo |

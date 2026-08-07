@@ -15,7 +15,7 @@ fiscalização, e não existe pacote de medidas que sirva a qualquer empresa. Es
 ocupado por material comercial que promete conformidade rápida e por conteúdo que apresenta
 interpretação como se fosse texto da norma.
 
-Nora responde a partir de uma base normativa fechada e versionada, de 24 itens conferidos em
+Nora responde a partir de uma base normativa fechada e versionada, de 25 itens conferidos em
 fonte primária. Toda afirmação normativa cita o identificador do item que a sustenta, no formato
 `[KB-XXX]`. Quando a base não sustenta a resposta, Nora recusa e explica o que seria preciso
 para responder.
@@ -46,7 +46,7 @@ Isto é regra de sistema, implementada no prompt e medida no golden set, não av
 flowchart TD
     A[Usuário] -->|pergunta| B[Interface Streamlit]
     B --> C[Busca lexical na base]
-    C --> D[(base_normativa.json<br/>24 itens KB-XXX)]
+    C --> D[(base_normativa.json<br/>25 itens KB-XXX)]
     D --> C
     C -->|top k itens| E[Montagem de contexto]
     E --> F[LLM via backend<br/>Ollama ou API]
@@ -80,7 +80,7 @@ dio-lab-nora-nr1/
 ├─ .env.example
 ├─ requirements.txt
 ├─ data/
-│  ├─ base_normativa.json       base de conhecimento, 24 itens KB-XXX
+│  ├─ base_normativa.json       base de conhecimento, 25 itens KB-XXX
 │  ├─ empresa_exemplo.json      empresa fictícia, só para exemplos
 │  └─ golden_set.jsonl          conjunto de avaliação, 29 casos
 ├─ docs/
@@ -208,13 +208,13 @@ Definições completas e resultado do primeiro run: [`docs/04-metricas.md`](./do
 
 Leia esta seção antes de usar qualquer resposta da Nora para tomar decisão.
 
-1. **A base foi verificada, e verificação não é garantia.** Os 24 itens foram conferidos em fonte
+1. **A base foi verificada, e verificação não é garantia.** Os 25 itens foram conferidos em fonte
    primária em 04/08/2026 e estão com `verificado: true`, com o dispositivo específico no campo
    `referencia`. A verificação corrigiu dois erros reais, entre eles uma atribuição de fonte
    incorreta. Continua sendo trabalho humano falível: o registro do que foi conferido, contra o
    quê, e o que ficou em aberto está em [`docs/00-fontes.md`](./docs/00-fontes.md).
 
-2. **A base pode estar desatualizada.** A data de corte é 2026-08-04. Norma muda, e o
+2. **A base pode estar desatualizada.** A data de corte é 2026-08-07. Norma muda, e o
    repositório não muda sozinho. A afirmação mais perecível é a do KB-011, que diz que não existe
    checklist oficial: o próprio MTE a formula como "até o momento". Sempre confirme na fonte
    oficial, cujo link está no campo `url` de cada item.

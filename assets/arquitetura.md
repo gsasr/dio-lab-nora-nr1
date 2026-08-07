@@ -7,7 +7,7 @@ flowchart TD
     A[Usuário] -->|pergunta| B[app.py, interface Streamlit]
     B --> C[agente.responder]
     C --> D[base.buscar<br/>busca lexical, sem embeddings]
-    D --> E[(data/base_normativa.json<br/>24 itens KB-XXX)]
+    D --> E[(data/base_normativa.json<br/>25 itens KB-XXX)]
     E --> D
     D -->|top k itens| F[agente.montar_contexto]
     F --> G[backends.LLMBackend.generate]

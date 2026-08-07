@@ -76,7 +76,7 @@ Isto é regra de sistema, implementada no prompt e medida no golden set, não av
 flowchart TD
     A[Usuário] -->|pergunta| B[Interface Streamlit]
     B --> C[Busca lexical na base]
-    C --> D[(base_normativa.json<br/>24 itens KB-XXX)]
+    C --> D[(base_normativa.json<br/>25 itens KB-XXX)]
     D --> C
     C -->|top k itens| E[Montagem de contexto]
     E --> F[LLM via backend<br/>Ollama ou API]
@@ -130,7 +130,7 @@ Cobre a falha de: responder o que não deveria ser respondido.
 ### Trava 3: base carimbada, com status de verificação
 
 Cada item tem `data_referencia` e `verificado`, e o número de verificados aparece na interface,
-no `check_fontes.py` e neste documento. Os 24 itens foram conferidos em fonte primária em
+no `check_fontes.py` e neste documento. Os 25 itens foram conferidos em fonte primária em
 04/08/2026 e estão com `verificado: true`, cada um com o dispositivo específico no campo
 `referencia`. Antes disso, cinco itens tinham o conteúdo substituído por `[PENDENTE DE
 VERIFICAÇÃO EM FONTE PRIMÁRIA]`, em vez de texto preenchido por suposição, e é esse mecanismo
