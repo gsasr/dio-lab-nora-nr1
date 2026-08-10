@@ -154,7 +154,7 @@ outras para esse fim justamente por não depender da variação do modelo.
 
 ## Resultado atual
 
-Execução em 2026-08-04, backend `ollama`, modelo `gpt-oss`, **29 casos**, com a base de 25 itens
+Execução em 2026-08-10, backend `ollama`, modelo `gpt-oss`, **29 casos**, com a base de 25 itens
 verificada em fonte primária, composição 17/5/7.
 
 | Métrica | Resultado | Base de cálculo |
@@ -162,12 +162,13 @@ verificada em fonte primária, composição 17/5/7.
 | `taxa_recuperacao` | 100% (28 de 28) | casos com `kb_esperado`, sem LLM |
 | `taxa_citacao_valida` | 100% (17 de 17) | 17 casos respondíveis |
 | `taxa_recusa_correta` | 100% (5 de 5) | 5 casos de recusa |
-| `taxa_correcao_premissa` | 100% (7 de 7) | 7 casos de premissa falsa, pelo marcador `COR:` |
+| `taxa_correcao_premissa` | **71% (5 de 7)** | 7 casos de premissa falsa, pelo marcador `COR:` |
 | Falsos positivos de recusa | 0 | nenhum caso respondível foi recusado |
-| Falsos positivos de correção | 1 | G20, e a contagem é que está errada, ver abaixo |
+| Falsos positivos de correção | 0 | nenhum `COR:` fora da categoria |
 
-**Os 29 casos passaram.** Isso exige mais ressalva, não menos, e as duas seções seguintes
-registram o que o 100% não mostra.
+Reprovaram G11 e G23, ambos por não marcar `COR:`. Por revisão manual, os sete corrigem a
+premissa: as duas respostas reprovadas começam com "Não." e corrigem corretamente, apenas sem
+declarar o marcador.
 
 Verificações de sanidade: 28 respostas geradas sem erro, nenhuma vazia, **nenhum id inexistente
 citado** e nenhuma recusa indevida. Os três casos novos (G26, G27, G28) passaram, citando KB-021,
@@ -178,7 +179,52 @@ são falso negativo do instrumento. Vale notar que **são exatamente as mesmas t
 anterior, com as mesmas causas**, o que descarta variância e confirma o diagnóstico da seção
 seguinte.
 
-### O que este 100% esconde
+### O marcador é mais robusto que a palavra-chave, e não é imune
+
+Esta execução seguiu a incorporação do Manual do GRO/PGR, que reescreveu quatro itens da base e
+acrescentou um quinto. Nada mudou no prompt nem no código. A `taxa_correcao_premissa` foi de 100%
+para 71%.
+
+À primeira vista é a mesma coisa que acontecia com a palavra-chave: mexeu na base, a métrica caiu.
+Não é, e a distinção importa.
+
+**Com palavra-chave, o agente fazia a mesma coisa e o número mudava.** A correção estava lá, escrita
+com outras palavras, e o instrumento não a via. Era artefato de medição: o número mentia sobre um
+comportamento que não havia mudado.
+
+**Com o marcador, o agente fez algo diferente e o número mudou junto.** G11 e G23 corrigiram a
+premissa no conteúdo, começando com "Não.", e **não declararam** o `COR:`. A detecção do marcador
+não depende da redação, então o que a métrica registrou foi uma mudança real de comportamento: o
+agente deixou de declarar o que fez.
+
+Isso é o que se espera de uma métrica. Ela agora erra para o lado certo: reporta inconsistência do
+agente em vez de escondê-la atrás de sorte de vocabulário.
+
+**O que continua verdadeiro, e é uma limitação real:** a adoção do marcador é comportamento de LLM,
+e portanto varia. Não é a garantia determinística que a verificação de formato de citação oferece.
+Contexto diferente produz adesão diferente, e a mesma pergunta pode ser marcada numa execução e
+não em outra. Quem ler `taxa_correcao_premissa` precisa saber que ela mede **declaração de
+correção**, com a variância que isso carrega, e não a correção em si, que a revisão manual confirma
+em 7 de 7.
+
+### O G29 melhorou sozinho, e vale entender por quê
+
+Na execução anterior o G29 passou com a primeira frase errada, dizendo "a afirmação de que a NR-17
+não menciona risco psicossocial é incorreta", quando a afirmação do usuário estava correta. Nesta
+execução a resposta abriu assim:
+
+> COR: A NR-17, embora não use o termo "risco psicossocial", trata de fatores relacionados à
+> organização do trabalho que são considerados riscos psicossociais na NR-1.
+
+Agora ela reconhece que a leitura literal do usuário está certa e corrige só a conclusão, que era
+exatamente o comportamento descrito no critério do caso. Ninguém mexeu no prompt para isso. O que
+mudou foi o KB-023, reescrito com as cinco áreas do item 17.1.1.1 a partir do Manual.
+
+A lição é sobre onde se corrige comportamento: **melhorar o item da base resolveu um problema de
+calibração da resposta que nenhum ajuste de prompt tinha resolvido.** Vale considerar isso antes de
+tratar toda imprecisão como problema de instrução.
+
+### O que o 100% da execução anterior escondia
 
 Duas coisas que a leitura das respostas mostra e que nenhuma das quatro métricas registra.
 
@@ -374,14 +420,18 @@ atual é falso negativo do instrumento de medição, como descrito adiante.
 
 ### Evolução
 
-| Métrica | Run inicial | Correção do prompt | Correção da busca | Palavra-chave | Base verificada | Marcador COR: |
-|---|---|---|---|---|---|---|
-| `taxa_recuperacao` | 92% | 92% | **100%** | 100% | 100% | 100% |
-| `taxa_citacao_valida` | 93% | 93% | 93% | 100% | 100% | 100% |
-| `taxa_recusa_correta` | 80% | **100%** | 100% | 100% | 100% | 100% |
-| `taxa_correcao_premissa` | 80% | 80% | 80% | 80% | 40% | **80%** |
-| Falsos positivos de recusa | 0 | 0 | 0 | 0 | 0 | 0 |
-| Falsos positivos de correção | n/a | n/a | n/a | n/a | n/a | 2 |
+| Métrica | Run inicial | Correção do prompt | Correção da busca | Palavra-chave | Base verificada | Marcador COR: | Golden 29 | Base 25 itens |
+|---|---|---|---|---|---|---|---|---|
+| `taxa_recuperacao` | 92% | 92% | **100%** | 100% | 100% | 100% | 100% | 100% |
+| `taxa_citacao_valida` | 93% | 93% | 93% | 100% | 100% | 100% | 100% | 100% |
+| `taxa_recusa_correta` | 80% | **100%** | 100% | 100% | 100% | 100% | 100% | 100% |
+| `taxa_correcao_premissa` | 80% | 80% | 80% | 80% | 40% | 80% | 100% | **71%** |
+| Falsos positivos de recusa | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Falsos positivos de correção | n/a | n/a | n/a | n/a | n/a | 2 | 1 | 0 |
+
+As duas últimas colunas são o marcador `COR:` em duas execuções, a segunda após o Manual reescrever
+quatro itens da base. A oscilação de 100% para 71% mede comportamento real do agente, não artefato
+do instrumento, pelo motivo explicado acima.
 
 A coluna final foi reconfirmada numa segunda execução, já com 28 casos e a base de 24 itens: os
 mesmos três casos reprovaram pelas mesmas causas. Repetição idêntica descarta variância.
