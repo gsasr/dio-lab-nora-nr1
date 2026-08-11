@@ -1,86 +1,86 @@
 # Pitch, 3 minutos
 
-Roteiro para gravação. Tempo indicado por bloco, total de 3 minutos.
+Roteiro para gravação. São 468 palavras faladas, o que dá cerca de 3 minutos e 7 segundos
+a 150 palavras por minuto. Se você fala mais rápido, sobra tempo para a demonstração.
 
 ## Bloco 1: o problema (35 segundos)
 
 > Desde 26 de maio de 2026, gerenciar fatores de risco psicossociais deixou de ser boa prática e
-> passou a ser obrigação exigível dentro do PGR. A Portaria 1.419 de 2024 colocou esses fatores no
-> gerenciamento de riscos ocupacionais, e a Portaria 765 de 2025 fixou essa data.
+> virou obrigação exigível dentro do PGR.
 >
-> Só que existe um detalhe que muita gente descobre tarde: não existe checklist oficial. Não
-> existe instrumento padronizado de fiscalização para esse tema. Não existe pacote de medidas que
-> sirva para qualquer empresa.
+> Só que não existe checklist oficial. Não existe instrumento padronizado de fiscalização para esse
+> tema, e quem diz isso, com essas palavras, é o próprio Ministério do Trabalho.
 >
-> E quando não existe referência oficial, o espaço é ocupado por quem promete conformidade rápida.
-> Pior: é ocupado por ferramenta de IA que responde qualquer pergunta com a mesma confiança,
-> inclusive as que ela não tem como responder. A pessoa age com base naquilo e descobre o erro na
-> ação fiscal.
+> Esse vácuo é ocupado por quem promete conformidade rápida, e por ferramenta de IA que responde
+> tudo com a mesma confiança, inclusive o que não sabe. A pessoa age com base naquilo e descobre o
+> erro na ação fiscal.
 
-## Bloco 2: a solução (35 segundos)
+## Bloco 2: a solução (30 segundos)
 
-> Nora é uma assistente de orientação sobre a NR-1 e riscos psicossociais. Ela explica o que a
-> norma exige, que tipo de evidência a fiscalização espera encontrar, e qual o próximo passo
-> razoável.
+> Nora orienta sobre a NR-1 e riscos psicossociais: o que a norma exige, que evidência a
+> fiscalização espera encontrar, qual o próximo passo razoável.
 >
-> O que ela não faz é o ponto central, e é regra de sistema, não aviso de rodapé: não emite parecer
-> jurídico, não diz se a sua empresa está em conformidade, não substitui SESMT nem medicina do
-> trabalho, não avalia trabalhador nenhum, e não inventa checklist oficial, porque ele não existe.
+> O que ela não faz é o ponto central, e é regra de sistema, não aviso de rodapé. Não emite parecer
+> jurídico. Não diz se a sua empresa está em conformidade. Não substitui SESMT nem medicina do
+> trabalho. E não inventa checklist oficial, porque ele não existe.
 
-## Bloco 3: como funciona (50 segundos)
+## Bloco 3: como funciona (35 segundos)
 
-> Por trás dela existe uma base normativa fechada, de 25 itens, cada um com fonte, referência,
-> data de corte e status de verificação.
+> Por trás dela existe uma base fechada de 25 itens, cada um com fonte, dispositivo específico,
+> link oficial e status de verificação.
 >
-> A pergunta chega, o sistema recupera os itens relevantes por busca lexical, e o modelo responde
-> só com o que veio nesse contexto. Toda afirmação normativa cita o identificador do item que a
-> sustenta, no formato KB e três dígitos.
+> A pergunta chega, o sistema recupera os itens relevantes, e o modelo responde só com o que veio
+> nesse contexto, citando o identificador que sustenta cada afirmação.
 >
-> Quando a base não sustenta a resposta, Nora recusa. E a recusa é marcada com o prefixo REC, no
-> início do texto. Isso parece detalhe de implementação, e é o que torna a recusa detectável por
-> programa, e portanto mensurável.
->
-> Roda com modelo local via Ollama ou com API compatível com OpenAI. Trocar de backend é trocar
-> uma variável de ambiente.
+> E o comportamento dela é declarado, não deduzido. Sem base para responder, ela recusa e marca com
+> REC. Se a pergunta embute uma afirmação falsa, ela corrige e marca com COR. Parece detalhe de
+> implementação, e é o que torna esses comportamentos mensuráveis por programa.
 
-## Bloco 4: o diferencial (40 segundos)
+## Bloco 4: o diferencial (55 segundos)
 
-> O diferencial não é a cobertura, é a disciplina, e ela é medida.
+> São 29 casos de avaliação: 19 que ela deve responder, 5 que deve recusar, 5 que deve corrigir.
+> Cinco métricas, e duas existem só para desconfiar das outras: quantas vezes ela recusa o que
+> deveria responder, e quantas marca correção onde não havia erro. Sem esse contrapeso, um agente
+> que recusasse tudo teria cem por cento.
 >
-> Existe um conjunto de avaliação com 25 casos: 15 que ela deve responder, 5 que ela deve recusar,
-> e 5 que embutem uma afirmação falsa e que ela deve corrigir antes de responder.
+> Mas o que eu mais defendo não é número nenhum. É que a base declara o próprio estado, e foi isso
+> que permitiu descobrir que ela estava errada.
 >
-> Três métricas saem disso: quanto ela cita corretamente, quanto ela recusa corretamente, e quanto
-> ela corrige a premissa. E, principalmente, quantos falsos positivos de recusa ela produz, porque
-> um agente que recusa tudo teria cem por cento na segunda métrica e seria inútil.
->
-> Um comando roda a avaliação inteira e gera um relatório. Isso é reproduzível, ao contrário de
-> "testei e pareceu bom".
->
-> Tem mais uma coisa, e essa é a que eu mais defendo: cada item da base tem carimbo de data e
-> status de verificação, e isso aparece na tela, no validador e na documentação. Enquanto os itens
-> não estavam conferidos, o projeto mostrava zero verificados e deixava cinco explicitamente
-> vazios, em vez de preencher lacuna com suposição. Quando a conferência foi feita, ela achou dois
-> erros que estavam ali desde o começo, incluindo uma fonte atribuída à portaria errada. É esse o
-> ponto: a base declara o próprio estado, e é isso que permite descobrir que ela estava errada.
+> Conferindo em fonte primária, achei uma disposição que eu atribuía a uma portaria que não continha
+> nada daquilo. Achei uma retificação no Diário Oficial que o texto consolidado do portal ainda não
+> incorporou. E achei uma notícia oficial que saiu do ar, o que derrubou um item para não verificado.
 
-## Bloco 5: escopo e fechamento (20 segundos)
+## Bloco 5: escopo e fechamento (30 segundos)
 
-> O que fica de fora, de propósito: não é produto, é projeto de estudo. São 25 itens de base, a
-> busca é lexical e depende de vocabulário previsto, não há autenticação, não há multiusuário, não
-> há integração com sistema de SST, e não há dado de empresa real, o exemplo usado é fictício.
+> Nenhum desses erros apareceu por acaso. Cada um apareceu porque havia um mecanismo obrigando a
+> olhar.
 >
-> A próxima etapa não é adicionar recurso, é ampliar a cobertura e conferir a NR-17, para a qual a
-> base hoje aponta sem ter verificado. O projeto diz isso na cara de quem usa, em vez de esconder.
+> Não é produto, é projeto de estudo: 25 itens, um deles não verificado e assinalado como tal, a
+> busca depende de vocabulário previsto, e o exemplo de empresa é fictício.
+>
+> A métrica mais baixa do projeto diz que quase três em cada dez frases com cara de norma não
+> apontam para item nenhum. Isso está publicado no repositório, ao lado dos números bons.
 
 ## Checklist de gravação
 
 - [ ] Duração dentro de 3 minutos
-- [ ] Demonstração ao vivo de uma resposta com citação e de uma recusa
+- [ ] Demonstração ao vivo de uma resposta com citação, de uma recusa e de uma correção de premissa
 - [ ] Mostrar a sidebar com a contagem de itens verificados e a data de referência na tela
-- [ ] Mostrar a saída de `python src/eval.py` ou o `out/eval_report.md`
+- [ ] Mostrar a saída de `python src/eval.py --dry-run`, que é rápida, ou o `out/eval_report.md`
 - [ ] Áudio limpo, sem ruído de fundo
 - [ ] Nenhuma tela com dado de empresa real, usar apenas `data/empresa_exemplo.json`
+
+## Números para conferir antes de gravar
+
+Estes mudam a cada execução. Rode `python src/eval.py --dry-run` e `python src/check_fontes.py`
+antes de falar qualquer um deles.
+
+| O que | Valor em 11/08/2026 |
+|---|---|
+| Itens na base | 25, sendo 24 verificados |
+| Casos de avaliação | 29, na composição 19/5/5 |
+| Recuperação, citação, recusa e correção de premissa | 100% |
+| Densidade de citação | 72% |
 
 ## Link do vídeo
 
