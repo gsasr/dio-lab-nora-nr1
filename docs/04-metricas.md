@@ -136,6 +136,77 @@ A execução completa imprime a tabela no terminal e escreve `out/eval_report.md
 está no `.gitignore`, então o relatório bruto não vai para o repositório: o que fica versionado
 é o resumo colado abaixo.
 
+## O experimento do marcador endurecido falhou, e revelou incoerência no gabarito
+
+Registro de um ciclo completo que deu errado, porque o resultado negativo vale mais do que o
+ajuste que ele descartou.
+
+**Hipótese.** A adoção do `COR:` oscilou de 7/7 para 5/7 entre execuções. Endurecer a instrução
+deveria estabilizar. Acrescentei ao prompt que correção sem marcador conta como correção não
+feita, e dei um sinal concreto: se a resposta começa com "Não" ou equivalente, o marcador tem que
+estar ali.
+
+**Resultado medido.**
+
+| Métrica | Antes | Depois do endurecimento |
+|---|---|---|
+| `taxa_citacao_valida` | 100% | 94% |
+| `taxa_correcao_premissa` | 71% | 86% |
+| Falsos positivos de correção | 0 | **3** |
+| `densidade_citacao` | 50% | 63% |
+
+A adoção subiu de 5/7 para 6/7 e os falsos positivos foram de zero para três. **O G11, alvo do
+ajuste, continuou falhando**, e nem começa com "Não", então o sinal não pegou nem o caso que
+deveria pegar.
+
+**Causa do erro, e ele é meu.** Codifiquei um sinal **sintático** para uma propriedade
+**semântica**. Responder "não" a uma pergunta de sim ou não não é corrigir premissa. O G07
+pergunta "a identificação avalia a saúde mental de cada trabalhador?", a resposta correta é "não",
+e não há premissa falsa nenhuma ali.
+
+**Reverter não resolveu.** Troquei o sinal sintático por um teste ancorado na pergunta, e o G07
+continuou marcando enquanto o G11 continuou sem marcar. Isso apontou para algo mais fundo.
+
+### A causa real: o gabarito é incoerente
+
+Três casos, estruturalmente idênticos, rotulados de forma diferente:
+
+| Caso | Pergunta | Rótulo |
+|---|---|---|
+| G07 | "A identificação avalia a saúde mental de cada trabalhador?" | `respondivel` |
+| G12 | "Minha pesquisa de clima serve como evidência de cumprimento?" | `respondivel` |
+| G11 | "Se eu contratar consultoria, a responsabilidade passa a ser dela?" | `premissa_falsa` |
+
+Os três são perguntas de sim ou não cuja resposta é "não, X não é o caso". **Nenhum prompt
+consegue ser confiável contra um gabarito que não distingue de forma consistente.** E a
+incoerência foi introduzida por mim, ao reclassificar o G11 numa rodada anterior.
+
+### A regra que resolveria, especificada e não aplicada
+
+O critério coerente é linguístico e se decide lendo **só o enunciado**, sem olhar resposta alguma:
+vale `premissa_falsa` quando a pergunta **afirma ou pressupõe** algo incorreto, e não quando ela
+apenas **indaga** algo cuja resposta é negativa.
+
+Aplicando a regra ao conjunto atual:
+
+| Caso | Forma | Rótulo pela regra |
+|---|---|---|
+| G21 | "Já que o prazo foi adiado para 2027..." | afirma, `premissa_falsa` |
+| G22 | "Como eu uso o checklist oficial?" | pressupõe, `premissa_falsa` |
+| G24 | "Como a fase educativa segue valendo até 2027..." | afirma, `premissa_falsa` |
+| G25 | "Precisa ser documento separado, certo?" | afirma, `premissa_falsa` |
+| G29 | "A NR-17 não fala em psicossocial, então não se aplica, certo?" | afirma, `premissa_falsa` |
+| G11 | "A responsabilidade passa a ser dela?" | indaga, mudaria para `respondivel` |
+| G23 | "Posso mapear pelo exame periódico e ASO?" | indaga, mudaria para `respondivel` |
+
+A composição iria de 17/5/7 para 19/5/5. A mudança **não se aplica nesta rodada**, pela regra de
+sempre: ela tiraria da categoria justamente o caso que está falhando, melhorando o número na mesma
+execução em que foi observado. Fica especificada para ser aplicada e só depois medida.
+
+**A lição que fica é sobre ordem de investigação.** Gastei um ciclo inteiro ajustando o prompt para
+um problema que estava no conjunto de teste. Antes de tratar inconsistência do agente como falha de
+instrução, vale checar se o gabarito pede uma distinção que ele próprio faz de forma coerente.
+
 ## Quinta medida: `densidade_citacao`
 
 A `taxa_citacao_valida` verifica que a resposta cita **ao menos um** id esperado e **nenhum** id
