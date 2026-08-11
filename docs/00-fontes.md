@@ -1,7 +1,8 @@
 # Fontes
 
-> **Estado atual: os 25 itens foram verificados em fonte primária, entre 04 e 07/08/2026.**
-> Todos estão com `"verificado": true`. Nenhum item permanece com conteúdo pendente de redação.
+> **Estado atual: 24 dos 25 itens verificados em fonte primária, entre 04 e 11/08/2026.**
+> O KB-002 foi **rebaixado para `verificado: false`** em 11/08/2026, quando se descobriu que a
+> fonte dele saiu do ar público. Ver a seção sobre isso.
 
 Este documento registra contra o que cada item foi conferido, o que a verificação corrigiu, e o
 que continua em aberto.
@@ -120,6 +121,51 @@ recomendada nas perguntas e respostas, e a base não tinha nada sobre periodicid
 
 Nada no Manual contradisse item algum da base. As mudanças foram de detalhamento, não de correção.
 
+## O KB-002 perdeu a fonte, e por isso foi rebaixado
+
+Tentativa de fechar a última pendência de URL, em 11/08/2026. O endereço da comunicação do MTE de
+abril de 2025 sobre o caráter educativo responde HTTP 200, mas abrir a página no navegador devolve:
+
+> Conteúdo Restrito. É necessário autenticar para visualizar essa página.
+
+A notícia saiu do ar público. Isso não é detalhe de link quebrado: o KB-002 afirmava que o período
+entre maio de 2025 e maio de 2026 teve caráter educativo e orientativo, e essa afirmação **não tem
+fonte oficial acessível**. Os documentos que continuam públicos, perguntas e respostas e Manual,
+tratam do caráter orientativo apenas do período de 90 dias posterior a 26/05/2026, que é o KB-012.
+
+O que foi feito, em vez de manter o item como estava:
+
+- `verificado` rebaixado para `false`, e a contagem na interface passou a mostrar 24 de 25;
+- o conteúdo foi reescrito para separar o que continua verificável do que não é. A data original
+  de 26/05/2025 é verificável: o Art. 4º da Portaria 1.419/2024 fixa vigência em 270 dias após a
+  publicação de 28/08/2024. A caracterização como fase educativa recebeu o marcador
+  `[NÃO CONFIRMADO EM FONTE ACESSÍVEL]` e a instrução de tratá-la como contexto histórico, não
+  como fundamento;
+- a `fonte` passou a apontar para as duas portarias, que são o que de fato sustenta o item.
+
+Vale como caso: a política de atualização deste projeto previa rebaixar item por **alteração
+normativa**. Este foi rebaixado por outro motivo, o desaparecimento da fonte, que não estava
+previsto e agora está registrado.
+
+## A retificação da Portaria 1.419 corrige a numeração de dois itens
+
+Descoberta ao reler a Portaria 1.419/2024 completa. Há uma retificação publicada no DOU de
+30/07/2025 que corrige dois números de subitem:
+
+| Onde se lia | Leia-se |
+|---|---|
+| 1.5.4.2.1.3 (levantamento preliminar na identificação) | 1.5.4.2.1.4 |
+| 1.5.4.4.5.1 (prazo de 3 anos para certificadas) | **1.5.4.4.6.1** |
+
+O segundo importa diretamente: é o dispositivo citado pelo KB-025. **O texto consolidado da NR-1
+publicado no portal ainda traz a numeração antiga**, com dois subitens numerados 1.5.4.2.1.3 e com
+o prazo de certificação em 1.5.4.4.5.1. O KB-025 passou a citar 1.5.4.4.6.1, com nota explicando a
+divergência.
+
+Isso reforça um ponto do projeto: consultar o texto consolidado não basta, porque ele pode estar
+atrás da última retificação publicada. Retificação em DOU é fonte primária e precisa ser conferida
+junto com o ato original.
+
 ## A verificação negativa do KB-011
 
 O KB-011 afirma uma ausência, que é mais difícil de comprovar do que uma presença. A verificação
@@ -135,9 +181,9 @@ revistos junto.
 
 ## O que continua em aberto
 
-1. **Um item sem URL oficial.** Resta o KB-002, que depende de localizar o endereço estável da
-   comunicação do MTE de abril de 2025 sobre o caráter educativo. O conteúdo está verificado, o
-   link não. A URL do KB-008 foi resolvida, ver abaixo.
+1. **O KB-002 perdeu a fonte.** Rebaixado para `verificado: false`. A caracterização do período
+   entre maio de 2025 e maio de 2026 como fase educativa dependia de comunicação do MTE que hoje
+   está atrás de autenticação. Ver a seção abaixo.
 2. **Os quatro itens de NR-17 não têm cobertura no golden set.** KB-021 a KB-024 foram
    adicionados depois da última execução completa da avaliação, e nenhum caso do conjunto de 25
    os exercita. A `taxa_recuperacao` continua em 100% para os casos existentes, mas os itens

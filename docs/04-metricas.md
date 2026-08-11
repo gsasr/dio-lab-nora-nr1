@@ -136,6 +136,32 @@ A execução completa imprime a tabela no terminal e escreve `out/eval_report.md
 está no `.gitignore`, então o relatório bruto não vai para o repositório: o que fica versionado
 é o resumo colado abaixo.
 
+## Quinta medida: `densidade_citacao`
+
+A `taxa_citacao_valida` verifica que a resposta cita **ao menos um** id esperado e **nenhum** id
+inexistente. Isso deixa passar o caso que o G28 expôs: citar corretamente numa frase e, na
+seguinte, afirmar algo sem sustentação. Naquele caso a resposta sugeriu "manter a documentação da
+dispensa (por exemplo, carta ou certificado do MTE)", documento que não existe, e as quatro
+métricas aprovaram.
+
+`densidade_citacao` mede a proporção de frases com aparência de afirmação normativa que carregam
+um id. Uma frase é considerada normativa quando contém uma marca de uma lista curta e conservadora
+("a norma", "a NR-1", "o item", "a portaria", "determina", "estabelece", "exige", "obriga",
+"prevê", "deve conter", "é obrigatório").
+
+**Resultado atual: 50% (52 frases normativas, 26 sem citação).**
+
+O número foi calculado sobre as respostas já geradas na última execução, via `--from-raw`, sem
+nova chamada ao modelo.
+
+**A heurística erra por omissão, de propósito.** Ela não detecta afirmação normativa escrita sem
+nenhuma das marcas da lista, e por isso o 50% é um **piso**, não uma medida exata: a densidade real
+é igual ou pior. Preferi errar para o lado de subcontar frases normativas a inflar o denominador
+com frases que apenas orientam.
+
+Esta é a métrica mais desconfortável do conjunto, e é a mais útil por isso. As outras quatro estão
+em 100% ou perto, e esta diz que metade do texto que soa normativo não aponta para lugar nenhum.
+
 ## Quarta medida: `taxa_recuperacao`
 
 As três métricas acima medem o sistema inteiro, então uma falha não diz se o culpado foi a busca

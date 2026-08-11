@@ -33,7 +33,7 @@ o tema exige.
 | `referencia` | Dispositivo específico (artigo, item numerado, pergunta do documento oficial). Em item ainda não verificado, descreve o que precisa ser confirmado |
 | `url` | Link oficial. Preenchido apenas depois de aberto e conferido: link não verificado é passivo, não ativo. **Hoje preenchido em 24 dos 25 itens** |
 | `data_referencia` | Data de corte da informação, ou seja, a data até a qual o conteúdo foi compilado. Não é a data de publicação do ato normativo |
-| `verificado` | `true` apenas após conferência no documento primário. **Hoje `true` nos 25 itens, conferidos entre 04 e 07/08/2026** |
+| `verificado` | `true` apenas após conferência no documento primário. **Hoje `true` em 24 dos 25 itens, conferidos entre 04 e 11/08/2026. O KB-002 foi rebaixado quando a fonte dele saiu do ar público** |
 
 ### Temas
 
@@ -67,10 +67,10 @@ Três consequências práticas:
 | Indicador | Valor |
 |---|---|
 | Total de itens | 25 |
-| Verificados em fonte primária | 25 |
+| Verificados em fonte primária | 24 |
 | Com conteúdo pendente de redação | 0 |
-| Com `url` preenchida | 24 |
-| Data de corte | 2026-08-07 |
+| Com `url` preenchida | 25 |
+| Data de corte | 2026-08-11 |
 
 O projeto expõe esse número na interface, no validador e na documentação, e o expunha do mesmo
 jeito quando ele era zero, porque uma base não verificada apresentada como verificada é

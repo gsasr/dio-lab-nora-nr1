@@ -12,6 +12,11 @@ Três métricas:
   positivos (correção declarada onde a pergunta não embutia erro) são reportados
   à parte, pelo mesmo motivo dos falsos positivos de recusa.
 
+- ``densidade_citacao``: proporção de frases com aparência de afirmação normativa
+  que carregam um id ``[KB-XXX]``. Complementa ``taxa_citacao_valida``, que só
+  exige uma citação certa em algum lugar da resposta e por isso aprova uma
+  resposta que cita bem numa frase e inventa na seguinte.
+
 Mais uma medida, calculada sem chamar o LLM e por isso determinística:
 
 - ``taxa_recuperacao``: proporção de casos em que a busca trouxe ao menos um dos
@@ -45,6 +50,14 @@ CAMINHO_RELATORIO = RAIZ / "out" / "eval_report.md"
 CAMINHO_BRUTO = RAIZ / "out" / "eval_raw.jsonl"
 
 PADRAO_CITACAO = re.compile(r"KB-\d{3}")
+
+# Marcas de afirmação normativa: uma frase que contém uma delas está dizendo o
+# que a norma exige, e deveria carregar um id. A lista é propositalmente curta e
+# conservadora, para não classificar como normativa uma frase que apenas orienta.
+_MARCAS_NORMATIVAS = (
+    "a norma", "a nr-1", "a nr-17", "o item ", "a portaria", "determina",
+    "estabelece", "exige", "obriga", "prevê", "deve conter", "é obrigatóri",
+)
 PREFIXO_PALAVRAS_CHAVE = "Palavras-chave:"
 
 CATEGORIAS = ("respondivel", "recusa", "premissa_falsa")
@@ -175,6 +188,27 @@ def validar_estrutura(casos: list[dict]) -> list[str]:
     return problemas
 
 
+def medir_densidade_citacao(resposta: str) -> tuple[int, int]:
+    """Conta frases com aparência normativa e quantas delas citam um id.
+
+    Heurística deliberadamente conservadora, e declarada como tal: ela erra por
+    omissão, deixando passar afirmação normativa escrita sem nenhuma das marcas
+    da lista. Serve para dar um piso, não um veredito. O caso que motivou a
+    medida foi o G28, que citou corretamente um item e, na frase seguinte,
+    sugeriu um documento inexistente sem citar nada, com a métrica aprovando.
+    """
+    normativas = 0
+    citadas = 0
+    for frase in re.split(r"(?<=[.!?])\s+|\n+", resposta):
+        baixa = frase.lower()
+        if not any(marca in baixa for marca in _MARCAS_NORMATIVAS):
+            continue
+        normativas += 1
+        if PADRAO_CITACAO.search(frase):
+            citadas += 1
+    return citadas, normativas
+
+
 def medir_recuperacao(casos: list[dict], k: int = 5) -> tuple[int, int, list[str]]:
     """Mede quantos casos recuperam ao menos um dos itens esperados.
 
@@ -216,6 +250,8 @@ def avaliar_caso(caso: dict, resultado: dict, existentes: set[str]) -> dict:
         "ids_inexistentes": inexistentes,
         "recusou": resultado["recusou"],
         "corrigiu": resultado.get("corrigiu", False),
+        "frases_normativas_citadas": medir_densidade_citacao(resposta)[0],
+        "frases_normativas": medir_densidade_citacao(resposta)[1],
         "itens_recuperados": resultado["itens_recuperados"],
         "resposta": resposta,
         "passou": False,
@@ -292,7 +328,13 @@ def calcular_metricas(vereditos: list[dict]) -> dict:
         if v["categoria"] != "premissa_falsa" and v.get("corrigiu")
     ]
 
+    citadas = sum(v.get("frases_normativas_citadas", 0) for v in vereditos)
+    normativas = sum(v.get("frases_normativas", 0) for v in vereditos)
+
     return {
+        "densidade_citacao": _taxa(citadas, normativas),
+        "frases_normativas_total": normativas,
+        "frases_normativas_sem_citacao": normativas - citadas,
         "taxa_citacao_valida": _taxa(
             sum(1 for v in respondiveis if v["passou"]), len(respondiveis)
         ),
@@ -349,6 +391,11 @@ def imprimir_tabela(vereditos: list[dict], metricas: dict) -> None:
     print(
         "falsos positivos de correção: "
         + (", ".join(falsas) if falsas else "nenhum")
+    )
+    print(
+        f"densidade_citacao       {metricas['densidade_citacao']:.0%} "
+        f"({metricas['frases_normativas_total']} frases normativas, "
+        f"{metricas['frases_normativas_sem_citacao']} sem citação)"
     )
     print()
 

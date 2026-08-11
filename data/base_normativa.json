@@ -33,12 +33,12 @@
       "ainda não vale",
       "prazo de adaptação"
     ],
-    "conteudo": "A nova redação do capítulo 1.5 havia entrado em vigor em 26 de maio de 2025 e o MTE anunciou que a inclusão dos fatores de risco psicossociais no GRO começaria em caráter educativo, com foco em orientação e não em autuação. Em 15/05/2025 a Portaria MTE nº 765/2025 prorrogou o início da vigência para 26/05/2026. O período serviu para que as organizações estruturassem o processo, não para suspender a obrigação.",
-    "fonte": "MTE, comunicação oficial de abril de 2025 sobre início em caráter educativo, e Portaria MTE nº 765/2025",
-    "referencia": "Comunicação oficial do MTE quanto ao caráter educativo, combinada com o Art. 1º da Portaria 765/2025. Atenção: o caráter educativo não consta do texto da Portaria 765/2025",
-    "url": "",
-    "data_referencia": "2026-08-04",
-    "verificado": true
+    "conteudo": "A nova redação do capítulo 1.5 entrou em vigor originalmente em 26 de maio de 2025: o Art. 4º da Portaria MTE nº 1.419/2024 fixou vigência em 270 dias após a publicação, ocorrida no DOU de 28/08/2024. Em 15/05/2025 a Portaria MTE nº 765/2025 prorrogou esse início para 26/05/2026. [NÃO CONFIRMADO EM FONTE ACESSÍVEL] A caracterização desse intervalo como fase educativa e orientativa vinha de comunicação do MTE de abril de 2025 que hoje está atrás de autenticação no portal gov.br, e não foi possível reconferir o texto. Os documentos oficiais acessíveis tratam do caráter orientativo apenas do período de 90 dias posterior a 26/05/2026, que é o KB-012. Trate a fase educativa de 2025 a 2026 como contexto histórico não reconferido, não como fundamento.",
+    "fonte": "Portaria MTE nº 1.419, de 27 de agosto de 2024; Portaria MTE nº 765/2025",
+    "referencia": "Art. 4º da Portaria 1.419/2024 (270 dias após publicação em 28/08/2024) e Art. 1º da Portaria 765/2025. A caracterização como fase educativa não tem fonte oficial acessível",
+    "url": "https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/inspecao-do-trabalho/seguranca-e-saude-no-trabalho/sst-portarias/2024/portaria-mte-no-1-419-nr-01-gro-nova-redacao.pdf",
+    "data_referencia": "2026-08-11",
+    "verificado": false
   },
   {
     "id": "KB-003",
@@ -523,13 +523,16 @@
       "quando refazer",
       "certificação",
       "sistema de gestão",
-      "validade"
+      "validade",
+      "1.5.4.4.6",
+      "retificação",
+      "numeração"
     ],
-    "conteudo": "O item 1.5.4.4.6 da NR-1 determina que a avaliação de riscos constitua processo contínuo e seja revista a cada dois anos, ou quando ocorrer qualquer uma destas situações: após implementação das medidas de prevenção, para avaliar riscos residuais; após inovações e modificações em tecnologias, ambientes, processos, condições, procedimentos e organização do trabalho que impliquem novos riscos ou modifiquem os existentes; quando identificadas inadequações, insuficiência ou ineficácia das medidas; na ocorrência de acidentes ou doenças relacionadas ao trabalho; quando houver mudança nos requisitos legais aplicáveis; e após solicitação justificada dos trabalhadores ou da CIPA, quando houver. Para organizações com certificação em sistema de gestão de SST, o prazo pode ser de até três anos.",
+    "conteudo": "O item 1.5.4.4.6 da NR-1 determina que a avaliação de riscos constitua processo contínuo e seja revista a cada dois anos, ou quando ocorrer qualquer uma destas situações: após implementação das medidas de prevenção, para avaliar riscos residuais; após inovações e modificações em tecnologias, ambientes, processos, condições, procedimentos e organização do trabalho que impliquem novos riscos ou modifiquem os existentes; quando identificadas inadequações, insuficiência ou ineficácia das medidas; na ocorrência de acidentes ou doenças relacionadas ao trabalho; quando houver mudança nos requisitos legais aplicáveis; e após solicitação justificada dos trabalhadores ou da CIPA, quando houver. Para organizações com certificação em sistema de gestão de SST, o prazo pode ser de até três anos, pelo item 1.5.4.4.6.1. Atenção: o texto consolidado da NR-1 publicado no portal ainda numera esse subitem como 1.5.4.4.5.1, numeração corrigida pela retificação da Portaria 1.419/2024 publicada no DOU de 30/07/2025.",
     "fonte": "NR-1, Disposições Gerais e Gerenciamento de Riscos Ocupacionais (texto consolidado 2025); MTE, Manual de Interpretação e Aplicação do capítulo 1.5 da NR-1 (GRO/PGR), 2026",
-    "referencia": "Item 1.5.4.4.6 da NR-1 e o subitem sobre certificação, com a seção 11.7 do Manual do GRO/PGR",
+    "referencia": "Itens 1.5.4.4.6 e 1.5.4.4.6.1 da NR-1, este último conforme a retificação publicada no DOU de 30/07/2025, com a seção 11.7 do Manual do GRO/PGR",
     "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/nr-01-atualizada-2025-i-1.pdf",
-    "data_referencia": "2026-08-07",
+    "data_referencia": "2026-08-11",
     "verificado": true
   }
 ]

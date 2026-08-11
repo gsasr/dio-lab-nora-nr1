@@ -130,7 +130,7 @@ Cobre a falha de: responder o que não deveria ser respondido.
 ### Trava 3: base carimbada, com status de verificação
 
 Cada item tem `data_referencia` e `verificado`, e o número de verificados aparece na interface,
-no `check_fontes.py` e neste documento. Os 25 itens foram conferidos em fonte primária em
+no `check_fontes.py` e neste documento. Vinte e quatro dos 25 itens foram conferidos em fonte primária entre
 04/08/2026 e estão com `verificado: true`, cada um com o dispositivo específico no campo
 `referencia`. Antes disso, cinco itens tinham o conteúdo substituído por `[PENDENTE DE
 VERIFICAÇÃO EM FONTE PRIMÁRIA]`, em vez de texto preenchido por suposição, e é esse mecanismo
