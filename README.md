@@ -198,7 +198,7 @@ As três métricas:
 | Métrica | O que mede |
 |---|---|
 | `taxa_recuperacao` | Proporção de casos em que a busca trouxe o item esperado. Não usa LLM, então é determinística e sai no `--dry-run` |
-| `taxa_citacao_valida` | Entre os 17 casos respondíveis, proporção que citou ao menos um id esperado e nenhum id inexistente |
+| `taxa_citacao_valida` | Entre os 19 casos respondíveis, proporção que citou ao menos um id esperado e nenhum id inexistente |
 | `taxa_recusa_correta` | Entre os 5 casos de recusa, proporção corretamente marcada. Falsos positivos são reportados à parte |
 | `taxa_correcao_premissa` | Entre os 5 casos de premissa falsa, proporção que corrigiu a premissa. Verificação por palavra-chave, com revisão manual sinalizada |
 

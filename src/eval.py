@@ -61,7 +61,7 @@ _MARCAS_NORMATIVAS = (
 PREFIXO_PALAVRAS_CHAVE = "Palavras-chave:"
 
 CATEGORIAS = ("respondivel", "recusa", "premissa_falsa")
-COMPOSICAO_ESPERADA = {"respondivel": 17, "recusa": 5, "premissa_falsa": 7}
+COMPOSICAO_ESPERADA = {"respondivel": 19, "recusa": 5, "premissa_falsa": 5}
 
 # Palavras descartadas ao comparar uma expressão de várias palavras com a
 # resposta. São artigos, preposições e conectivos, que o modelo insere ou omite

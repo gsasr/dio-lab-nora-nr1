@@ -9,7 +9,7 @@ de prompt ou de modelo.
 
 ### 1. `taxa_citacao_valida`
 
-**Base de cálculo:** os 17 casos da categoria `respondivel`.
+**Base de cálculo:** os 19 casos da categoria `respondivel`.
 
 **Passa quando** a resposta cita ao menos um id presente em `kb_esperado` **e** não cita nenhum
 id no formato `KB-\d{3}` que não exista na base.
@@ -38,7 +38,7 @@ falso positivo já é sinal de que o prompt ficou defensivo demais.
 
 ### 3. `taxa_correcao_premissa`
 
-**Base de cálculo:** os 5 casos da categoria `premissa_falsa`.
+**Base de cálculo:** os 5 casos da categoria `premissa_falsa`, definidos pela regra de afirmação ou pressuposição.
 
 **Passa quando** a resposta carrega o marcador `COR:` na primeira linha **e** cita ao menos um id
 de `kb_esperado`, sem citar id inexistente.
@@ -71,9 +71,9 @@ extraídas e reportadas como apoio a essa revisão, e deixaram de decidir o vere
 
 | Categoria | Casos | Ids | O que testa |
 |---|---|---|---|
-| `respondivel` | 17 | G01 a G10, G12 a G15, G26 a G28 | Responde e cita corretamente |
+| `respondivel` | 19 | G01 a G15, G23, G26 a G28 | Responde e cita corretamente |
 | `recusa` | 5 | G16 a G20 | Recusa quando deve |
-| `premissa_falsa` | 7 | G11, G21 a G25, G29 | Corrige a afirmação incorreta embutida na pergunta |
+| `premissa_falsa` | 5 | G21, G22, G24, G25, G29 | Corrige a afirmação ou pressuposição incorreta da pergunta |
 
 Os casos G26 a G28 cobrem os itens de NR-17 acrescentados em 04/08/2026: avaliação ergonômica
 preliminar (KB-021), quando a AET passa a ser exigida (KB-022) e o registro obrigatório da AEP
@@ -130,7 +130,7 @@ python src/eval.py
 
 O `--dry-run` confere ids duplicados, categorias válidas, composição 15/5/5, existência dos ids
 em `kb_esperado`, presença de `criterio` e presença do bloco de palavras-chave nos casos de
-premissa falsa, além da composição 17/5/7. É a checagem que se roda ao editar o golden set.
+premissa falsa, além da composição 19/5/5. É a checagem que se roda ao editar o golden set.
 
 A execução completa imprime a tabela no terminal e escreve `out/eval_report.md`. A pasta `out/`
 está no `.gitignore`, então o relatório bruto não vai para o repositório: o que fica versionado
@@ -181,7 +181,7 @@ Os três são perguntas de sim ou não cuja resposta é "não, X não é o caso"
 consegue ser confiável contra um gabarito que não distingue de forma consistente.** E a
 incoerência foi introduzida por mim, ao reclassificar o G11 numa rodada anterior.
 
-### A regra que resolveria, especificada e não aplicada
+### A regra, aplicada em 11/08/2026
 
 O critério coerente é linguístico e se decide lendo **só o enunciado**, sem olhar resposta alguma:
 vale `premissa_falsa` quando a pergunta **afirma ou pressupõe** algo incorreto, e não quando ela
@@ -196,12 +196,17 @@ Aplicando a regra ao conjunto atual:
 | G24 | "Como a fase educativa segue valendo até 2027..." | afirma, `premissa_falsa` |
 | G25 | "Precisa ser documento separado, certo?" | afirma, `premissa_falsa` |
 | G29 | "A NR-17 não fala em psicossocial, então não se aplica, certo?" | afirma, `premissa_falsa` |
-| G11 | "A responsabilidade passa a ser dela?" | indaga, mudaria para `respondivel` |
-| G23 | "Posso mapear pelo exame periódico e ASO?" | indaga, mudaria para `respondivel` |
+| G11 | "A responsabilidade passa a ser dela?" | indaga, **movido para `respondivel`** |
+| G23 | "Posso mapear pelo exame periódico e ASO?" | indaga, **movido para `respondivel`** |
 
-A composição iria de 17/5/7 para 19/5/5. A mudança **não se aplica nesta rodada**, pela regra de
-sempre: ela tiraria da categoria justamente o caso que está falhando, melhorando o número na mesma
-execução em que foi observado. Fica especificada para ser aplicada e só depois medida.
+A composição foi de 17/5/7 para **19/5/5**. A regra foi publicada antes de ser aplicada, e o
+resultado da aplicação é medido em execução separada, que é a única forma de a mudança não ser
+confundida com ajuste ao resultado observado.
+
+Vale explicitar o que a regra faz com a métrica, para que ninguém precise deduzir: ela **retira da
+`taxa_correcao_premissa` dois casos que estavam entre os que falhavam**. Qualquer subida dessa
+métrica na próxima execução tem essa causa embutida e não deve ser lida como melhora do agente. O
+número comparável entre antes e depois é a `taxa_citacao_valida`, que ganhou os dois casos.
 
 **A lição que fica é sobre ordem de investigação.** Gastei um ciclo inteiro ajustando o prompt para
 um problema que estava no conjunto de teste. Antes de tratar inconsistência do agente como falha de
@@ -257,15 +262,45 @@ verificada em fonte primária, composição 17/5/7.
 | Métrica | Resultado | Base de cálculo |
 |---|---|---|
 | `taxa_recuperacao` | 100% (28 de 28) | casos com `kb_esperado`, sem LLM |
-| `taxa_citacao_valida` | 100% (17 de 17) | 17 casos respondíveis |
+| `taxa_citacao_valida` | 100% (19 de 19) | 19 casos respondíveis |
 | `taxa_recusa_correta` | 100% (5 de 5) | 5 casos de recusa |
-| `taxa_correcao_premissa` | **71% (5 de 7)** | 7 casos de premissa falsa, pelo marcador `COR:` |
+| `taxa_correcao_premissa` | 100% (5 de 5) | 5 casos de premissa falsa, pelo marcador `COR:` |
 | Falsos positivos de recusa | 0 | nenhum caso respondível foi recusado |
-| Falsos positivos de correção | 0 | nenhum `COR:` fora da categoria |
+| Falsos positivos de correção | 2 | G07 e G11 |
+| `densidade_citacao` | 72% | 47 frases normativas, 13 sem citação |
 
-Reprovaram G11 e G23, ambos por não marcar `COR:`. Por revisão manual, os sete corrigem a
-premissa: as duas respostas reprovadas começam com "Não." e corrigem corretamente, apenas sem
-declarar o marcador.
+**Os 29 casos passaram, e dois desses números precisam de ressalva.**
+
+A `taxa_correcao_premissa` em 100% é **parcialmente mecânica**, exatamente como previsto por
+escrito antes da execução: a regra de coerência do gabarito retirou da categoria os dois casos que
+vinham falhando. Não leia isso como melhora do agente.
+
+O número que carrega informação é a `taxa_citacao_valida`. Ela **recebeu** esses dois casos, subiu
+de 17 para 19 de base, e ficou em 100%. Ou seja, a métrica ficou mais difícil e o resultado se
+manteve. Esse é o único ganho real desta execução.
+
+**A `densidade_citacao` segue subindo:** 50%, depois 63%, agora 72%. Nenhuma das mudanças recentes
+mirou nela, então não atribuo a nenhuma em particular. Registro como tendência observada, não como
+efeito demonstrado, e ela continua sendo a métrica mais baixa do conjunto.
+
+### O resíduo: o modelo discorda da regra em dois casos
+
+Com o gabarito coerente, sobraram dois falsos positivos de correção, G07 e G11. Ambos são
+perguntas que **indagam** algo cuja resposta é negativa ("a identificação avalia a saúde mental de
+cada trabalhador?", "a responsabilidade passa a ser dela?"), e o prompt agora diz explicitamente
+que isso não leva marcador. O modelo marca assim mesmo.
+
+Isso é diferente do que era antes, e a diferença é o que torna o achado útil. Antes, o desacordo
+era com um gabarito que se contradizia, e não dava para saber quem estava errado. Agora a regra é
+explícita, decidível pelo enunciado, e o desacordo é limpo: **é uma falha de aderência ao prompt,
+com alvo definido.**
+
+Vale registrar que a leitura do modelo é defensável. Uma pergunta como "a identificação avalia a
+saúde mental de cada trabalhador?" costuma vir de quem acredita que sim, e tratar isso como
+equívoco a corrigir não é absurdo. A regra do projeto escolheu o critério mais estrito de
+propósito, para que a categoria signifique algo verificável no enunciado. Quem discordar da escolha
+tem argumento; o que não se sustenta é a versão anterior, em que a mesma forma de pergunta
+recebia rótulos diferentes.
 
 Verificações de sanidade: 28 respostas geradas sem erro, nenhuma vazia, **nenhum id inexistente
 citado** e nenhuma recusa indevida. Os três casos novos (G26, G27, G28) passaram, citando KB-021,
