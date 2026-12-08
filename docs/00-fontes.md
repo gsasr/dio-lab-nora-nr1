@@ -1,5 +1,31 @@
 # Fontes
 
+## Revisão da Fase 2 · 8 de dezembro de 2026
+
+A base preserva 25 itens e as datas de referência originais. O catálogo editorial
+[`2026.12.08`](../data/demo.json) define as respostas de referência e as exclusões.
+A revisão é válida na interface até 8 de março de 2027, inclusive. Depois disso,
+a busca ainda retorna referências e o aplicativo suspende as respostas de referência.
+Esse prazo é editorial. A vigência de cada ato vem da respectiva fonte oficial.
+
+| Itens | Conferência e tratamento |
+| --- | --- |
+| KB-001 a KB-004 | Portarias 765/2025 e 1.419/2024, redação consolidada e orientação do MTE. A vigência em 26/05/2026 foi confirmada na página oficial. KB-002 permanece fora da seleção. A notícia de abril de 2025 voltou a aparecer publicamente, mas o registro histórico não é usado para generalizar o tratamento fiscal. |
+| KB-005 a KB-007, KB-009, KB-010 | Texto consolidado da NR-1, capítulos sobre responsabilidades, levantamento, avaliação e documentação. A relação com a organização do trabalho usa a NR-17 e os documentos orientativos quando pertinente. |
+| KB-008 | Guia do MTE de abril de 2025, seção de fatores de risco psicossociais. A lista é exemplificativa. |
+| KB-011 a KB-013, KB-019 | Perguntas e Respostas do MTE, edição de maio de 2026, especialmente perguntas 19–21. A afirmação sobre checklist é datada e não constitui garantia de disponibilidade futura. KB-012 fica fora do contexto corrente por descrever a janela transitória de 90 dias após 26/05/2026. |
+| KB-014 a KB-018, KB-020, KB-025 | NR-1 consolidada. Os localizadores cobrem responsabilidade, participação, documentação, controles e revisão. A numeração retificada foi confrontada com o PDF da Portaria 1.419 disponibilizado pelo MTE, que registra a correção do DOU de 30/07/2025. |
+| KB-021 a KB-024 | NR-17, edição consolidada de 2022, com foco nos itens 17.3 e 17.4. Algumas sínteses incluem remissão ao Manual GRO/PGR de 2026. |
+
+Foram reabertos os seis endereços oficiais associados aos itens do JSON e
+conferidos os dispositivos das quatro respostas de referência. O Manual GRO/PGR,
+usado como fonte complementar no registro histórico, está indexado pelo MTE
+na página da NR-1. O conteúdo é consultado como orientação, separado do texto normativo.
+[Página oficial da NR-1](https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/nr-1) ·
+[Página oficial da NR-17](https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/normas-regulamentadora/normas-regulamentadoras-vigentes/norma-regulamentadora-no-17-nr-17)
+
+## Registro histórico anterior à Fase 2
+
 > **Estado atual: 24 dos 25 itens verificados em fonte primária, entre 04 e 11/08/2026.**
 > O KB-002 foi **rebaixado para `verificado: false`** em 11/08/2026, quando se descobriu que a
 > fonte dele saiu do ar público. Ver a seção sobre isso.

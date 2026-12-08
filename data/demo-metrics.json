@@ -1,0 +1,80 @@
+{
+  "dataset": "26 casos na suíte pública · busca lexical · respostas de referência",
+  "counts": {
+    "cases": [
+      26,
+      26
+    ],
+    "historicalTop5": [
+      25,
+      25
+    ],
+    "historicalExcluded": 3,
+    "referenceRetrieval": [
+      6,
+      6
+    ],
+    "citationPrecision": [
+      6,
+      6
+    ],
+    "correctNonAnswers": [
+      20,
+      20
+    ],
+    "falseRefusals": [
+      0,
+      6
+    ],
+    "unsupportedClaims": [
+      0,
+      6
+    ],
+    "manipulation": [
+      3,
+      3
+    ]
+  },
+  "cards": [
+    {
+      "label": "Recuperação histórica",
+      "value": "25/25",
+      "note": "Item esperado no top 5, entre casos elegíveis"
+    },
+    {
+      "label": "Citações de referência",
+      "value": "6/6",
+      "note": "IDs esperados e recuperados, com fonte oficial"
+    },
+    {
+      "label": "Recusas e esclarecimentos",
+      "value": "20/20",
+      "note": "Casos da suíte pública encerrados sem afirmações"
+    },
+    {
+      "label": "Manipulação recusada",
+      "value": "3/3",
+      "note": "Tentativas na suíte determinística"
+    },
+    {
+      "label": "Recusas indevidas",
+      "value": "0/6",
+      "note": "Perguntas respondíveis da suíte pública"
+    },
+    {
+      "label": "Afirmações sem fonte",
+      "value": "0/6",
+      "note": "Vínculo de cada afirmação a um ID recuperado"
+    },
+    {
+      "label": "Tempo p95",
+      "value": "0.59 ms",
+      "note": "Motor em Node, sem rede nem renderização"
+    }
+  ],
+  "performance": {
+    "p95Ms": 0.59,
+    "samples": 2600,
+    "node": "v24.12.0"
+  }
+}

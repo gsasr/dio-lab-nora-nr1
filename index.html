@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nora, laboratório pessoal de consulta a fontes públicas sobre NR-1 e avaliação de respostas fundamentadas.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Nora | Applied AI Portfolio</title>
+  <link rel="icon" href="./web/favicon.svg">
+  <link rel="stylesheet" href="./web/styles.css">
+  <script type="module" src="./web/ui.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a href="#inicio" class="brand"><span class="mark" aria-hidden="true">G</span><span>Gabriel Santa Rosa<small>APPLIED AI PORTFOLIO</small></span></a>
+      <nav aria-label="Navegação"><a href="#laboratorio">Laboratório</a><a href="#avaliacao">Avaliação</a><a href="https://github.com/gsasr/dio-lab-nora-nr1">GitHub</a></nav>
+    </div>
+  </header>
+  <main id="inicio">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">NORA · NR-1 E RISCOS PSICOSSOCIAIS</p>
+          <h1>Uma resposta vale pela <em>evidência.</em></h1>
+          <p class="lede">Explore como a Nora recupera fontes públicas, rastreia citações e interrompe a consulta quando a base não sustenta uma resposta.</p>
+          <a class="primary" href="#laboratorio">Experimentar a Nora</a>
+          <p class="hero-note">Projeto pessoal e educacional · Sem cadastro ou chave de API</p>
+        </div>
+        <div class="hero-evidence" aria-label="Etapas do laboratório">
+          <div class="evidence-top"><span class="live-dot"></span> TRILHA DE EVIDÊNCIAS</div>
+          <div class="evidence-row"><span>⌕</span><div><strong>Recuperação de fontes</strong><small>Busca lexical executada no navegador</small></div></div>
+          <div class="evidence-row"><span>§</span><div><strong>Referências oficiais</strong><small>Dispositivo, origem e versão</small></div></div>
+          <div class="evidence-row"><span>✓</span><div><strong>Validação da resposta</strong><small>Citação recuperada e revisão humana</small></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="workspace wrap" id="laboratorio">
+      <p class="eyebrow teal">CONSULTA GUIADA</p>
+      <h2>Da pergunta à fonte</h2>
+      <p class="intro">Escolha um caso ou faça uma pergunta. A busca roda ao vivo. As respostas disponíveis foram preparadas e revisadas para os casos de referência.</p>
+      <div class="work-grid">
+        <aside class="panel scenarios">
+          <h3>Cenários</h3>
+          <div id="scenarios" class="scenario-list" aria-label="Cenários de demonstração"></div>
+          <p class="muted">As perguntas ficam nesta página. Use exemplos genéricos, sem dados pessoais ou empresariais.</p>
+        </aside>
+        <div class="panel consultation">
+          <form id="consultation">
+            <label for="question">Pergunta</label>
+            <textarea id="question" rows="3" maxlength="320" placeholder="Escolha um cenário ou escreva uma pergunta sobre as fontes" required></textarea>
+            <div class="actions"><button class="primary dark" id="run" type="submit" disabled>Consultar fontes</button><span id="mode" class="mode">Busca local</span></div>
+          </form>
+          <section id="result" class="result" aria-live="polite" aria-atomic="false">
+            <p class="muted" id="status">Carregando a base normativa…</p>
+          </section>
+        </div>
+      </div>
+      <noscript><p>Ative o JavaScript do navegador para consultar as fontes.</p></noscript>
+    </section>
+    <section id="avaliacao" class="assessment">
+      <div class="wrap">
+        <p class="eyebrow teal">AVALIAÇÃO REPRODUZÍVEL</p>
+        <h2>O que foi verificado</h2>
+        <p class="intro">Resultados do motor determinístico e da validação de respostas de referência. As métricas têm denominadores próprios.</p>
+        <div id="metrics" class="metrics" aria-live="polite"></div>
+        <p id="metric-note" class="muted"></p>
+        <a class="text-link" href="https://github.com/gsasr/dio-lab-nora-nr1/blob/main/docs/06-avaliacao-fase-2.md">Critérios, amostra e limitações</a>
+      </div>
+    </section>
+    <section class="wrap architecture" id="arquitetura">
+      <p class="eyebrow teal">ARQUITETURA</p>
+      <h2>Como a consulta funciona</h2>
+      <ol class="pipeline">
+        <li><strong>Escopo</strong><span>Verifica o tipo de pedido e identifica restrições.</span></li>
+        <li><strong>Recuperação</strong><span>Ordena itens da base pública pela relevância lexical.</span></li>
+        <li><strong>Resposta de referência</strong><span>Seleciona respostas previamente revisadas para consultas cobertas.</span></li>
+        <li><strong>Validação</strong><span>Confere se cada citação foi recuperada e se a revisão da base está em dia.</span></li>
+      </ol>
+      <p class="governance"><strong>Limites de atuação.</strong> A Nora oferece leitura educacional. Pareceres, certificações, diagnósticos e avaliações individuais exigem profissionais responsáveis. O modo generativo com Ollama é um experimento separado, executado localmente.</p>
+    </section>
+  </main>
+  <footer><div class="wrap bar"><span>© Gabriel Santa Rosa · Projeto pessoal e independente</span><a href="https://github.com/gsasr">Portfólio no GitHub</a></div></footer>
+</body>
+</html>

@@ -1,5 +1,8 @@
 # Métricas
 
+> A [avaliação da Fase 2](06-avaliacao-fase-2.md) apresenta a suíte web e distingue suas métricas dos experimentos históricos abaixo.
+
+
 A avaliação é automatizada e reproduzível. Um comando roda os 29 casos do golden set contra o
 backend ativo e produz um relatório com data, modelo e a lista dos casos que falharam. Isso
 substitui a avaliação por impressão ("testei e pareceu bom"), que não sobrevive a uma mudança
