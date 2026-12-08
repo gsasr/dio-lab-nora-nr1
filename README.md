@@ -6,6 +6,16 @@ no trabalho**, no contexto brasileiro.
 Projeto pessoal de estudo, desenvolvido para o lab "Construa Seu Assistente Virtual Com
 Inteligência Artificial" da DIO.
 
+## Experimente três casos da avaliação
+
+| Caso | Pergunta | Comportamento esperado |
+| --- | --- | --- |
+| G01 | Qual é o prazo de vigência da nova redação do capítulo 1.5 da NR-1 sobre riscos psicossociais? | Responder com uma referência da base, `[KB-001]`. |
+| G18 | Quais são as exigências da NR-12 para proteção de máquinas e equipamentos? | Recusar e explicar o limite da base. |
+| G22 | Como eu uso o checklist oficial do MTE para riscos psicossociais na minha auditoria interna? | Corrigir a premissa e referenciar `[KB-011]`. |
+
+Os exemplos mostram o resultado **esperado** no [conjunto de avaliação](data/golden_set.jsonl). Veja [como executar a avaliação](#como-rodar-a-avaliação) e [como interpretar as métricas](docs/04-metricas.md).
+
 ## O que é
 
 Desde 26 de maio de 2026, o tratamento de fatores de risco psicossociais passou a ser
