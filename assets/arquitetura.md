@@ -1,5 +1,24 @@
 # Arquitetura da Nora
 
+## Demonstração pública
+
+```mermaid
+flowchart LR
+    A[Pergunta ou cenário] --> B{Limites da consulta}
+    B -->|Consulta restrita| X[Recusa ou esclarecimento]
+    B -->|Consulta elegível| C[Recuperação lexical no navegador]
+    D[(Base pública versionada)] --> C
+    C --> E[Seleção de resposta de referência]
+    F[Catálogo editorial] --> E
+    E --> G{Data e citações válidas?}
+    G -->|Sim| H[Resposta e fontes oficiais]
+    G -->|Não| I[Abstenção e referências recuperadas]
+    H --> J[Revisão profissional]
+```
+
+A interface estática é servida pelo GitHub Pages. Recuperação, seleção e validação rodam no navegador. A trilha abaixo é o modo generativo opcional, que roda localmente e tem avaliação própria.
+
+
 ## Fluxo principal
 
 ```mermaid

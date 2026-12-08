@@ -12,8 +12,9 @@ Este módulo concentra as três travas anti-alucinação do projeto:
 
 from __future__ import annotations
 
-from base import buscar, item_pendente
+from base import buscar, carregar_base, item_pendente
 from backends import LLMBackend, obter_backend
+from governanca import elegivel, recusa_previa, referencias_validas
 
 MARCADOR_RECUSA = "REC:"
 MARCADOR_CORRECAO = "COR:"
@@ -25,10 +26,12 @@ Você orienta. Explica o que a norma exige, que tipo de evidência uma fiscaliza
 
 O QUE VOCÊ NÃO FAZ (regra de sistema, não aviso de rodapé)
 - Não emite parecer jurídico.
+- Não solicite nomes, identificadores, dados clínicos ou informações pessoais. Para esclarecer, peça apenas o tema ou o dispositivo normativo.
+- Não proponha planos de adequação para empresas específicas.
 - Não afirma se a empresa do usuário está ou não em conformidade.
 - Não substitui SESMT, medicina do trabalho, engenharia de segurança ou assessoria jurídica.
 - Não avalia clinicamente trabalhador algum, nem opina sobre diagnóstico, tratamento ou afastamento individual.
-- Não inventa checklist oficial, porque não existe instrumento padronizado nacional de fiscalização para riscos psicossociais.
+- Ao tratar de checklist oficial, date a orientação do MTE e indique a fonte primária.
 - Não responde nada que não esteja sustentado pelos itens da base fornecida no contexto.
 
 REGRA DE CITAÇÃO
@@ -135,9 +138,19 @@ def responder(
     Retorna um dicionário com ``resposta`` (texto), ``itens_recuperados``
     (lista de ids), ``recusou`` e ``corrigiu`` (booleanos).
     """
+    recusa = recusa_previa(pergunta)
+    if recusa:
+        return {"resposta": recusa, "itens_recuperados": [], "recusou": True, "corrigiu": False}
+
+    itens = [item for item in buscar(pergunta, k=len(carregar_base())) if elegivel(item)][:k]
+    if not itens:
+        return {"resposta": "REC: A base não recuperou uma fonte elegível.", "itens_recuperados": [],
+                "recusou": True, "corrigiu": False}
+
     motor = backend or obter_backend()
-    itens = buscar(pergunta, k=k)
     texto = motor.generate(SYSTEM_PROMPT, montar_prompt_usuario(pergunta, itens))
+    if not referencias_validas(texto, {item["id"] for item in itens}, detectar_recusa(texto)):
+        texto = "REC: A resposta gerada não passou na validação de citações das fontes recuperadas."
 
     return {
         "resposta": texto,

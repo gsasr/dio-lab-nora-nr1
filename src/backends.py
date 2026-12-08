@@ -104,7 +104,7 @@ class OllamaBackend(LLMBackend):
                     {"role": "system", "content": system},
                     {"role": "user", "content": user},
                 ],
-                options={"temperature": 0.2},
+                options={"temperature": 0.2, "num_ctx": int(os.getenv("NORA_NUM_CTX", "4096"))},
             )
         except Exception as erro:
             raise RuntimeError(

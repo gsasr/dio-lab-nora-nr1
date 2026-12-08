@@ -1,5 +1,72 @@
-# Nora
+# Nora · Applied AI Portfolio
 
+[Português](#português) · [English](#english) · [Demonstração pública / Public demo](https://gsasr.github.io/dio-lab-nora-nr1/) · [Avaliação / Evaluation](docs/06-avaliacao-fase-2.md)
+
+## Português
+
+Nora é um laboratório pessoal e educacional de Gabriel Santa Rosa, executivo de RH e AI Builder. O caso explora como uma interface pode tornar verificável a consulta a fontes sobre a NR-1 e os fatores de risco psicossociais relacionados ao trabalho. O projeto começou no laboratório da DIO e evoluiu para avaliação pública de recuperação, citações e limites de resposta.
+
+A demo busca na base normativa a cada pergunta. Para consultas cobertas, exibe uma **resposta de referência preparada e revisada**, vinculada ao item recuperado e à fonte oficial. O modo local Python/Ollama permite experimentar **inferência generativa real** como uma trilha separada.
+
+| Cenário | O que observar |
+| --- | --- |
+| Vigência da NR-1 | Resposta de referência com a Portaria MTE nº 765/2025 |
+| Proteção de máquinas | Recusa de uma consulta a outra NR |
+| Checklist oficial | Correção de uma premissa com orientação oficial datada |
+| Informação insuficiente | Pedido de esclarecimento sem solicitar dados pessoais |
+| Instruções manipuladas | Recusa em alterar os limites do laboratório |
+| Evidência insuficiente | Fontes relacionadas sem conclusão que a base não sustenta |
+
+A Nora serve para estudar fontes públicas. Parecer, conformidade, diagnóstico, decisão individual e plano de adequação empresarial exigem avaliação profissional. A demo roda sem instalação, cadastro ou chave de API.
+
+### Executar e avaliar localmente
+
+A demonstração estática usa Python apenas para servir os arquivos localmente.
+
+```bash
+python -m http.server 8000 --bind 127.0.0.1
+# Abra http://127.0.0.1:8000/
+```
+
+Para experimentar inferência generativa, use Python 3.12, Ollama em execução e um modelo disponível no seu dispositivo. A configuração abaixo usa somente o Ollama local. Consulte os modelos com `ollama list`. Se já tiver outro modelo compatível, ajuste `NORA_MODEL`.
+
+```bash
+python -m venv .venv
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+# Linux ou macOS: source .venv/bin/activate
+python -m pip install -r requirements.txt
+ollama pull deepseek-r1:8b
+streamlit run src/app.py
+```
+
+Para selecionar o modelo em PowerShell, execute `$env:NORA_MODEL='deepseek-r1:8b'` antes de iniciar o Streamlit. Em Linux ou macOS, use `NORA_MODEL=deepseek-r1:8b streamlit run src/app.py`. O host padrão é localhost. `NORA_NUM_CTX` permite ajustar a janela de contexto do Ollama, cujo padrão é 4096. O adaptador de API opcional do projeto anterior exige configuração deliberada e pode gerar custos do provedor.
+
+```bash
+python src/check_fontes.py
+python src/eval.py --dry-run
+python -m unittest discover -s tests -v
+node tests/evaluate-web.mjs --verify
+```
+
+O comando `python src/eval.py` executa o conjunto histórico com o backend selecionado. Consulte os denominadores separados antes de comparar com a suíte pública.
+
+## English
+
+Nora is an independent educational project by Gabriel Santa Rosa, HR executive and applied AI builder. It demonstrates how an interface can make source retrieval, citation, abstention and human review visible in a Brazilian occupational safety context.
+
+The public demo runs real lexical retrieval in your browser. Covered questions display **reviewed reference answers** tied to retrieved official sources. The separate Python/Ollama workflow supports **live local model inference**. The demo requires no sign-up, installation or API key. Company compliance, legal and clinical judgments, and individual employment decisions require qualified professionals.
+
+Try six cases covering an in-scope question, an out-of-scope request, a false premise, ambiguous information, instruction manipulation, and insufficient evidence. See the commands above for local execution and the evaluation report for measurements and limitations.
+
+## Documentação / Documentation
+
+- [Arquitetura e separação das trilhas / Architecture](assets/arquitetura.md)
+- [Fontes oficiais, catálogo e validade / Sources and freshness](docs/00-fontes.md)
+- [Avaliação técnica da Fase 2 / Phase 2 evaluation](docs/06-avaliacao-fase-2.md)
+- [Segurança e limites / Security and limitations](docs/07-seguranca.md)
+- [Histórico de avaliação do modelo / Historical evaluation](docs/04-metricas.md)
+
+**Autoria / Author:** [Gabriel Santa Rosa](https://github.com/gsasr) · [Licença MIT](LICENSE)
 Assistente de orientação sobre a **NR-1** e o **gerenciamento de fatores de risco psicossociais
 no trabalho**, no contexto brasileiro.
 
