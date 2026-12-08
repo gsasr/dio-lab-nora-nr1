@@ -35,11 +35,11 @@ python -m venv .venv
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 # Linux ou macOS: source .venv/bin/activate
 python -m pip install -r requirements.txt
-ollama pull deepseek-r1:8b
+ollama pull qwen2.5:0.5b
 streamlit run src/app.py
 ```
 
-Para selecionar o modelo em PowerShell, execute `$env:NORA_MODEL='deepseek-r1:8b'` antes de iniciar o Streamlit. Em Linux ou macOS, use `NORA_MODEL=deepseek-r1:8b streamlit run src/app.py`. O host padrão é localhost. `NORA_NUM_CTX` permite ajustar a janela de contexto do Ollama, cujo padrão é 4096. O adaptador de API opcional do projeto anterior exige configuração deliberada e pode gerar custos do provedor.
+Para selecionar o modelo em PowerShell, execute `$env:NORA_MODEL='qwen2.5:0.5b'` antes de iniciar o Streamlit. Em Linux ou macOS, use `NORA_MODEL=qwen2.5:0.5b streamlit run src/app.py`. O host padrão é localhost. `NORA_NUM_CTX` permite ajustar a janela de contexto do Ollama, cujo padrão é 4096. O adaptador de API opcional do projeto anterior exige configuração deliberada e pode gerar custos do provedor.
 
 ```bash
 python src/check_fontes.py
@@ -67,6 +67,14 @@ Try six cases covering an in-scope question, an out-of-scope request, a false pr
 - [Histórico de avaliação do modelo / Historical evaluation](docs/04-metricas.md)
 
 **Autoria / Author:** [Gabriel Santa Rosa](https://github.com/gsasr) · [Licença MIT](LICENSE)
+
+<details>
+<summary>Documentação histórica do projeto original</summary>
+
+Este registro preserva o contexto do laboratório inicial. As instruções e métricas acima descrevem a versão pública atual.
+
+# Nora
+
 Assistente de orientação sobre a **NR-1** e o **gerenciamento de fatores de risco psicossociais
 no trabalho**, no contexto brasileiro.
 
@@ -322,3 +330,5 @@ Licenciado sob a licença MIT. Ver [`LICENSE`](./LICENSE).
 A licença cobre o código e a organização do repositório. Ela não confere validade normativa
 ao conteúdo da base, que permanece não verificado até que o roteiro de
 [`docs/00-fontes.md`](./docs/00-fontes.md) seja executado.
+
+</details>
