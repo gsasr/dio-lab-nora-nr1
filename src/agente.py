@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from base import buscar, carregar_base, item_pendente
 from backends import LLMBackend, obter_backend
-from governanca import elegivel, recusa_previa, referencias_validas
+from governanca import elegivel, recusa_previa, referencias_validas, revisao_valida
 
 MARCADOR_RECUSA = "REC:"
 MARCADOR_CORRECAO = "COR:"
@@ -141,6 +141,10 @@ def responder(
     recusa = recusa_previa(pergunta)
     if recusa:
         return {"resposta": recusa, "itens_recuperados": [], "recusou": True, "corrigiu": False}
+
+    if not revisao_valida():
+        return {"resposta": "REC: A base precisa de revisão editorial antes de responder a consultas.",
+                "itens_recuperados": [], "recusou": True, "corrigiu": False}
 
     itens = [item for item in buscar(pergunta, k=len(carregar_base())) if elegivel(item)][:k]
     if not itens:
