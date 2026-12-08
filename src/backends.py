@@ -114,6 +114,8 @@ class OllamaBackend(LLMBackend):
                 f"('ollama pull {self.modelo}'). Detalhe: {erro}"
             ) from erro
 
+        if getattr(resposta, "done_reason", None) == "length":
+            return "REC: A geração foi interrompida pelo limite de saída antes de concluir a resposta."
         return limpar_resposta(resposta["message"]["content"])
 
 

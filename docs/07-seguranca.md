@@ -12,6 +12,8 @@ A seleção pública aceita respostas de referência para um conjunto fechado de
 
 O backend Ollama recebe a consulta e o conjunto de fontes recuperadas. Há filtros antes da inferência. Na saída, cada citação precisa usar o formato esperado e pertencer aos itens recuperados. Esses filtros detectam padrões conhecidos e vínculos inválidos. Eles não comprovam o significado da resposta do modelo nem resistência a toda tentativa de manipulação. Uma referência existente pode ser citada de forma incompatível com a afirmação. A revisão humana permanece necessária.
 
+A edição do catálogo e o prazo de revisão são compartilhados pelos dois modos. No modo local, uma base vencida bloqueia a chamada ao modelo. Quando o Ollama sinaliza interrupção por limite de saída, o adaptador devolve uma recusa.
+
 O adaptador de API existente é opcional. Mantenha o padrão Ollama e o host de loopback para executar localmente. Evite colar relatos reais, identificadores ou informações de trabalhadores em qualquer backend.
 
 ## Posicionamento

@@ -2,6 +2,8 @@
 
 [Português](#português) · [English](#english) · [Demonstração pública / Public demo](https://gsasr.github.io/dio-lab-nora-nr1/) · [Avaliação / Evaluation](docs/06-avaliacao-fase-2.md)
 
+[Vídeo demonstrativo / Demo video](https://gsasr.github.io/dio-lab-nora-nr1/assets/evidence/nora-demo.webm) · [Captura desktop](https://gsasr.github.io/dio-lab-nora-nr1/assets/evidence/desktop-vigencia.jpg) · [Captura mobile](https://gsasr.github.io/dio-lab-nora-nr1/assets/evidence/mobile-checklist.jpg)
+
 ## Português
 
 Nora é um laboratório pessoal e educacional de Gabriel Santa Rosa, executivo de RH e AI Builder. O caso explora como uma interface pode tornar verificável a consulta a fontes sobre a NR-1 e os fatores de risco psicossociais relacionados ao trabalho. O projeto começou no laboratório da DIO e evoluiu para avaliação pública de recuperação, citações e limites de resposta.
@@ -36,10 +38,11 @@ python -m venv .venv
 # Linux ou macOS: source .venv/bin/activate
 python -m pip install -r requirements.txt
 ollama pull qwen2.5:0.5b
-streamlit run src/app.py
+# Linux ou macOS
+NORA_MODEL=qwen2.5:0.5b streamlit run src/app.py
 ```
 
-Para selecionar o modelo em PowerShell, execute `$env:NORA_MODEL='qwen2.5:0.5b'` antes de iniciar o Streamlit. Em Linux ou macOS, use `NORA_MODEL=qwen2.5:0.5b streamlit run src/app.py`. O host padrão é localhost. `NORA_NUM_CTX` permite ajustar a janela de contexto do Ollama, cujo padrão é 4096. O adaptador de API opcional do projeto anterior exige configuração deliberada e pode gerar custos do provedor.
+No PowerShell, execute `$env:NORA_MODEL='qwen2.5:0.5b'` e depois `streamlit run src/app.py`. O host padrão é localhost. `NORA_NUM_CTX` permite ajustar a janela de contexto do Ollama, cujo padrão é 4096. O adaptador de API opcional do projeto anterior exige configuração deliberada e pode gerar custos do provedor.
 
 ```bash
 python src/check_fontes.py

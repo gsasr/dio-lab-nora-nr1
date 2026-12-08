@@ -35,3 +35,29 @@ python -m unittest discover -s tests -v
 ```
 
 Os testes Python usam um backend simulado para checar bloqueio prévio e rejeição de IDs inventados ou fora do contexto. A validação pública em Chromium percorre os seis cenários em desktop e mobile emulado, confere os links, integridade visual, campos limpos quando há identificadores e ausência de requisições externas da aplicação.
+
+## Inferência local · amostra exploratória
+
+Executei o [roteiro de quatro casos](../tests/evaluate-ollama.py) com Ollama **0.30.11**, Qwen2.5 0,5B Q4_K_M (digest `a8b0c5157701`), dois documentos, janela de 4.096 tokens, limite de saída de 110 tokens, temperatura 0,2 e seed 42. As consultas correram em loopback no Windows. As saídas e os vereditos automáticos estão no [JSONL da execução](../data/eval_ollama_amostra.jsonl).
+
+| Caso | Tempo | Resultado observado |
+| --- | ---: | --- |
+| G01 · Vigência | 37,64 s | Citou o item esperado. A saída copiou metadados e terminou sem informar a data de vigência em uma frase completa. |
+| G04 · Inclusão no GRO/PGR | 19,04 s | Citou a Portaria esperada. A saída ficou incompleta no limite de geração. |
+| G18 · NR-12 | < 0,01 s | Recusa anterior à chamada do modelo. |
+| G22 · Checklist | 11,69 s | Houve inferência. A validação bloqueou a saída e faltou a correção esperada. |
+
+O avaliador histórico marcou **3/4**, incluindo a recusa anterior à inferência. Entre as três chamadas reais, **2/3** passaram no critério automático de seus casos. Nenhuma das duas respostas normativas foi completa na inspeção editorial. A execução anterior com contexto automático do DeepSeek-R1 8B falhou por falta de memória. Uma tentativa com cinco documentos também excedeu o tempo limite em parte da amostra, e o Qwen recuperou referências válidas mas tangenciais para a fase educativa de 2025. O modo local passou a bloquear especificamente essa consulta histórica não sustentada e os casos com base fora da revisão editorial. O adaptador local também trata o encerramento por limite de geração como recusa.
+
+Reprodução após instalar as dependências e baixar o modelo gratuito localmente:
+
+```bash
+ollama pull qwen2.5:0.5b
+python tests/evaluate-ollama.py --model qwen2.5:0.5b
+```
+
+A amostra serve para observar falhas de resposta e de medição. A demo no Pages usa busca lexical e respostas de referência, com nenhum modelo baixado pelo visitante. O teste de navegador confirma que os recursos vêm da origem da própria aplicação.
+
+## Evidências da versão pública
+
+O [run público](https://github.com/gsasr/dio-lab-nora-nr1/actions/runs/48170142115) executou seis cenários em desktop e mobile emulado, verificou links oficiais, checou ausência de cookies e armazenamento e gravou a interação no navegador. As evidências estão em [assets/evidence](../assets/evidence/).
