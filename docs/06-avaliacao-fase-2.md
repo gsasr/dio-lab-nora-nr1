@@ -1,4 +1,4 @@
-# Avaliação técnica da Fase 2
+# Avaliação técnica da demonstração pública
 
 A execução de 8 de dezembro de 2026 separou a busca histórica, o comportamento da demonstração pública e a inferência local. Os arquivos versionados permitem recalcular os resultados.
 
