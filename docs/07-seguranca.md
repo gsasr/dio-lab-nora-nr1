@@ -16,6 +16,6 @@ A edição do catálogo e o prazo de revisão são compartilhados pelos dois mod
 
 O adaptador de API existente é opcional. Mantenha o padrão Ollama e o host de loopback para executar localmente. Evite colar relatos reais, identificadores ou informações de trabalhadores em qualquer backend.
 
-## Posicionamento
+## Independência e escopo
 
-As páginas públicas da ValoraLab descrevem um autodiagnóstico de prontidão para a NR-1 e uma oferta institucional de adequação. Há sobreposição temática. A diferenciação proposta para a Nora é um projeto pessoal de leitura de fontes, recuperação reproduzível e demonstração de limites. A interface não oferece score de prontidão, diagnóstico organizacional, plano personalizado, implementação de adequação nem avaliação de trabalhadores. Foram consultadas apenas páginas públicas da empresa. [Ferramentas públicas](https://valoralab.com.br/ferramentas) · [Laboratório público](https://valoralab.com.br/laboratorio)
+A Nora é um projeto pessoal e educacional, independente das ofertas da ValoraLab. A interface consulta fontes públicas; não mede prontidão, diagnostica organizações, propõe planos personalizados, implementa adequação nem avalia trabalhadores.
