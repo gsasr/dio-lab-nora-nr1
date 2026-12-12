@@ -6,7 +6,7 @@
 
 ## Português
 
-Nora é um laboratório pessoal e educacional de Gabriel Santa Rosa, executivo de RH e AI Builder. O caso explora como uma interface pode tornar verificável a consulta a fontes sobre a NR-1 e os fatores de risco psicossociais relacionados ao trabalho. O projeto começou no laboratório da DIO e evoluiu para avaliação pública de recuperação, citações e limites de resposta.
+Nora é um laboratório pessoal e educacional de Gabriel Santa Rosa, executivo de RH e AI Builder. Ele demonstra como consultar fontes públicas sobre a NR-1 e riscos psicossociais no trabalho, rastrear citações e reconhecer quando faltam evidências.
 
 A demo busca na base normativa a cada pergunta. Para consultas cobertas, exibe uma **resposta de referência preparada e revisada**, vinculada ao item recuperado e à fonte oficial. O modo local Python/Ollama permite experimentar **inferência generativa real** como uma trilha separada.
 
@@ -65,7 +65,7 @@ Try six cases covering an in-scope question, an out-of-scope request, a false pr
 
 - [Arquitetura e separação das trilhas / Architecture](assets/arquitetura.md)
 - [Fontes oficiais, catálogo e validade / Sources and freshness](docs/00-fontes.md)
-- [Avaliação técnica da Fase 2 / Phase 2 evaluation](docs/06-avaliacao-fase-2.md)
+- [Avaliação técnica / Technical evaluation](docs/06-avaliacao-fase-2.md)
 - [Segurança e limites / Security and limitations](docs/07-seguranca.md)
 - [Histórico de avaliação do modelo / Historical evaluation](docs/04-metricas.md)
 
