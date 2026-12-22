@@ -1,8 +1,8 @@
-:root{color-scheme:light;--ink:#142233;--muted:#526375;--line:#d8e2e7;--paper:#fff;--surface:#f3f6f8;--night:#0c1828;--teal:#146d61;--lime:#c9f473;--radius:16px}
+:root{color-scheme:light;--ink:#10233d;--muted:#475e70;--line:#d5e1e5;--paper:#fff;--surface:#f5f8fa;--night:#0c2038;--teal:#006961;--lime:#a1ebdc;--radius:16px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:Arial,system-ui,sans-serif;line-height:1.55;background:var(--surface)}
 h1,h2,h3,h4,p{margin:0}a{color:inherit}button,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:wait}:focus-visible{outline:3px solid #268d82;outline-offset:4px}
 .wrap{width:min(1160px,calc(100% - 48px));margin-inline:auto}.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
-.masthead,footer{background:var(--night);color:#edf4f5}.masthead{border-bottom:1px solid #2b394a}.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;line-height:1.2}.brand small{display:block;margin-top:4px;font-size:.66rem;letter-spacing:.12em;color:#b4c5cd}.mark{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;border:1px solid #769b63;color:var(--lime);font-size:1.2rem}
+.masthead,footer{background:var(--night);color:#edf4f5}.masthead{border-bottom:1px solid #2b394a}.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;line-height:1.2}.brand small{display:block;margin-top:4px;font-size:.66rem;letter-spacing:.12em;color:#b4c5cd}.mark{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;border:1px solid #319187;color:var(--lime);font-size:1.2rem}
 nav{display:flex;gap:18px;font-size:.9rem}nav a,footer a{text-decoration:none}nav a:hover,footer a:hover{text-decoration:underline}
 .hero{background:radial-gradient(ellipse at 85% 15%,#1d3d46 0,transparent 55%),var(--night);color:#fff;padding:72px 0 76px}.hero-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:center;gap:56px}.eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.15em;color:var(--lime);margin-bottom:12px}.teal{color:var(--teal)}
 h1{font-size:clamp(3rem,6.2vw,5.2rem);line-height:1.01;letter-spacing:-.063em;max-width:760px}h1 em{font-style:normal;color:var(--lime)}.lede{font-size:1.125rem;color:#c1d0db;max-width:540px;margin:24px 0}.hero-note{font-size:.88rem;color:#b7c8d2;margin-top:15px}
@@ -16,3 +16,15 @@ label{display:block;font-weight:750;margin-bottom:8px}textarea{width:100%;paddin
 @media(max-width:650px){.wrap{width:calc(100% - 30px)}.bar{min-height:60px}.hero{padding:40px 0}.hero-grid,.work-grid{grid-template-columns:minmax(0,1fr)}.hero-evidence{justify-self:start}.workspace,.architecture,.assessment{padding-block:43px}.panel,.metric,.pipeline li{padding:14px}nav{gap:9px;font-size:.82rem}.brand{font-size:.85rem}.brand small{font-size:.58rem}.mark{width:30px;height:30px}.metrics,.pipeline{gap:8px}.scenario-list{grid-template-columns:repeat(2,minmax(0,1fr))}.scenario{font-size:.9rem}}
 @media(max-width:360px){.masthead .bar,.bar{flex-wrap:wrap}.metrics,.pipeline{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Gabriel Santa Rosa | Personal portfolio */
+body { font-family:"Segoe UI",system-ui,sans-serif; font-variant-numeric:tabular-nums; }
+button, input, select, textarea { font-family:inherit; }
+body > header { background:#0c2038; color:#f5f8fa; border-bottom:2px solid #319187; }
+body > header a:not(.button) { color:#f5f8fa; text-underline-offset:.2em; }
+body > header a:not(.button):hover { color:#a1ebdc; }
+body > header :focus-visible { outline:3px solid #a1ebdc; outline-offset:3px; }
+body > header .gs-home { display:inline-flex; align-items:center; gap:.7rem; text-decoration:none; font-size:.95rem; font-weight:650; letter-spacing:0; line-height:1.25; }
+body > header .gs-seal { display:inline-grid; place-items:center; flex:none; width:38px; height:38px; padding:0; background:#0c2038; color:#a1ebdc; border:1px solid #319187; border-radius:8px; font-size:14px; font-weight:750; letter-spacing:.03em; }
+h1,h2 { text-wrap:balance; }
+@media(max-width:480px){body > header .gs-home{font-size:.86rem;gap:.5rem}}
